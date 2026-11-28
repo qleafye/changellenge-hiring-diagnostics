@@ -1,0 +1,73 @@
+"""Extract traceable observable excerpts for one offline model review."""
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+
+def rows(data, name):
+    with (data / (name + ".csv")).open(encoding="utf-8-sig", newline="") as file:
+        yield from csv.DictReader(file)
+
+
+def fingerprint(packet):
+    return hashlib.sha256(json.dumps(packet, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def prepare(data):
+    vacancies = list(rows(data, "vacancies"))
+    demo = [v for v in vacancies if v["company_id"] == "c01"]
+    reviews = {v["vacancy_id"]: [] for v in demo}
+    for index, row in enumerate(rows(data, "candidate_feedback"), start=1):
+        if row["vacancy_id"] in reviews:
+            reviews[row["vacancy_id"]].append((index, row))
+    hired_ids = {r["vacancy_id"] for r in rows(data, "applications") if r["status"] == "hired"}
+    peers = [v for v in vacancies if v["company_id"] != "c01" and v["vacancy_id"] in hired_ids]
+    result = {}
+    for vacancy in demo:
+        vid = vacancy["vacancy_id"]
+        candidates = [v for v in peers if v["role"] == vacancy["role"] and v["grade"] == vacancy["grade"]]
+        candidates.sort(key=lambda v: (v["city"] != vacancy["city"], v["remote"] != vacancy["remote"], v["vacancy_id"]))
+        excerpts = {vid: vacancy["description"]}
+        # Distribute the review window over the available chronology.
+        ordered = sorted(reviews[vid], key=lambda item: (item[1]["date"], item[0]))
+        for i in range(min(len(ordered), 8)):
+            index, row = ordered[i * len(ordered) // min(len(ordered), 8)]
+            excerpts[f"review-{index}"] = row["text"]
+        for peer in candidates[:1]:
+            excerpts["peer-" + peer["vacancy_id"]] = peer["description"]
+        packet = {"role": vacancy["role"], "grade": vacancy["grade"], "city": vacancy["city"], "sources": excerpts}
+        result[vid] = {**packet, "input_hash": fingerprint(packet)}
+    return result
+
+
+def verify(packets, insights):
+    for key, insight in insights.items():
+        packet = packets[key]
+        if insight["input_hash"] != packet["input_hash"]:
+            raise ValueError(f"{key}: устаревший разбор")
+        for claim in insight["observations"] + insight["themes"]:
+            quote = claim["quote"]
+            if not quote.strip() or quote not in packet["sources"][claim["source"]]:
+                raise ValueError(f"{key}: неверная цитата")
+            for reference in claim.get("related_sources", []):
+                if reference["quote"] not in packet["sources"][reference["source"]]:
+                    raise ValueError(f"{key}: неверное дополнительное свидетельство")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    packets = prepare(args.data_dir)
+    path = Path("ai/inputs.json")
+    if args.verify:
+        if packets != json.loads(path.read_text(encoding="utf-8")):
+            raise ValueError("Снимок источников изменился")
+        verify(packets, json.loads(Path("public/insights.json").read_text(encoding="utf-8")))
+    else:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(packets, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{len(packets)} input packets")

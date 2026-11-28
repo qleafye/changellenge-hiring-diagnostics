@@ -1,0 +1,5135 @@
+{
+  "as_of": "2026-11-28",
+  "company": "Вектор Групп",
+  "vacancies": [
+    {
+      "vacancy_id": "v0001",
+      "role": "Python-разработчик",
+      "grade": "middle",
+      "city": "Санкт-Петербург",
+      "remote": "remote",
+      "status": "open",
+      "published_at": "2026-10-17",
+      "closed_at": null,
+      "salary_from": 182000.0,
+      "positions": 6,
+      "salary_to": 226000.0,
+      "age_days": 43,
+      "diagnostic_status": "normal",
+      "problem_category": null,
+      "affected_stage": null,
+      "severity": "low",
+      "priority_score": 0,
+      "evidence": [
+        "Просмотров за день публикации — 20,2, рынок — 19,6.",
+        "Доля просмотров с откликом — 6 %, рынок — 6 %.",
+        "Резюме с нужной ролью, грейдом и опытом — 41 %, рынок — 40 %."
+      ],
+      "actual_metrics": {
+        "views_per_day": 20.2093,
+        "view_to_apply": 0.06444,
+        "share_relevant": 0.41071,
+        "apply_to_invite": 0.33333,
+        "relevant_invite_rate": 0.65217,
+        "median_hours_to_first_action": 15.69222,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.83333,
+        "salary_midpoint": 204000.0,
+        "remote_share": 1.0,
+        "share_status_known": 0.92857,
+        "share_salary_above_range": 0.10714,
+        "screening_quality_gap": 0.08929,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 8.54167,
+        "interview_to_offer": 0.83333,
+        "interview_to_offer_days": 3.4375,
+        "offer_to_hire": 1.0,
+        "offer_to_hire_days": 3.45833
+      },
+      "benchmark_metrics": {
+        "views_per_day": 19.60425,
+        "view_to_apply": 0.06232,
+        "share_relevant": 0.39508,
+        "apply_to_invite": 0.2381,
+        "relevant_invite_rate": 0.42105,
+        "screening_quality_gap": 0.17917,
+        "median_hours_to_first_action": 20.70722,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 210500.0,
+        "remote_share": 0.69481,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.15217,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.625,
+        "interview_to_offer": 0.46667,
+        "interview_to_offer_days": 3.65625,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.54167
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 43,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 50,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 869,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 50,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 56,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 50,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 45,
+          "benchmark_sample_size": 55,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 23,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 16,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 55,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 45,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 49,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 6,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 144,
+          "benchmark_company_count": 91,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 308,
+          "benchmark_company_count": 130,
+          "benchmark_segment": "Python-разработчик · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 56,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 56,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 5,
+          "benchmark_sample_size": 34,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 10,
+          "benchmark_sample_size": 51,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 6,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 6,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire": {
+          "denominator": 4,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Python-разработчик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 5,
+          "benchmark_sample_size": 64,
+          "benchmark_company_count": 54,
+          "benchmark_segment": "Python-разработчик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        }
+      },
+      "benchmark_sample_size": 60,
+      "benchmark_company_count": 50,
+      "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · 15–45 дней",
+      "primary_metric": null,
+      "hypotheses": [],
+      "recommendation": "Сохраните текущие условия и повторите сравнение после следующей недели наблюдений.",
+      "potential_impact": null,
+      "impact_unit": "",
+      "confidence_level": "medium",
+      "data_coverage": 1.0,
+      "limitations": [],
+      "success_metric": "",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Измеренные этапы воронки близки к рынку",
+      "short_problem": "Измеренные этапы воронки близки к рынку.",
+      "cause_with_evidence": "Просмотров за день публикации — 20,2, рынок — 19,6.",
+      "next_action": "Сравните показатели после следующей недели наблюдений.",
+      "funnel": {
+        "views": 869,
+        "applies": 56,
+        "invites": 18,
+        "interviews": 10,
+        "offers": 6,
+        "hires": 5,
+        "rejects_by_company": 40,
+        "rejects_by_candidate": 1,
+        "rejected_screening": 37,
+        "rejected_interview": 3,
+        "withdrawn": 0,
+        "offer_declined": 1
+      },
+      "profile": {
+        "share_relevant": 0.41071,
+        "share_salary_above_range": 0.10714,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 15.69222,
+        "share_status_known": 0.92857,
+        "n_applies": 56,
+        "share_overqualified": 0.07143,
+        "share_underqualified": 0.21429
+      },
+      "quality": {
+        "days_observed": 43,
+        "applies_with_views": 56,
+        "post_invite_status_coverage": 0.7777777777777778,
+        "observed_offer_decisions": 6,
+        "responses_observed": 55,
+        "mature_applications": 45,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 7,
+            "invites": 5
+          },
+          "other": {
+            "decisions": 16,
+            "invites": 10
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0002",
+      "role": "Тестировщик",
+      "grade": "middle",
+      "city": "Казань",
+      "remote": "hybrid",
+      "status": "closed",
+      "published_at": "2026-09-28",
+      "closed_at": "2026-10-27",
+      "salary_from": 99000.0,
+      "positions": 1,
+      "salary_to": 123000.0,
+      "age_days": 30,
+      "diagnostic_status": "normal",
+      "problem_category": null,
+      "affected_stage": null,
+      "severity": "low",
+      "priority_score": 0,
+      "evidence": [
+        "Просмотров за день публикации — 8,4, рынок — 7,5.",
+        "Доля просмотров с откликом — 8 %, рынок — 8 %.",
+        "Резюме с нужной ролью, грейдом и опытом — 35 %, рынок — 32 %."
+      ],
+      "actual_metrics": {
+        "views_per_day": 8.43333,
+        "view_to_apply": 0.07905,
+        "share_relevant": 0.35,
+        "apply_to_invite": 0.13333,
+        "relevant_invite_rate": 0.28571,
+        "median_hours_to_first_action": 12.95764,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 1.0,
+        "salary_midpoint": 111000.0,
+        "remote_share": 0.0,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.3,
+        "screening_quality_gap": 0.3,
+        "invite_to_interview": null,
+        "invite_to_interview_days": 7.54167,
+        "interview_to_offer": null,
+        "interview_to_offer_days": 2.79167,
+        "offer_to_hire": null,
+        "offer_to_hire_days": 3.66667
+      },
+      "benchmark_metrics": {
+        "views_per_day": 7.48449,
+        "view_to_apply": 0.08358,
+        "share_relevant": 0.32,
+        "apply_to_invite": 0.17544,
+        "relevant_invite_rate": 0.4,
+        "screening_quality_gap": 0.15,
+        "median_hours_to_first_action": 19.69778,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 111500.0,
+        "remote_share": 0.2803,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.34464,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.45833,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.23958,
+        "offer_to_hire": 0.40972,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 30,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Тестировщик · Казань · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 253,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Тестировщик · middle · Казань · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 20,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 28,
+          "benchmark_segment": "Тестировщик · middle · Казань · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 15,
+          "benchmark_sample_size": 65,
+          "benchmark_company_count": 53,
+          "benchmark_segment": "Тестировщик · middle · Казань · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 7,
+          "benchmark_sample_size": 86,
+          "benchmark_company_count": 66,
+          "benchmark_segment": "Тестировщик · middle · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "screening_quality_gap": {
+          "denominator": 5,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 50,
+          "benchmark_segment": "Тестировщик · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 20,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 28,
+          "benchmark_segment": "Тестировщик · middle · Казань · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 15,
+          "benchmark_sample_size": 69,
+          "benchmark_company_count": 54,
+          "benchmark_segment": "Тестировщик · middle · Казань · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 1,
+          "benchmark_sample_size": 93,
+          "benchmark_company_count": 67,
+          "benchmark_segment": "Тестировщик · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 75,
+          "benchmark_company_count": 57,
+          "benchmark_segment": "Тестировщик · middle · Казань · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 132,
+          "benchmark_company_count": 83,
+          "benchmark_segment": "Тестировщик · Казань · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 20,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Тестировщик · middle · Казань · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 20,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Тестировщик · middle · Казань · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 0,
+          "benchmark_sample_size": 54,
+          "benchmark_company_count": 45,
+          "benchmark_segment": "Тестировщик · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 51,
+          "benchmark_company_count": 43,
+          "benchmark_segment": "Тестировщик · middle · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 0,
+          "benchmark_sample_size": 64,
+          "benchmark_company_count": 50,
+          "benchmark_segment": "Тестировщик · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 70,
+          "benchmark_company_count": 52,
+          "benchmark_segment": "Тестировщик · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 0,
+          "benchmark_sample_size": 10,
+          "benchmark_company_count": 10,
+          "benchmark_segment": "Тестировщик · middle · все сроки публикации",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 35,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 40,
+      "benchmark_company_count": 33,
+      "benchmark_segment": "Тестировщик · Казань · hybrid · все сроки публикации",
+      "primary_metric": null,
+      "hypotheses": [],
+      "recommendation": "Сохраните текущие условия и повторите сравнение после следующей недели наблюдений.",
+      "potential_impact": null,
+      "impact_unit": "",
+      "confidence_level": "medium",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка."
+      ],
+      "success_metric": "",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Измеренные этапы воронки близки к рынку",
+      "short_problem": "Измеренные этапы воронки близки к рынку.",
+      "cause_with_evidence": "Просмотров за день публикации — 8,4, рынок — 7,5.",
+      "next_action": "Используйте эту воронку для сравнения при следующем открытии.",
+      "funnel": {
+        "views": 253,
+        "applies": 20,
+        "invites": 2,
+        "interviews": 1,
+        "offers": 1,
+        "hires": 1,
+        "rejects_by_company": 18,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 18,
+        "rejected_interview": 0,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.35,
+        "share_salary_above_range": 0.3,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 12.95764,
+        "share_status_known": 1.0,
+        "n_applies": 20,
+        "share_overqualified": 0.15,
+        "share_underqualified": 0.2
+      },
+      "quality": {
+        "days_observed": 30,
+        "applies_with_views": 20,
+        "post_invite_status_coverage": 1.0,
+        "observed_offer_decisions": 1,
+        "responses_observed": 20,
+        "mature_applications": 15,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 2,
+            "invites": 1
+          },
+          "other": {
+            "decisions": 5,
+            "invites": 1
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0003",
+      "role": "Менеджер по продажам",
+      "grade": "middle",
+      "city": "Москва",
+      "remote": "office",
+      "status": "closed",
+      "published_at": "2026-10-06",
+      "closed_at": "2026-11-01",
+      "salary_from": 107000.0,
+      "positions": 1,
+      "salary_to": 133000.0,
+      "age_days": 27,
+      "diagnostic_status": "normal",
+      "problem_category": null,
+      "affected_stage": null,
+      "severity": "low",
+      "priority_score": 0,
+      "evidence": [
+        "Просмотров за день публикации — 21,1, рынок — 20,8.",
+        "Доля просмотров с откликом — 9 %, рынок — 10 %.",
+        "Резюме с нужной ролью, грейдом и опытом — 52 %, рынок — 42 %."
+      ],
+      "actual_metrics": {
+        "views_per_day": 21.14815,
+        "view_to_apply": 0.09457,
+        "share_relevant": 0.51852,
+        "apply_to_invite": 0.17949,
+        "relevant_invite_rate": 0.32143,
+        "median_hours_to_first_action": 15.29722,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 1.0,
+        "salary_midpoint": 120000.0,
+        "remote_share": 0.0,
+        "share_status_known": 0.92593,
+        "share_salary_above_range": 0.14815,
+        "screening_quality_gap": 0.12222,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 11.66667,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.10417,
+        "offer_to_hire": null,
+        "offer_to_hire_days": 1.54167
+      },
+      "benchmark_metrics": {
+        "views_per_day": 20.78022,
+        "view_to_apply": 0.10029,
+        "share_relevant": 0.41667,
+        "apply_to_invite": 0.21132,
+        "relevant_invite_rate": 0.41422,
+        "screening_quality_gap": 0.06723,
+        "median_hours_to_first_action": 19.56431,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.68333,
+        "salary_midpoint": 122750.0,
+        "remote_share": 0.09067,
+        "share_status_known": 0.98866,
+        "share_salary_above_range": 0.14286,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.04167,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.35417,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.625
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 27,
+          "benchmark_sample_size": 94,
+          "benchmark_company_count": 73,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 571,
+          "benchmark_sample_size": 94,
+          "benchmark_company_count": 73,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 54,
+          "benchmark_sample_size": 99,
+          "benchmark_company_count": 75,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 39,
+          "benchmark_sample_size": 98,
+          "benchmark_company_count": 74,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 28,
+          "benchmark_sample_size": 90,
+          "benchmark_company_count": 69,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 18,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "median_hours_to_first_action": {
+          "denominator": 53,
+          "benchmark_sample_size": 99,
+          "benchmark_company_count": 74,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 39,
+          "benchmark_sample_size": 99,
+          "benchmark_company_count": 75,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 1,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 178,
+          "benchmark_company_count": 106,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 375,
+          "benchmark_company_count": 139,
+          "benchmark_segment": "Менеджер по продажам · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 54,
+          "benchmark_sample_size": 100,
+          "benchmark_company_count": 75,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 54,
+          "benchmark_sample_size": 99,
+          "benchmark_company_count": 75,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 1,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 5,
+          "benchmark_sample_size": 63,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 2,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 42,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 4,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Менеджер по продажам · middle · Москва · office · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 0,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 36,
+          "benchmark_segment": "Менеджер по продажам · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Менеджер по продажам · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 94,
+      "benchmark_company_count": 73,
+      "benchmark_segment": "Менеджер по продажам · middle · Москва · office · 15–45 дней",
+      "primary_metric": null,
+      "hypotheses": [],
+      "recommendation": "Сохраните текущие условия и повторите сравнение после следующей недели наблюдений.",
+      "potential_impact": null,
+      "impact_unit": "",
+      "confidence_level": "medium",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "После приглашения известны статусы 67% откликов. Поздние этапы видны частично."
+      ],
+      "success_metric": "",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Измеренные этапы воронки близки к рынку",
+      "short_problem": "Измеренные этапы воронки близки к рынку.",
+      "cause_with_evidence": "Просмотров за день публикации — 21,1, рынок — 20,8.",
+      "next_action": "Используйте эту воронку для сравнения при следующем открытии.",
+      "funnel": {
+        "views": 571,
+        "applies": 54,
+        "invites": 12,
+        "interviews": 5,
+        "offers": 4,
+        "hires": 1,
+        "rejects_by_company": 42,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 41,
+        "rejected_interview": 1,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.51852,
+        "share_salary_above_range": 0.14815,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 15.29722,
+        "share_status_known": 0.92593,
+        "n_applies": 54,
+        "share_overqualified": 0.09259,
+        "share_underqualified": 0.18519
+      },
+      "quality": {
+        "days_observed": 27,
+        "applies_with_views": 54,
+        "post_invite_status_coverage": 0.6666666666666666,
+        "observed_offer_decisions": 1,
+        "responses_observed": 53,
+        "mature_applications": 39,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 10,
+            "invites": 4
+          },
+          "other": {
+            "decisions": 18,
+            "invites": 5
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0004",
+      "role": "Аналитик данных",
+      "grade": "junior",
+      "city": "Москва",
+      "remote": "hybrid",
+      "status": "open",
+      "published_at": "2026-10-03",
+      "closed_at": null,
+      "salary_from": 70000.0,
+      "positions": 5,
+      "salary_to": 87000.0,
+      "age_days": 57,
+      "diagnostic_status": "problem",
+      "problem_category": "attraction",
+      "affected_stage": "Просмотры → отклики",
+      "severity": "high",
+      "priority_score": 90,
+      "evidence": [
+        "Доля просмотров с откликом — 4 %, медиана рынка — 8 %.",
+        "База показателя — 1220. В рыночной выборке 42 вакансий из 37 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 21.40351,
+        "view_to_apply": 0.04344,
+        "share_relevant": 0.24528,
+        "apply_to_invite": 0.17021,
+        "relevant_invite_rate": 0.38462,
+        "median_hours_to_first_action": 16.25306,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.0,
+        "salary_midpoint": 78500.0,
+        "remote_share": 0.0,
+        "share_status_known": 0.90566,
+        "share_salary_above_range": 0.71698,
+        "screening_quality_gap": 0.21429,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 12.04167,
+        "interview_to_offer": 0.66667,
+        "interview_to_offer_days": 3.52083,
+        "offer_to_hire": 0.0,
+        "offer_to_hire_days": null
+      },
+      "benchmark_metrics": {
+        "views_per_day": 22.45012,
+        "view_to_apply": 0.07511,
+        "share_relevant": 0.3798,
+        "apply_to_invite": 0.21875,
+        "relevant_invite_rate": 0.40909,
+        "screening_quality_gap": 0.15217,
+        "median_hours_to_first_action": 17.1634,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 101500.0,
+        "remote_share": 0.5655,
+        "share_status_known": 0.98717,
+        "share_salary_above_range": 0.3274,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.9375,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.34375,
+        "offer_to_hire": 0.5,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 57,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 1220,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 53,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 47,
+          "benchmark_sample_size": 41,
+          "benchmark_company_count": 36,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 13,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 7,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 26,
+          "benchmark_segment": "Аналитик данных · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 53,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 47,
+          "benchmark_sample_size": 41,
+          "benchmark_company_count": 36,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 2,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 170,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Аналитик данных · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 458,
+          "benchmark_company_count": 145,
+          "benchmark_segment": "Аналитик данных · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 53,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 53,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 3,
+          "benchmark_sample_size": 34,
+          "benchmark_company_count": 26,
+          "benchmark_segment": "Аналитик данных · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 4,
+          "benchmark_sample_size": 53,
+          "benchmark_company_count": 43,
+          "benchmark_segment": "Аналитик данных · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 3,
+          "benchmark_sample_size": 34,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 2,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 25,
+          "benchmark_segment": "Аналитик данных · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 2,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Аналитик данных · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 57,
+          "benchmark_company_count": 45,
+          "benchmark_segment": "Аналитик данных · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 42,
+      "benchmark_company_count": 37,
+      "benchmark_segment": "Аналитик данных · junior · Москва · hybrid · все сроки публикации",
+      "primary_metric": "view_to_apply",
+      "hypotheses": [
+        "Середина вилки ниже медианы сегмента на 23 %. Это может сдерживать отклики."
+      ],
+      "recommendation": "Обсудите с нанимающим руководителем вилку и укажите согласованную сумму в первых строках вакансии.",
+      "potential_impact": 38.6,
+      "impact_unit": "дополнительных откликов",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "После приглашения известны статусы 44% откликов. Поздние этапы видны частично.",
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Конверсия просмотра в отклик",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "После просмотра вакансии кандидаты редко откликаются",
+      "short_problem": "После просмотра вакансии кандидаты редко откликаются.",
+      "cause_with_evidence": "Середина вилки ниже медианы на 23%, поэтому зарплата может сдерживать отклики.",
+      "next_action": "Согласуйте рыночную вилку и опубликуйте её в карточке.",
+      "funnel": {
+        "views": 1220,
+        "applies": 53,
+        "invites": 9,
+        "interviews": 4,
+        "offers": 2,
+        "hires": 0,
+        "rejects_by_company": 45,
+        "rejects_by_candidate": 2,
+        "rejected_screening": 44,
+        "rejected_interview": 1,
+        "withdrawn": 0,
+        "offer_declined": 2
+      },
+      "profile": {
+        "share_relevant": 0.24528,
+        "share_salary_above_range": 0.71698,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 16.25306,
+        "share_status_known": 0.90566,
+        "n_applies": 53,
+        "share_overqualified": 0.24528,
+        "share_underqualified": 0.07547
+      },
+      "quality": {
+        "days_observed": 57,
+        "applies_with_views": 53,
+        "post_invite_status_coverage": 0.4444444444444444,
+        "observed_offer_decisions": 2,
+        "responses_observed": 53,
+        "mature_applications": 47,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 6,
+            "invites": 3
+          },
+          "other": {
+            "decisions": 7,
+            "invites": 2
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0005",
+      "role": "Python-разработчик",
+      "grade": "middle",
+      "city": "Екатеринбург",
+      "remote": "remote",
+      "status": "open",
+      "published_at": "2026-09-08",
+      "closed_at": null,
+      "salary_from": 113000.0,
+      "positions": 4,
+      "salary_to": 141000.0,
+      "age_days": 82,
+      "diagnostic_status": "normal",
+      "problem_category": null,
+      "affected_stage": null,
+      "severity": "low",
+      "priority_score": 0,
+      "evidence": [
+        "Просмотров за день публикации — 13,1, рынок — 12,5.",
+        "Доля просмотров с откликом — 6 %, рынок — 6 %.",
+        "Резюме с нужной ролью, грейдом и опытом — 32 %, рынок — 35 %."
+      ],
+      "actual_metrics": {
+        "views_per_day": 13.08537,
+        "view_to_apply": 0.06151,
+        "share_relevant": 0.31818,
+        "apply_to_invite": 0.17742,
+        "relevant_invite_rate": 0.28571,
+        "median_hours_to_first_action": 14.66944,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 127000.0,
+        "remote_share": 1.0,
+        "share_status_known": 0.98485,
+        "share_salary_above_range": 0.54545,
+        "screening_quality_gap": 0.14423,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.45833,
+        "interview_to_offer": 0.42857,
+        "interview_to_offer_days": 3.33333,
+        "offer_to_hire": 0.66667,
+        "offer_to_hire_days": 4.125
+      },
+      "benchmark_metrics": {
+        "views_per_day": 12.45217,
+        "view_to_apply": 0.0624,
+        "share_relevant": 0.3458,
+        "apply_to_invite": 0.16667,
+        "relevant_invite_rate": 0.4,
+        "screening_quality_gap": 0.0873,
+        "median_hours_to_first_action": 20.78604,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.625,
+        "salary_midpoint": 169500.0,
+        "remote_share": 0.69744,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.27679,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.54167,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.4375,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.54167
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 82,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 1073,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 66,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 62,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 21,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 13,
+          "benchmark_sample_size": 97,
+          "benchmark_company_count": 74,
+          "benchmark_segment": "Python-разработчик · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "median_hours_to_first_action": {
+          "denominator": 66,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 62,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 3,
+          "benchmark_sample_size": 131,
+          "benchmark_company_count": 89,
+          "benchmark_segment": "Python-разработчик · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 103,
+          "benchmark_company_count": 73,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 195,
+          "benchmark_company_count": 109,
+          "benchmark_segment": "Python-разработчик · Екатеринбург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 66,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 66,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 7,
+          "benchmark_sample_size": 105,
+          "benchmark_company_count": 77,
+          "benchmark_segment": "Python-разработчик · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 9,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 31,
+          "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 7,
+          "benchmark_sample_size": 113,
+          "benchmark_company_count": 80,
+          "benchmark_segment": "Python-разработчик · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 3,
+          "benchmark_sample_size": 109,
+          "benchmark_company_count": 78,
+          "benchmark_segment": "Python-разработчик · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 3,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Python-разработчик · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 2,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 52,
+          "benchmark_segment": "Python-разработчик · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 40,
+      "benchmark_company_count": 34,
+      "benchmark_segment": "Python-разработчик · middle · Екатеринбург · remote · более 45 дней",
+      "primary_metric": null,
+      "hypotheses": [],
+      "recommendation": "Сохраните текущие условия и повторите сравнение после следующей недели наблюдений.",
+      "potential_impact": null,
+      "impact_unit": "",
+      "confidence_level": "medium",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка."
+      ],
+      "success_metric": "",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Измеренные этапы воронки близки к рынку",
+      "short_problem": "Измеренные этапы воронки близки к рынку.",
+      "cause_with_evidence": "Просмотров за день публикации — 13,1, рынок — 12,5.",
+      "next_action": "Сравните показатели после следующей недели наблюдений.",
+      "funnel": {
+        "views": 1073,
+        "applies": 66,
+        "invites": 11,
+        "interviews": 9,
+        "offers": 3,
+        "hires": 2,
+        "rejects_by_company": 60,
+        "rejects_by_candidate": 1,
+        "rejected_screening": 55,
+        "rejected_interview": 5,
+        "withdrawn": 0,
+        "offer_declined": 1
+      },
+      "profile": {
+        "share_relevant": 0.31818,
+        "share_salary_above_range": 0.54545,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 14.66944,
+        "share_status_known": 0.98485,
+        "n_applies": 66,
+        "share_overqualified": 0.09091,
+        "share_underqualified": 0.27273
+      },
+      "quality": {
+        "days_observed": 82,
+        "applies_with_views": 66,
+        "post_invite_status_coverage": 0.9090909090909091,
+        "observed_offer_decisions": 3,
+        "responses_observed": 66,
+        "mature_applications": 62,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 8,
+            "invites": 3
+          },
+          "other": {
+            "decisions": 13,
+            "invites": 3
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0006",
+      "role": "Python-разработчик",
+      "grade": "middle",
+      "city": "Москва",
+      "remote": "office",
+      "status": "closed",
+      "published_at": "2026-06-15",
+      "closed_at": "2026-07-02",
+      "salary_from": 218000.0,
+      "positions": 1,
+      "salary_to": 271000.0,
+      "age_days": 18,
+      "diagnostic_status": "normal",
+      "problem_category": null,
+      "affected_stage": null,
+      "severity": "low",
+      "priority_score": 0,
+      "evidence": [
+        "Просмотров за день публикации — 23,3, рынок — 26,0.",
+        "Доля просмотров с откликом — 5 %, рынок — 6 %.",
+        "Резюме с нужной ролью, грейдом и опытом — 33 %, рынок — 43 %."
+      ],
+      "actual_metrics": {
+        "views_per_day": 23.33333,
+        "view_to_apply": 0.05,
+        "share_relevant": 0.33333,
+        "apply_to_invite": 0.23077,
+        "relevant_invite_rate": 0.57143,
+        "median_hours_to_first_action": 15.17167,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 1.0,
+        "salary_midpoint": 244500.0,
+        "remote_share": 0.0,
+        "share_status_known": 0.90476,
+        "share_salary_above_range": 0.14286,
+        "screening_quality_gap": 0.16667,
+        "invite_to_interview": null,
+        "invite_to_interview_days": 8.58333,
+        "interview_to_offer": null,
+        "interview_to_offer_days": 5.0,
+        "offer_to_hire": null,
+        "offer_to_hire_days": 1.75
+      },
+      "benchmark_metrics": {
+        "views_per_day": 25.97436,
+        "view_to_apply": 0.06138,
+        "share_relevant": 0.42527,
+        "apply_to_invite": 0.21429,
+        "relevant_invite_rate": 0.42105,
+        "screening_quality_gap": 0.10615,
+        "median_hours_to_first_action": 18.35889,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.63636,
+        "salary_midpoint": 246000.0,
+        "remote_share": 0.72177,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.0625,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.64583,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.51042,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.54167
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 18,
+          "benchmark_sample_size": 49,
+          "benchmark_company_count": 41,
+          "benchmark_segment": "Python-разработчик · Москва · office · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 420,
+          "benchmark_sample_size": 157,
+          "benchmark_company_count": 96,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 21,
+          "benchmark_sample_size": 162,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 13,
+          "benchmark_sample_size": 161,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 7,
+          "benchmark_sample_size": 138,
+          "benchmark_company_count": 88,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "screening_quality_gap": {
+          "denominator": 4,
+          "benchmark_sample_size": 48,
+          "benchmark_company_count": 41,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 20,
+          "benchmark_sample_size": 162,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 13,
+          "benchmark_sample_size": 162,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 1,
+          "benchmark_sample_size": 65,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Python-разработчик · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 233,
+          "benchmark_company_count": 119,
+          "benchmark_segment": "Python-разработчик · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 496,
+          "benchmark_company_count": 142,
+          "benchmark_segment": "Python-разработчик · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 21,
+          "benchmark_sample_size": 162,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 21,
+          "benchmark_sample_size": 162,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 0,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 74,
+          "benchmark_company_count": 53,
+          "benchmark_segment": "Python-разработчик · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 0,
+          "benchmark_sample_size": 45,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Python-разработчик · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 58,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Python-разработчик · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 0,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Python-разработчик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 64,
+          "benchmark_company_count": 54,
+          "benchmark_segment": "Python-разработчик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 49,
+      "benchmark_company_count": 41,
+      "benchmark_segment": "Python-разработчик · Москва · office · все сроки публикации",
+      "primary_metric": null,
+      "hypotheses": [],
+      "recommendation": "Сохраните текущие условия и повторите сравнение после следующей недели наблюдений.",
+      "potential_impact": null,
+      "impact_unit": "",
+      "confidence_level": "medium",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "После приглашения известны статусы 60% откликов. Поздние этапы видны частично."
+      ],
+      "success_metric": "",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Измеренные этапы воронки близки к рынку",
+      "short_problem": "Измеренные этапы воронки близки к рынку.",
+      "cause_with_evidence": "Просмотров за день публикации — 23,3, рынок — 26,0.",
+      "next_action": "Используйте эту воронку для сравнения при следующем открытии.",
+      "funnel": {
+        "views": 420,
+        "applies": 21,
+        "invites": 5,
+        "interviews": 1,
+        "offers": 1,
+        "hires": 1,
+        "rejects_by_company": 15,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 15,
+        "rejected_interview": 0,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.33333,
+        "share_salary_above_range": 0.14286,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 15.17167,
+        "share_status_known": 0.90476,
+        "n_applies": 21,
+        "share_overqualified": 0.04762,
+        "share_underqualified": 0.19048
+      },
+      "quality": {
+        "days_observed": 18,
+        "applies_with_views": 21,
+        "post_invite_status_coverage": 0.6,
+        "observed_offer_decisions": 1,
+        "responses_observed": 20,
+        "mature_applications": 13,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 3,
+            "invites": 2
+          },
+          "other": {
+            "decisions": 4,
+            "invites": 2
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0007",
+      "role": "Аналитик данных",
+      "grade": "middle",
+      "city": "Санкт-Петербург",
+      "remote": "remote",
+      "status": "open",
+      "published_at": "2026-09-02",
+      "closed_at": null,
+      "salary_from": 133000.0,
+      "positions": 8,
+      "salary_to": 166000.0,
+      "age_days": 88,
+      "diagnostic_status": "attention",
+      "problem_category": "attraction",
+      "affected_stage": "Просмотры → отклики",
+      "severity": "low",
+      "priority_score": 66,
+      "evidence": [
+        "Доля просмотров с откликом — 5 %, медиана рынка — 8 %.",
+        "База показателя — 1484. В рыночной выборке 37 вакансий из 32 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 16.86364,
+        "view_to_apply": 0.04582,
+        "share_relevant": 0.38235,
+        "apply_to_invite": 0.12903,
+        "relevant_invite_rate": 0.30769,
+        "median_hours_to_first_action": 14.99444,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 1.0,
+        "salary_midpoint": 149500.0,
+        "remote_share": 1.0,
+        "share_status_known": 0.97059,
+        "share_salary_above_range": 0.22059,
+        "screening_quality_gap": 0.20238,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 9.125,
+        "interview_to_offer": 0.66667,
+        "interview_to_offer_days": 2.97917,
+        "offer_to_hire": 1.0,
+        "offer_to_hire_days": 2.14583
+      },
+      "benchmark_metrics": {
+        "views_per_day": 15.80734,
+        "view_to_apply": 0.07712,
+        "share_relevant": 0.36047,
+        "apply_to_invite": 0.19802,
+        "relevant_invite_rate": 0.41588,
+        "screening_quality_gap": 0.11319,
+        "median_hours_to_first_action": 20.21583,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 149000.0,
+        "remote_share": 0.60993,
+        "share_status_known": 0.98413,
+        "share_salary_above_range": 0.20833,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.82292,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.39583,
+        "offer_to_hire": 0.5,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 88,
+          "benchmark_sample_size": 37,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 1484,
+          "benchmark_sample_size": 37,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 68,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 62,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 26,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 14,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 28,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "median_hours_to_first_action": {
+          "denominator": 67,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 62,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 4,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 138,
+          "benchmark_company_count": 92,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 282,
+          "benchmark_company_count": 133,
+          "benchmark_segment": "Аналитик данных · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 68,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 68,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 6,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 6,
+          "benchmark_sample_size": 30,
+          "benchmark_company_count": 26,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 6,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 4,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 4,
+          "benchmark_sample_size": 30,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 4,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Аналитик данных · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 37,
+      "benchmark_company_count": 32,
+      "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
+      "primary_metric": "view_to_apply",
+      "hypotheses": [
+        "Условия или описание роли могут расходиться с ожиданиями читателей."
+      ],
+      "recommendation": "Покажите условия и первые задачи в начале карточки. Сравните конверсию за следующие 100 просмотров.",
+      "potential_impact": 46.4,
+      "impact_unit": "дополнительных откликов",
+      "confidence_level": "medium",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Конверсия просмотра в отклик",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "После просмотра вакансии кандидаты редко откликаются",
+      "short_problem": "После просмотра вакансии кандидаты редко откликаются.",
+      "cause_with_evidence": "Условия могут не подходить читателям — отклик оставляют 5 % при ориентире 8 %.",
+      "next_action": "Покажите вилку и первые задачи в начале вакансии.",
+      "funnel": {
+        "views": 1484,
+        "applies": 68,
+        "invites": 8,
+        "interviews": 6,
+        "offers": 4,
+        "hires": 4,
+        "rejects_by_company": 61,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 59,
+        "rejected_interview": 2,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.38235,
+        "share_salary_above_range": 0.22059,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 14.99444,
+        "share_status_known": 0.97059,
+        "n_applies": 68,
+        "share_overqualified": 0.07353,
+        "share_underqualified": 0.13235
+      },
+      "quality": {
+        "days_observed": 88,
+        "applies_with_views": 68,
+        "post_invite_status_coverage": 0.75,
+        "observed_offer_decisions": 4,
+        "responses_observed": 67,
+        "mature_applications": 62,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 12,
+            "invites": 5
+          },
+          "other": {
+            "decisions": 14,
+            "invites": 3
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0008",
+      "role": "Продакт-менеджер",
+      "grade": "middle",
+      "city": "Москва",
+      "remote": "hybrid",
+      "status": "open",
+      "published_at": "2026-10-04",
+      "closed_at": null,
+      "salary_from": 221000.0,
+      "positions": 5,
+      "salary_to": 275000.0,
+      "age_days": 56,
+      "diagnostic_status": "problem",
+      "problem_category": "attraction",
+      "affected_stage": "Просмотры → отклики",
+      "severity": "high",
+      "priority_score": 87,
+      "evidence": [
+        "Доля просмотров с откликом — 4 %, медиана рынка — 7 %.",
+        "База показателя — 1100. В рыночной выборке 59 вакансий из 46 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 19.64286,
+        "view_to_apply": 0.04273,
+        "share_relevant": 0.31915,
+        "apply_to_invite": 0.07317,
+        "relevant_invite_rate": 0.26667,
+        "median_hours_to_first_action": 15.94917,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 1.0,
+        "salary_midpoint": 248000.0,
+        "remote_share": 0.0,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.0,
+        "screening_quality_gap": 0.11111,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 8.66667,
+        "interview_to_offer": 1.0,
+        "interview_to_offer_days": 2.83333,
+        "offer_to_hire": 1.0,
+        "offer_to_hire_days": 4.75
+      },
+      "benchmark_metrics": {
+        "views_per_day": 16.64655,
+        "view_to_apply": 0.07068,
+        "share_relevant": 0.33333,
+        "apply_to_invite": 0.18,
+        "relevant_invite_rate": 0.3856,
+        "screening_quality_gap": 0.09583,
+        "median_hours_to_first_action": 20.07694,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 215500.0,
+        "remote_share": 0.37209,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.07454,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.60417,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.40625,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.60417
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 56,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 1100,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 47,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 41,
+          "benchmark_sample_size": 56,
+          "benchmark_company_count": 42,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 15,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 31,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 9,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 47,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 41,
+          "benchmark_sample_size": 57,
+          "benchmark_company_count": 43,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 3,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 35,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 193,
+          "benchmark_company_count": 107,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 387,
+          "benchmark_company_count": 138,
+          "benchmark_segment": "Продакт-менеджер · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 47,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 47,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 3,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 3,
+          "benchmark_sample_size": 55,
+          "benchmark_company_count": 43,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 3,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 3,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 3,
+          "benchmark_sample_size": 13,
+          "benchmark_company_count": 13,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 3,
+          "benchmark_sample_size": 8,
+          "benchmark_company_count": 8,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 59,
+      "benchmark_company_count": 46,
+      "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+      "primary_metric": "view_to_apply",
+      "hypotheses": [
+        "В тексте не указаны инструменты и формат работы. Читателю может не хватать конкретики."
+      ],
+      "recommendation": "Добавьте задачи на первый месяц, рабочие инструменты и формат работы. Сравните следующие 100 просмотров.",
+      "potential_impact": 30.7,
+      "impact_unit": "дополнительных откликов",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Конверсия просмотра в отклик",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "После просмотра вакансии кандидаты редко откликаются",
+      "short_problem": "После просмотра вакансии кандидаты редко откликаются.",
+      "cause_with_evidence": "Тексту может не хватать конкретики — в нём не описаны ни инструменты, ни формат работы, а откликаются 4 % читателей.",
+      "next_action": "Покажите вилку и первые задачи в начале вакансии.",
+      "funnel": {
+        "views": 1100,
+        "applies": 47,
+        "invites": 4,
+        "interviews": 3,
+        "offers": 3,
+        "hires": 3,
+        "rejects_by_company": 43,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 43,
+        "rejected_interview": 0,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.31915,
+        "share_salary_above_range": 0.0,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 15.94917,
+        "share_status_known": 1.0,
+        "n_applies": 47,
+        "share_overqualified": 0.04255,
+        "share_underqualified": 0.06383
+      },
+      "quality": {
+        "days_observed": 56,
+        "applies_with_views": 47,
+        "post_invite_status_coverage": 1.0,
+        "observed_offer_decisions": 3,
+        "responses_observed": 47,
+        "mature_applications": 41,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 6,
+            "invites": 2
+          },
+          "other": {
+            "decisions": 9,
+            "invites": 2
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0009",
+      "role": "Тестировщик",
+      "grade": "junior",
+      "city": "Москва",
+      "remote": "hybrid",
+      "status": "closed",
+      "published_at": "2026-08-17",
+      "closed_at": "2026-10-02",
+      "salary_from": 81000.0,
+      "positions": 4,
+      "salary_to": 100000.0,
+      "age_days": 47,
+      "diagnostic_status": "problem",
+      "problem_category": "attraction",
+      "affected_stage": "Просмотры → отклики",
+      "severity": "high",
+      "priority_score": 87,
+      "evidence": [
+        "Доля просмотров с откликом — 3 %, медиана рынка — 8 %.",
+        "База показателя — 1018. В рыночной выборке 38 вакансий из 29 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 21.65957,
+        "view_to_apply": 0.03242,
+        "share_relevant": 0.45455,
+        "apply_to_invite": 0.42857,
+        "relevant_invite_rate": 0.6,
+        "median_hours_to_first_action": 16.35278,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 90500.0,
+        "remote_share": 0.0,
+        "share_status_known": 0.93939,
+        "share_salary_above_range": 0.39394,
+        "screening_quality_gap": 0.48214,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 12.58333,
+        "interview_to_offer": 0.625,
+        "interview_to_offer_days": 3.39583,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.625
+      },
+      "benchmark_metrics": {
+        "views_per_day": 16.4912,
+        "view_to_apply": 0.083,
+        "share_relevant": 0.35643,
+        "apply_to_invite": 0.18179,
+        "relevant_invite_rate": 0.41176,
+        "screening_quality_gap": 0.06154,
+        "median_hours_to_first_action": 18.62931,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.75,
+        "salary_midpoint": 92000.0,
+        "remote_share": 0.35522,
+        "share_status_known": 0.99573,
+        "share_salary_above_range": 0.31461,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.625,
+        "interview_to_offer": 0.53333,
+        "interview_to_offer_days": 3.29167,
+        "offer_to_hire": 0.625,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 47,
+          "benchmark_sample_size": 38,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 1018,
+          "benchmark_sample_size": 38,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 33,
+          "benchmark_sample_size": 38,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 28,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 15,
+          "benchmark_sample_size": 41,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Тестировщик · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 8,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Тестировщик · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 32,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 28,
+          "benchmark_sample_size": 38,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 6,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 26,
+          "benchmark_segment": "Тестировщик · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 135,
+          "benchmark_company_count": 89,
+          "benchmark_segment": "Тестировщик · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 335,
+          "benchmark_company_count": 133,
+          "benchmark_segment": "Тестировщик · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 33,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 31,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 33,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 8,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Тестировщик · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview_days": {
+          "denominator": 9,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 31,
+          "benchmark_segment": "Тестировщик · junior · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 8,
+          "benchmark_sample_size": 48,
+          "benchmark_company_count": 40,
+          "benchmark_segment": "Тестировщик · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer_days": {
+          "denominator": 6,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 41,
+          "benchmark_segment": "Тестировщик · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire": {
+          "denominator": 5,
+          "benchmark_sample_size": 9,
+          "benchmark_company_count": 9,
+          "benchmark_segment": "Тестировщик · junior · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 4,
+          "benchmark_sample_size": 37,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Тестировщик · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 38,
+      "benchmark_company_count": 29,
+      "benchmark_segment": "Тестировщик · junior · Москва · hybrid · все сроки публикации",
+      "primary_metric": "view_to_apply",
+      "hypotheses": [
+        "Для junior указан опыт от трёх лет. Это требование может отсекать начинающих."
+      ],
+      "recommendation": "Для следующего открытия вакансии. Согласуйте минимальный опыт с руководителем и замените требование стажа примерами задач.",
+      "potential_impact": 51.5,
+      "impact_unit": "дополнительных откликов",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Конверсия просмотра в отклик",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "После просмотра вакансии кандидаты редко откликаются",
+      "short_problem": "После просмотра вакансии кандидаты редко откликаются.",
+      "cause_with_evidence": "Требование трёх лет опыта для junior может сдерживать отклики — их оставляют 3 % читателей.",
+      "next_action": "При следующем открытии согласуйте минимальный опыт и опишите требования через задачи.",
+      "funnel": {
+        "views": 1018,
+        "applies": 33,
+        "invites": 12,
+        "interviews": 9,
+        "offers": 6,
+        "hires": 4,
+        "rejects_by_company": 23,
+        "rejects_by_candidate": 2,
+        "rejected_screening": 20,
+        "rejected_interview": 3,
+        "withdrawn": 0,
+        "offer_declined": 2
+      },
+      "profile": {
+        "share_relevant": 0.45455,
+        "share_salary_above_range": 0.39394,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 16.35278,
+        "share_status_known": 0.93939,
+        "n_applies": 33,
+        "share_overqualified": 0.06061,
+        "share_underqualified": 0.0
+      },
+      "quality": {
+        "days_observed": 47,
+        "applies_with_views": 33,
+        "post_invite_status_coverage": 0.8333333333333334,
+        "observed_offer_decisions": 6,
+        "responses_observed": 32,
+        "mature_applications": 28,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 7,
+            "invites": 6
+          },
+          "other": {
+            "decisions": 8,
+            "invites": 3
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0010",
+      "role": "Продакт-менеджер",
+      "grade": "middle",
+      "city": "Санкт-Петербург",
+      "remote": "remote",
+      "status": "closed",
+      "published_at": "2026-10-01",
+      "closed_at": "2026-11-20",
+      "salary_from": 158000.0,
+      "positions": 4,
+      "salary_to": 196000.0,
+      "age_days": 51,
+      "diagnostic_status": "problem",
+      "problem_category": "process",
+      "affected_stage": "Отклики → первый ответ",
+      "severity": "high",
+      "priority_score": 83,
+      "evidence": [
+        "Медиана времени до первого действия, ч — 99,1, медиана рынка — 22,5.",
+        "База показателя — 56. В рыночной выборке 47 вакансий из 38 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 14.15686,
+        "view_to_apply": 0.0831,
+        "share_relevant": 0.36667,
+        "apply_to_invite": 0.26415,
+        "relevant_invite_rate": 0.61905,
+        "median_hours_to_first_action": 99.09083,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.8,
+        "salary_midpoint": 177000.0,
+        "remote_share": 1.0,
+        "share_status_known": 0.96667,
+        "share_salary_above_range": 0.21667,
+        "screening_quality_gap": 0,
+        "invite_to_interview": 0.875,
+        "invite_to_interview_days": 12.97917,
+        "interview_to_offer": 0.75,
+        "interview_to_offer_days": 3.5,
+        "offer_to_hire": 0.75,
+        "offer_to_hire_days": 2.72917
+      },
+      "benchmark_metrics": {
+        "views_per_day": 13.80392,
+        "view_to_apply": 0.07018,
+        "share_relevant": 0.32532,
+        "apply_to_invite": 0.16667,
+        "relevant_invite_rate": 0.40901,
+        "screening_quality_gap": 0.09079,
+        "median_hours_to_first_action": 22.50389,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 182500.0,
+        "remote_share": 0.39819,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.15653,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 11.5,
+        "interview_to_offer": 0.5359,
+        "interview_to_offer_days": 3.41667,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 51,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 722,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 60,
+          "benchmark_sample_size": 46,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 53,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 21,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 11,
+          "benchmark_sample_size": 54,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 56,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 53,
+          "benchmark_sample_size": 45,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 5,
+          "benchmark_sample_size": 91,
+          "benchmark_company_count": 70,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 105,
+          "benchmark_company_count": 75,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 221,
+          "benchmark_company_count": 119,
+          "benchmark_segment": "Продакт-менеджер · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 60,
+          "benchmark_sample_size": 48,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 60,
+          "benchmark_sample_size": 48,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 8,
+          "benchmark_sample_size": 65,
+          "benchmark_company_count": 54,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview_days": {
+          "denominator": 8,
+          "benchmark_sample_size": 30,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 8,
+          "benchmark_sample_size": 70,
+          "benchmark_company_count": 58,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer_days": {
+          "denominator": 6,
+          "benchmark_sample_size": 69,
+          "benchmark_company_count": 57,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire": {
+          "denominator": 4,
+          "benchmark_sample_size": 13,
+          "benchmark_company_count": 13,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 4,
+          "benchmark_sample_size": 16,
+          "benchmark_company_count": 16,
+          "benchmark_segment": "Продакт-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 47,
+      "benchmark_company_count": 38,
+      "benchmark_segment": "Продакт-менеджер · middle · Санкт-Петербург · remote · все сроки публикации",
+      "primary_metric": "median_hours_to_first_action",
+      "hypotheses": [
+        "Очередь может ждать первого разбора дольше, чем у похожих работодателей."
+      ],
+      "recommendation": "Для следующего открытия вакансии. Назначьте ответственного за новые отклики и поставьте проверку очереди дважды в день.",
+      "potential_impact": 76.6,
+      "impact_unit": "часов сокращения медианы",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Медиана часов до первого действия",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Отклики долго ждут первого разбора",
+      "short_problem": "Отклики долго ждут первого разбора.",
+      "cause_with_evidence": "Возможно, очередь разбирают редко — до первого действия проходит 99 ч при ориентире 23 ч.",
+      "next_action": "При следующем открытии назначьте ответственного за ежедневный разбор новых откликов.",
+      "funnel": {
+        "views": 722,
+        "applies": 60,
+        "invites": 15,
+        "interviews": 8,
+        "offers": 6,
+        "hires": 4,
+        "rejects_by_company": 43,
+        "rejects_by_candidate": 2,
+        "rejected_screening": 41,
+        "rejected_interview": 2,
+        "withdrawn": 1,
+        "offer_declined": 1
+      },
+      "profile": {
+        "share_relevant": 0.36667,
+        "share_salary_above_range": 0.21667,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 99.09083,
+        "share_status_known": 0.96667,
+        "n_applies": 60,
+        "share_overqualified": 0.05,
+        "share_underqualified": 0.08333
+      },
+      "quality": {
+        "days_observed": 51,
+        "applies_with_views": 60,
+        "post_invite_status_coverage": 0.8666666666666667,
+        "observed_offer_decisions": 5,
+        "responses_observed": 56,
+        "mature_applications": 53,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 10,
+            "invites": 5
+          },
+          "other": {
+            "decisions": 11,
+            "invites": 8
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0011",
+      "role": "HR-менеджер",
+      "grade": "middle",
+      "city": "Москва",
+      "remote": "hybrid",
+      "status": "open",
+      "published_at": "2026-10-06",
+      "closed_at": null,
+      "salary_from": 124000.0,
+      "positions": 6,
+      "salary_to": 154000.0,
+      "age_days": 54,
+      "diagnostic_status": "problem",
+      "problem_category": "process",
+      "affected_stage": "Отклики → первый ответ",
+      "severity": "high",
+      "priority_score": 99,
+      "evidence": [
+        "Медиана времени до первого действия, ч — 235,1, медиана рынка — 19,3.",
+        "База показателя — 33. В рыночной выборке 42 вакансий из 38 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 15.53704,
+        "view_to_apply": 0.09774,
+        "share_relevant": 0.2439,
+        "apply_to_invite": 0.0,
+        "relevant_invite_rate": 0.75,
+        "median_hours_to_first_action": 235.11944,
+        "share_unprocessed_7d": 1.0,
+        "offer_accept": 0.6,
+        "salary_midpoint": 139000.0,
+        "remote_share": 0.0,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.18293,
+        "screening_quality_gap": 0.13333,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 8.54167,
+        "interview_to_offer": 0.83333,
+        "interview_to_offer_days": 3.875,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 2.70833
+      },
+      "benchmark_metrics": {
+        "views_per_day": 12.8172,
+        "view_to_apply": 0.09063,
+        "share_relevant": 0.29793,
+        "apply_to_invite": 0.17722,
+        "relevant_invite_rate": 0.36364,
+        "screening_quality_gap": 0.06993,
+        "median_hours_to_first_action": 19.32451,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 134250.0,
+        "remote_share": 0.23322,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.17391,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.5625,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.33333,
+        "offer_to_hire": 0.625,
+        "offer_to_hire_days": 3.75
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 54,
+          "benchmark_sample_size": 37,
+          "benchmark_company_count": 36,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 839,
+          "benchmark_sample_size": 37,
+          "benchmark_company_count": 36,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 82,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 70,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 8,
+          "benchmark_sample_size": 38,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "HR-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "screening_quality_gap": {
+          "denominator": 3,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "HR-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 33,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 70,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 5,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "HR-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 126,
+          "benchmark_company_count": 89,
+          "benchmark_segment": "HR-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 283,
+          "benchmark_company_count": 123,
+          "benchmark_segment": "HR-менеджер · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 82,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 82,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 5,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "HR-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 6,
+          "benchmark_sample_size": 37,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "HR-менеджер · middle · Москва · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 6,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 40,
+          "benchmark_segment": "HR-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 5,
+          "benchmark_sample_size": 54,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "HR-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire": {
+          "denominator": 5,
+          "benchmark_sample_size": 10,
+          "benchmark_company_count": 9,
+          "benchmark_segment": "HR-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 3,
+          "benchmark_sample_size": 9,
+          "benchmark_company_count": 9,
+          "benchmark_segment": "HR-менеджер · middle · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 42,
+      "benchmark_company_count": 38,
+      "benchmark_segment": "HR-менеджер · middle · Москва · hybrid · все сроки публикации",
+      "primary_metric": "median_hours_to_first_action",
+      "hypotheses": [
+        "Очередь может ждать первого разбора дольше, чем у похожих работодателей."
+      ],
+      "recommendation": "Назначьте ответственного за новые отклики и поставьте проверку очереди дважды в день.",
+      "potential_impact": 215.8,
+      "impact_unit": "часов сокращения медианы",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Медиана часов до первого действия",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Отклики долго ждут первого разбора",
+      "short_problem": "Отклики долго ждут первого разбора.",
+      "cause_with_evidence": "Возможно, очередь разбирают редко — до первого действия проходит 235 ч при ориентире 19 ч.",
+      "next_action": "Назначьте ответственного за ежедневный разбор новых откликов.",
+      "funnel": {
+        "views": 839,
+        "applies": 82,
+        "invites": 7,
+        "interviews": 6,
+        "offers": 5,
+        "hires": 3,
+        "rejects_by_company": 19,
+        "rejects_by_candidate": 16,
+        "rejected_screening": 18,
+        "rejected_interview": 1,
+        "withdrawn": 14,
+        "offer_declined": 2
+      },
+      "profile": {
+        "share_relevant": 0.2439,
+        "share_salary_above_range": 0.18293,
+        "share_unprocessed_7d": 1.0,
+        "median_hours_to_first_action": 235.11944,
+        "share_status_known": 1.0,
+        "n_applies": 82,
+        "share_overqualified": 0.04878,
+        "share_underqualified": 0.09756
+      },
+      "quality": {
+        "days_observed": 54,
+        "applies_with_views": 82,
+        "post_invite_status_coverage": 1.0,
+        "observed_offer_decisions": 5,
+        "responses_observed": 33,
+        "mature_applications": 70,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 5,
+            "invites": 4
+          },
+          "other": {
+            "decisions": 3,
+            "invites": 2
+          }
+        }
+      },
+      "secondary_signals": [
+        {
+          "category": "process",
+          "metric": "share_unprocessed_7d",
+          "evidence": "Без решения за первые 7 дней — 100 %, медиана рынка — 0 %."
+        }
+      ]
+    },
+    {
+      "vacancy_id": "v0012",
+      "role": "Аналитик данных",
+      "grade": "junior",
+      "city": "Москва",
+      "remote": "remote",
+      "status": "open",
+      "published_at": "2026-10-26",
+      "closed_at": null,
+      "salary_from": 89000.0,
+      "positions": 12,
+      "salary_to": 111000.0,
+      "age_days": 34,
+      "diagnostic_status": "problem",
+      "problem_category": "profile",
+      "affected_stage": "Отклики → подходящие резюме",
+      "severity": "medium",
+      "priority_score": 79,
+      "evidence": [
+        "Резюме с нужной ролью, грейдом и опытом — 15 %, медиана рынка — 42 %.",
+        "База показателя — 281. В рыночной выборке 59 вакансий из 51 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 100.08824,
+        "view_to_apply": 0.08257,
+        "share_relevant": 0.14947,
+        "apply_to_invite": 0.10714,
+        "relevant_invite_rate": 0.28571,
+        "median_hours_to_first_action": 15.07333,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.5,
+        "salary_midpoint": 100000.0,
+        "remote_share": 1.0,
+        "share_status_known": 0.96797,
+        "share_salary_above_range": 0.5089,
+        "screening_quality_gap": 0.10714,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 11.04167,
+        "interview_to_offer": 0.375,
+        "interview_to_offer_days": 2.20833,
+        "offer_to_hire": 0.33333,
+        "offer_to_hire_days": 1.5
+      },
+      "benchmark_metrics": {
+        "views_per_day": 25.07895,
+        "view_to_apply": 0.07483,
+        "share_relevant": 0.41509,
+        "apply_to_invite": 0.22064,
+        "relevant_invite_rate": 0.43333,
+        "screening_quality_gap": 0.15217,
+        "median_hours_to_first_action": 17.40333,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 101500.0,
+        "remote_share": 0.5655,
+        "share_status_known": 0.98361,
+        "share_salary_above_range": 0.28486,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.58333,
+        "interview_to_offer": 0.51667,
+        "interview_to_offer_days": 3.375,
+        "offer_to_hire": 0.52273,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 34,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 3403,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 281,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 224,
+          "benchmark_sample_size": 58,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 42,
+          "benchmark_sample_size": 48,
+          "benchmark_company_count": 45,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 28,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "median_hours_to_first_action": {
+          "denominator": 278,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 52,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 224,
+          "benchmark_sample_size": 58,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 4,
+          "benchmark_sample_size": 56,
+          "benchmark_company_count": 42,
+          "benchmark_segment": "Аналитик данных · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 170,
+          "benchmark_company_count": 98,
+          "benchmark_segment": "Аналитик данных · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 458,
+          "benchmark_company_count": 145,
+          "benchmark_segment": "Аналитик данных · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 281,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 52,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 281,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 51,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 6,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 31,
+          "benchmark_segment": "Аналитик данных · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 14,
+          "benchmark_sample_size": 30,
+          "benchmark_company_count": 28,
+          "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 8,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 35,
+          "benchmark_segment": "Аналитик данных · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer_days": {
+          "denominator": 7,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 37,
+          "benchmark_segment": "Аналитик данных · junior · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire": {
+          "denominator": 3,
+          "benchmark_sample_size": 48,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Аналитик данных · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 2,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 48,
+          "benchmark_segment": "Аналитик данных · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 59,
+      "benchmark_company_count": 51,
+      "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
+      "primary_metric": "share_relevant",
+      "hypotheses": [
+        "Формулировки о задачах и опыте могут привлекать кандидатов другого уровня."
+      ],
+      "recommendation": "Уточните в заголовке грейд и опишите обязательный опыт. Проверьте состав следующих 20 резюме.",
+      "potential_impact": 74.6,
+      "impact_unit": "дополнительных подходящих резюме",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Доля релевантных резюме",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Среди откликов мало резюме с нужной ролью и уровнем опыта",
+      "short_problem": "Среди откликов мало резюме с нужной ролью и уровнем опыта.",
+      "cause_with_evidence": "Описание может привлекать людей другого уровня — требованиям соответствуют 15 % резюме при ориентире 42 %.",
+      "next_action": "Уточните грейд и обязательный опыт в заголовке и первых строках.",
+      "funnel": {
+        "views": 3403,
+        "applies": 281,
+        "invites": 33,
+        "interviews": 14,
+        "offers": 7,
+        "hires": 2,
+        "rejects_by_company": 250,
+        "rejects_by_candidate": 2,
+        "rejected_screening": 244,
+        "rejected_interview": 6,
+        "withdrawn": 0,
+        "offer_declined": 2
+      },
+      "profile": {
+        "share_relevant": 0.14947,
+        "share_salary_above_range": 0.5089,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 15.07333,
+        "share_status_known": 0.96797,
+        "n_applies": 281,
+        "share_overqualified": 0.27046,
+        "share_underqualified": 0.07117
+      },
+      "quality": {
+        "days_observed": 34,
+        "applies_with_views": 281,
+        "post_invite_status_coverage": 0.7272727272727273,
+        "observed_offer_decisions": 4,
+        "responses_observed": 278,
+        "mature_applications": 224,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 14,
+            "invites": 5
+          },
+          "other": {
+            "decisions": 28,
+            "invites": 7
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0013",
+      "role": "Python-разработчик",
+      "grade": "middle",
+      "city": "Москва",
+      "remote": "remote",
+      "status": "closed",
+      "published_at": "2026-09-01",
+      "closed_at": "2026-09-18",
+      "salary_from": 213000.0,
+      "positions": 1,
+      "salary_to": 265000.0,
+      "age_days": 18,
+      "diagnostic_status": "problem",
+      "problem_category": "profile",
+      "affected_stage": "Отклики → подходящие резюме",
+      "severity": "high",
+      "priority_score": 72,
+      "evidence": [
+        "Резюме с нужной ролью, грейдом и опытом — 12 %, медиана рынка — 43 %.",
+        "База показателя — 91. В рыночной выборке 132 вакансий из 86 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 92.61111,
+        "view_to_apply": 0.05459,
+        "share_relevant": 0.12088,
+        "apply_to_invite": 0.15,
+        "relevant_invite_rate": 0.6,
+        "median_hours_to_first_action": 15.38278,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 1.0,
+        "salary_midpoint": 239000.0,
+        "remote_share": 1.0,
+        "share_status_known": 0.97802,
+        "share_salary_above_range": 0.10989,
+        "screening_quality_gap": 0.58333,
+        "invite_to_interview": null,
+        "invite_to_interview_days": 8.625,
+        "interview_to_offer": null,
+        "interview_to_offer_days": 3.375,
+        "offer_to_hire": null,
+        "offer_to_hire_days": 1.75
+      },
+      "benchmark_metrics": {
+        "views_per_day": 29.87879,
+        "view_to_apply": 0.06169,
+        "share_relevant": 0.42588,
+        "apply_to_invite": 0.21429,
+        "relevant_invite_rate": 0.42105,
+        "screening_quality_gap": 0.09524,
+        "median_hours_to_first_action": 17.92188,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 246000.0,
+        "remote_share": 0.72177,
+        "share_status_known": 0.98847,
+        "share_salary_above_range": 0.05758,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.625,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.5,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.54167
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 18,
+          "benchmark_sample_size": 130,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 1667,
+          "benchmark_sample_size": 130,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 91,
+          "benchmark_sample_size": 132,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 60,
+          "benchmark_sample_size": 131,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 10,
+          "benchmark_sample_size": 114,
+          "benchmark_company_count": 79,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "screening_quality_gap": {
+          "denominator": 4,
+          "benchmark_sample_size": 43,
+          "benchmark_company_count": 36,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 88,
+          "benchmark_sample_size": 132,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 60,
+          "benchmark_sample_size": 132,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 1,
+          "benchmark_sample_size": 46,
+          "benchmark_company_count": 40,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 233,
+          "benchmark_company_count": 119,
+          "benchmark_segment": "Python-разработчик · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 496,
+          "benchmark_company_count": 142,
+          "benchmark_segment": "Python-разработчик · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 91,
+          "benchmark_sample_size": 132,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 91,
+          "benchmark_sample_size": 132,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 0,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 3,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 0,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 3,
+          "benchmark_sample_size": 43,
+          "benchmark_company_count": 38,
+          "benchmark_segment": "Python-разработчик · middle · Москва · remote · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 0,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Python-разработчик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 1,
+          "benchmark_sample_size": 64,
+          "benchmark_company_count": 54,
+          "benchmark_segment": "Python-разработчик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 132,
+      "benchmark_company_count": 86,
+      "benchmark_segment": "Python-разработчик · middle · Москва · remote · 15–45 дней",
+      "primary_metric": "share_relevant",
+      "hypotheses": [
+        "Формулировки о задачах и опыте могут привлекать кандидатов другого уровня."
+      ],
+      "recommendation": "Для следующего открытия вакансии. Уточните в заголовке грейд и опишите обязательный опыт. Проверьте состав следующих 20 резюме.",
+      "potential_impact": 27.8,
+      "impact_unit": "дополнительных подходящих резюме",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Доля релевантных резюме",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Среди откликов мало резюме с нужной ролью и уровнем опыта",
+      "short_problem": "Среди откликов мало резюме с нужной ролью и уровнем опыта.",
+      "cause_with_evidence": "Описание может привлекать людей другого уровня — требованиям соответствуют 12 % резюме при ориентире 43 %.",
+      "next_action": "При следующем открытии уточните грейд и обязательный опыт в заголовке и первых строках.",
+      "funnel": {
+        "views": 1667,
+        "applies": 91,
+        "invites": 13,
+        "interviews": 3,
+        "offers": 3,
+        "hires": 1,
+        "rejects_by_company": 75,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 75,
+        "rejected_interview": 0,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.12088,
+        "share_salary_above_range": 0.10989,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 15.38278,
+        "share_status_known": 0.97802,
+        "n_applies": 91,
+        "share_overqualified": 0.13187,
+        "share_underqualified": 0.35165
+      },
+      "quality": {
+        "days_observed": 18,
+        "applies_with_views": 91,
+        "post_invite_status_coverage": 0.8461538461538461,
+        "observed_offer_decisions": 1,
+        "responses_observed": 88,
+        "mature_applications": 60,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 6,
+            "invites": 5
+          },
+          "other": {
+            "decisions": 4,
+            "invites": 1
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0014",
+      "role": "Продакт-менеджер",
+      "grade": "junior",
+      "city": "Казань",
+      "remote": "office",
+      "status": "open",
+      "published_at": "2026-08-03",
+      "closed_at": null,
+      "salary_from": 73000.0,
+      "positions": 1,
+      "salary_to": 91000.0,
+      "age_days": 118,
+      "diagnostic_status": "problem",
+      "problem_category": "process",
+      "affected_stage": "Отклики → первый ответ",
+      "severity": "high",
+      "priority_score": 95,
+      "evidence": [
+        "Медиана времени до первого действия, ч — 99,6, медиана рынка — 20,2.",
+        "База показателя — 295. В рыночной выборке 33 вакансий из 30 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 38.31356,
+        "view_to_apply": 0.06768,
+        "share_relevant": 0.06536,
+        "apply_to_invite": 0.07266,
+        "relevant_invite_rate": 0.35,
+        "median_hours_to_first_action": 99.57333,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": null,
+        "salary_midpoint": 82000.0,
+        "remote_share": 0.0,
+        "share_status_known": 0.93791,
+        "share_salary_above_range": 0.54248,
+        "screening_quality_gap": 0.17172,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 9.125,
+        "interview_to_offer": 0.0,
+        "interview_to_offer_days": null,
+        "offer_to_hire": null,
+        "offer_to_hire_days": null
+      },
+      "benchmark_metrics": {
+        "views_per_day": 8.48922,
+        "view_to_apply": 0.07371,
+        "share_relevant": 0.3303,
+        "apply_to_invite": 0.17863,
+        "relevant_invite_rate": 0.41422,
+        "screening_quality_gap": 0.1125,
+        "median_hours_to_first_action": 20.23806,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.52273,
+        "salary_midpoint": 84000.0,
+        "remote_share": 0.32738,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.55319,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.66667,
+        "interview_to_offer": 0.51667,
+        "interview_to_offer_days": 3.375,
+        "offer_to_hire": 0.4375,
+        "offer_to_hire_days": 3.98958
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 118,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Продакт-менеджер · Казань · office · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 4521,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 306,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 289,
+          "benchmark_sample_size": 32,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 20,
+          "benchmark_sample_size": 108,
+          "benchmark_company_count": 78,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 11,
+          "benchmark_sample_size": 40,
+          "benchmark_company_count": 35,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 295,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 289,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 0,
+          "benchmark_sample_size": 70,
+          "benchmark_company_count": 55,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 51,
+          "benchmark_company_count": 43,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 168,
+          "benchmark_company_count": 101,
+          "benchmark_segment": "Продакт-менеджер · Казань · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 306,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 306,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 2,
+          "benchmark_sample_size": 53,
+          "benchmark_company_count": 43,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 2,
+          "benchmark_sample_size": 107,
+          "benchmark_company_count": 74,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 2,
+          "benchmark_sample_size": 54,
+          "benchmark_company_count": 45,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 54,
+          "benchmark_company_count": 45,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 0,
+          "benchmark_sample_size": 10,
+          "benchmark_company_count": 9,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 8,
+          "benchmark_company_count": 8,
+          "benchmark_segment": "Продакт-менеджер · junior · более 45 дней",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 33,
+      "benchmark_company_count": 30,
+      "benchmark_segment": "Продакт-менеджер · junior · Казань · более 45 дней",
+      "primary_metric": "median_hours_to_first_action",
+      "hypotheses": [
+        "Очередь может ждать первого разбора дольше, чем у похожих работодателей."
+      ],
+      "recommendation": "Назначьте ответственного за новые отклики и поставьте проверку очереди дважды в день.",
+      "potential_impact": 79.3,
+      "impact_unit": "часов сокращения медианы",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "После приглашения известны статусы 10% откликов. Поздние этапы видны частично.",
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Медиана часов до первого действия",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Отклики долго ждут первого разбора",
+      "short_problem": "Отклики долго ждут первого разбора.",
+      "cause_with_evidence": "Возможно, очередь разбирают редко — до первого действия проходит 100 ч при ориентире 20 ч.",
+      "next_action": "Назначьте ответственного за ежедневный разбор новых откликов.",
+      "funnel": {
+        "views": 4521,
+        "applies": 306,
+        "invites": 21,
+        "interviews": 2,
+        "offers": 0,
+        "hires": 0,
+        "rejects_by_company": 276,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 274,
+        "rejected_interview": 2,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.06536,
+        "share_salary_above_range": 0.54248,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 99.57333,
+        "share_status_known": 0.93791,
+        "n_applies": 306,
+        "share_overqualified": 0.24183,
+        "share_underqualified": 0.07516
+      },
+      "quality": {
+        "days_observed": 118,
+        "applies_with_views": 306,
+        "post_invite_status_coverage": 0.09523809523809523,
+        "observed_offer_decisions": 0,
+        "responses_observed": 295,
+        "mature_applications": 289,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 9,
+            "invites": 4
+          },
+          "other": {
+            "decisions": 11,
+            "invites": 3
+          }
+        }
+      },
+      "secondary_signals": [
+        {
+          "category": "profile",
+          "metric": "share_relevant",
+          "evidence": "Резюме с нужной ролью, грейдом и опытом — 7 %, медиана рынка — 33 %."
+        }
+      ]
+    },
+    {
+      "vacancy_id": "v0015",
+      "role": "Аналитик данных",
+      "grade": "middle",
+      "city": "Москва",
+      "remote": "hybrid",
+      "status": "open",
+      "published_at": "2026-10-23",
+      "closed_at": null,
+      "salary_from": 152000.0,
+      "positions": 12,
+      "salary_to": 190000.0,
+      "age_days": 37,
+      "diagnostic_status": "problem",
+      "problem_category": "process",
+      "affected_stage": "Скрининг → приглашение",
+      "severity": "high",
+      "priority_score": 74,
+      "evidence": [
+        "Разница долей приглашений по оценке оформления резюме — 63 п. п., медиана рынка — 7 п. п..",
+        "База показателя — 60. В рыночной выборке 45 вакансий из 41 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 78.21622,
+        "view_to_apply": 0.07706,
+        "share_relevant": 0.36771,
+        "apply_to_invite": 0.24176,
+        "relevant_invite_rate": 0.45122,
+        "median_hours_to_first_action": 14.48972,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.47368,
+        "salary_midpoint": 171000.0,
+        "remote_share": 0.0,
+        "share_status_known": 0.96861,
+        "share_salary_above_range": 0.12556,
+        "screening_quality_gap": 0.62576,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.54167,
+        "interview_to_offer": 0.69231,
+        "interview_to_offer_days": 3.52083,
+        "offer_to_hire": 0.4375,
+        "offer_to_hire_days": 3.54167
+      },
+      "benchmark_metrics": {
+        "views_per_day": 22.17391,
+        "view_to_apply": 0.07609,
+        "share_relevant": 0.41667,
+        "apply_to_invite": 0.21913,
+        "relevant_invite_rate": 0.3901,
+        "screening_quality_gap": 0.06667,
+        "median_hours_to_first_action": 22.71458,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.8,
+        "salary_midpoint": 175000.0,
+        "remote_share": 0.5655,
+        "share_status_known": 0.98387,
+        "share_salary_above_range": 0.09259,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.55208,
+        "interview_to_offer": 0.54167,
+        "interview_to_offer_days": 3.14583,
+        "offer_to_hire": 0.5,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 37,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 2894,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 223,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 182,
+          "benchmark_sample_size": 30,
+          "benchmark_company_count": 26,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 82,
+          "benchmark_sample_size": 38,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 60,
+          "benchmark_sample_size": 45,
+          "benchmark_company_count": 41,
+          "benchmark_segment": "Аналитик данных · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "median_hours_to_first_action": {
+          "denominator": 221,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 182,
+          "benchmark_sample_size": 30,
+          "benchmark_company_count": 26,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 19,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 228,
+          "benchmark_company_count": 119,
+          "benchmark_segment": "Аналитик данных · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 458,
+          "benchmark_company_count": 145,
+          "benchmark_segment": "Аналитик данных · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 223,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 223,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 27,
+          "benchmark_segment": "Аналитик данных · middle · Москва · hybrid · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 23,
+          "benchmark_sample_size": 45,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Аналитик данных · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview_days": {
+          "denominator": 33,
+          "benchmark_sample_size": 84,
+          "benchmark_company_count": 64,
+          "benchmark_segment": "Аналитик данных · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 26,
+          "benchmark_sample_size": 53,
+          "benchmark_company_count": 44,
+          "benchmark_segment": "Аналитик данных · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer_days": {
+          "denominator": 20,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Аналитик данных · middle · Москва · 15–45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire": {
+          "denominator": 16,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 28,
+          "benchmark_segment": "Аналитик данных · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire_days": {
+          "denominator": 9,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Аналитик данных · middle · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        }
+      },
+      "benchmark_sample_size": 45,
+      "benchmark_company_count": 41,
+      "benchmark_segment": "Аналитик данных · middle · Москва · 15–45 дней",
+      "primary_metric": "screening_quality_gap",
+      "hypotheses": [
+        "Отбор может быть чувствителен к оформлению резюме даже при совпадении роли, грейда и опыта."
+      ],
+      "recommendation": "Пересмотрите с руководителем десять отказов релевантным кандидатам и проверьте, какие рабочие критерии обосновывают решение.",
+      "potential_impact": 33.5,
+      "impact_unit": "дополнительных приглашений",
+      "confidence_level": "low",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен.",
+        "Группы рассмотренных релевантных кандидатов могут различаться по навыкам. Сценарий сохраняет долю приглашений группы 4–5 и сокращает разрыв до рыночного."
+      ],
+      "success_metric": "Разрыв долей приглашений между группами резюме",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Приглашения подходящим кандидатам сильно различаются по оформлению резюме",
+      "short_problem": "Приглашения подходящим кандидатам сильно различаются по оформлению резюме.",
+      "cause_with_evidence": "На отбор может влиять оформление резюме — приглашены 20 из 22 с оценкой 4–5 и 17 из 60 с оценкой до 3.",
+      "next_action": "Пересмотрите десять отказов по подходящим резюме с оценкой оформления до 3.",
+      "funnel": {
+        "views": 2894,
+        "applies": 223,
+        "invites": 55,
+        "interviews": 33,
+        "offers": 20,
+        "hires": 9,
+        "rejects_by_company": 176,
+        "rejects_by_candidate": 10,
+        "rejected_screening": 166,
+        "rejected_interview": 10,
+        "withdrawn": 0,
+        "offer_declined": 10
+      },
+      "profile": {
+        "share_relevant": 0.36771,
+        "share_salary_above_range": 0.12556,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 14.48972,
+        "share_status_known": 0.96861,
+        "n_applies": 223,
+        "share_overqualified": 0.10762,
+        "share_underqualified": 0.1704
+      },
+      "quality": {
+        "days_observed": 37,
+        "applies_with_views": 223,
+        "post_invite_status_coverage": 0.8727272727272727,
+        "observed_offer_decisions": 19,
+        "responses_observed": 221,
+        "mature_applications": 182,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 22,
+            "invites": 20
+          },
+          "other": {
+            "decisions": 60,
+            "invites": 17
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0016",
+      "role": "Python-разработчик",
+      "grade": "middle",
+      "city": "Санкт-Петербург",
+      "remote": "remote",
+      "status": "open",
+      "published_at": "2026-07-21",
+      "closed_at": null,
+      "salary_from": 184000.0,
+      "positions": 8,
+      "salary_to": 229000.0,
+      "age_days": 131,
+      "diagnostic_status": "problem",
+      "problem_category": "visibility",
+      "affected_stage": "Охват вакансии",
+      "severity": "high",
+      "priority_score": 89,
+      "evidence": [
+        "Просмотров за день публикации — 4,0, медиана рынка — 17,9.",
+        "База показателя — 131. В рыночной выборке 42 вакансий из 39 компаний."
+      ],
+      "actual_metrics": {
+        "views_per_day": 3.96947,
+        "view_to_apply": 0.06923,
+        "share_relevant": 0.36111,
+        "apply_to_invite": 0.23529,
+        "relevant_invite_rate": 0.53846,
+        "median_hours_to_first_action": 14.67292,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.83333,
+        "salary_midpoint": 206500.0,
+        "remote_share": 1.0,
+        "share_status_known": 0.97222,
+        "share_salary_above_range": 0.13889,
+        "screening_quality_gap": 0.54545,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 12.02083,
+        "interview_to_offer": 1.0,
+        "interview_to_offer_days": 2.89583,
+        "offer_to_hire": 0.83333,
+        "offer_to_hire_days": 4.75
+      },
+      "benchmark_metrics": {
+        "views_per_day": 17.86224,
+        "view_to_apply": 0.06258,
+        "share_relevant": 0.39189,
+        "apply_to_invite": 0.19608,
+        "relevant_invite_rate": 0.4,
+        "screening_quality_gap": 0.19487,
+        "median_hours_to_first_action": 21.21556,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 210500.0,
+        "remote_share": 0.69481,
+        "share_status_known": 0.99587,
+        "share_salary_above_range": 0.13573,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.625,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.65625,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.54167
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 131,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "view_to_apply": {
+          "denominator": 520,
+          "benchmark_sample_size": 42,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_relevant": {
+          "denominator": 36,
+          "benchmark_sample_size": 43,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 34,
+          "benchmark_sample_size": 43,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "relevant_invite_rate": {
+          "denominator": 13,
+          "benchmark_sample_size": 37,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "screening_quality_gap": {
+          "denominator": 11,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 36,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 40,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 34,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 40,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_accept": {
+          "denominator": 6,
+          "benchmark_sample_size": 31,
+          "benchmark_company_count": 30,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 144,
+          "benchmark_company_count": 91,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 308,
+          "benchmark_company_count": 130,
+          "benchmark_segment": "Python-разработчик · Санкт-Петербург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 36,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 40,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 36,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 40,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 6,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 33,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 6,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 34,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "interview_to_offer": {
+          "denominator": 6,
+          "benchmark_sample_size": 33,
+          "benchmark_company_count": 32,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 6,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 35,
+          "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "offer_to_hire": {
+          "denominator": 6,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 29,
+          "benchmark_segment": "Python-разработчик · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 5,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 52,
+          "benchmark_segment": "Python-разработчик · более 45 дней",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        }
+      },
+      "benchmark_sample_size": 42,
+      "benchmark_company_count": 39,
+      "benchmark_segment": "Python-разработчик · middle · Санкт-Петербург · remote · более 45 дней",
+      "primary_metric": "views_per_day",
+      "hypotheses": [
+        "Аудитория может редко встречать вакансию в выбранных каналах."
+      ],
+      "recommendation": "Проверьте рубрику и город публикации, затем протестируйте один дополнительный канал на неделю.",
+      "potential_impact": 1820.0,
+      "impact_unit": "дополнительных просмотров",
+      "confidence_level": "high",
+      "data_coverage": 1.0,
+      "limitations": [
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+      ],
+      "success_metric": "Просмотры за активный день",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Вакансию просматривают реже, чем похожие объявления",
+      "short_problem": "Вакансию просматривают реже, чем похожие объявления.",
+      "cause_with_evidence": "Канал публикации может давать мало трафика — 4,0 просмотра за день при ориентире 17,9.",
+      "next_action": "Проверьте рубрику объявления и протестируйте дополнительный канал.",
+      "funnel": {
+        "views": 520,
+        "applies": 36,
+        "invites": 8,
+        "interviews": 6,
+        "offers": 6,
+        "hires": 5,
+        "rejects_by_company": 28,
+        "rejects_by_candidate": 1,
+        "rejected_screening": 28,
+        "rejected_interview": 0,
+        "withdrawn": 0,
+        "offer_declined": 1
+      },
+      "profile": {
+        "share_relevant": 0.36111,
+        "share_salary_above_range": 0.13889,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 14.67292,
+        "share_status_known": 0.97222,
+        "n_applies": 36,
+        "share_overqualified": 0.02778,
+        "share_underqualified": 0.16667
+      },
+      "quality": {
+        "days_observed": 131,
+        "applies_with_views": 36,
+        "post_invite_status_coverage": 0.875,
+        "observed_offer_decisions": 6,
+        "responses_observed": 36,
+        "mature_applications": 34,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 2,
+            "invites": 2
+          },
+          "other": {
+            "decisions": 11,
+            "invites": 5
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0017",
+      "role": "Тестировщик",
+      "grade": "senior",
+      "city": "Екатеринбург",
+      "remote": "hybrid",
+      "status": "open",
+      "published_at": "2026-11-26",
+      "closed_at": null,
+      "salary_from": 142000.0,
+      "positions": 1,
+      "salary_to": 177000.0,
+      "age_days": 3,
+      "diagnostic_status": "insufficient",
+      "problem_category": null,
+      "affected_stage": null,
+      "severity": "low",
+      "priority_score": 0,
+      "evidence": [
+        "Активных дней — 3, откликов — 2, зрелых откликов — 0."
+      ],
+      "actual_metrics": {
+        "views_per_day": null,
+        "view_to_apply": null,
+        "share_relevant": 0.5,
+        "apply_to_invite": null,
+        "relevant_invite_rate": 0.0,
+        "median_hours_to_first_action": 18.89472,
+        "share_unprocessed_7d": null,
+        "offer_accept": null,
+        "salary_midpoint": 159500.0,
+        "remote_share": 0.0,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.0,
+        "screening_quality_gap": null,
+        "invite_to_interview": null,
+        "invite_to_interview_days": null,
+        "interview_to_offer": null,
+        "interview_to_offer_days": null,
+        "offer_to_hire": null,
+        "offer_to_hire_days": null
+      },
+      "benchmark_metrics": {
+        "views_per_day": 7.63571,
+        "view_to_apply": 0.08357,
+        "share_relevant": 0.14514,
+        "apply_to_invite": 0.12732,
+        "relevant_invite_rate": 0.39737,
+        "screening_quality_gap": 0.10867,
+        "median_hours_to_first_action": 19.04819,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 166250.0,
+        "remote_share": 0.29508,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.08,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.58333,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.29167,
+        "offer_to_hire": 0.6125,
+        "offer_to_hire_days": 3.58333
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 0,
+          "benchmark_sample_size": 120,
+          "benchmark_company_count": 89,
+          "benchmark_segment": "Тестировщик · Екатеринбург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "view_to_apply": {
+          "denominator": 0,
+          "benchmark_sample_size": 119,
+          "benchmark_company_count": 83,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "share_relevant": {
+          "denominator": 2,
+          "benchmark_sample_size": 122,
+          "benchmark_company_count": 86,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "apply_to_invite": {
+          "denominator": 0,
+          "benchmark_sample_size": 112,
+          "benchmark_company_count": 82,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "relevant_invite_rate": {
+          "denominator": 1,
+          "benchmark_sample_size": 424,
+          "benchmark_company_count": 137,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "screening_quality_gap": {
+          "denominator": 0,
+          "benchmark_sample_size": 110,
+          "benchmark_company_count": 79,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 2,
+          "benchmark_sample_size": 125,
+          "benchmark_company_count": 87,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "share_unprocessed_7d": {
+          "denominator": 0,
+          "benchmark_sample_size": 118,
+          "benchmark_company_count": 85,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_accept": {
+          "denominator": 0,
+          "benchmark_sample_size": 196,
+          "benchmark_company_count": 106,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 24,
+          "benchmark_company_count": 24,
+          "benchmark_segment": "Тестировщик · senior · Екатеринбург · все сроки публикации",
+          "benchmark_reliability": "limited",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 122,
+          "benchmark_company_count": 89,
+          "benchmark_segment": "Тестировщик · Екатеринбург · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 2,
+          "benchmark_sample_size": 125,
+          "benchmark_company_count": 87,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "share_salary_above_range": {
+          "denominator": 2,
+          "benchmark_sample_size": 123,
+          "benchmark_company_count": 87,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview": {
+          "denominator": 0,
+          "benchmark_sample_size": 124,
+          "benchmark_company_count": 79,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 58,
+          "benchmark_company_count": 52,
+          "benchmark_segment": "Тестировщик · senior · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 0,
+          "benchmark_sample_size": 136,
+          "benchmark_company_count": 85,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 145,
+          "benchmark_company_count": 85,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 0,
+          "benchmark_sample_size": 22,
+          "benchmark_company_count": 21,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 35,
+          "benchmark_segment": "Тестировщик · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 120,
+      "benchmark_company_count": 89,
+      "benchmark_segment": "Тестировщик · Екатеринбург · все сроки публикации",
+      "primary_metric": null,
+      "hypotheses": [],
+      "recommendation": "Проверьте учёт просмотров и статусов откликов. Повторите сравнение после накопления наблюдений.",
+      "potential_impact": null,
+      "impact_unit": "",
+      "confidence_level": "low",
+      "data_coverage": 0.0,
+      "limitations": [
+        "С публикации прошло 3 дн. Для диагностики нужна полная неделя наблюдений.",
+        "Просмотры измерены в 0 из 3 активных дней. Верх воронки не оценивается.",
+        "Для оценки просрочек нужно 10 откликов, у каждого из которых прошло полных семь суток.",
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "Для вывода о составе аудитории нужны 12 резюме с указанными ролью, грейдом и опытом.",
+        "Ни для одного этапа пока нет одновременно достаточной базы вакансии и сопоставимого рынка."
+      ],
+      "success_metric": "",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Данных для устойчивого вывода пока мало",
+      "short_problem": "Данных для устойчивого вывода пока мало.",
+      "cause_with_evidence": "Причина пока неясна — откликов за 3 дн. всего 2, дней с измеренными просмотрами — 0.",
+      "next_action": "Проверьте передачу просмотров из площадки.",
+      "funnel": {
+        "views": 0,
+        "applies": 2,
+        "invites": 0,
+        "interviews": 0,
+        "offers": 0,
+        "hires": 0,
+        "rejects_by_company": 2,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 2,
+        "rejected_interview": 0,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.5,
+        "share_salary_above_range": 0.0,
+        "share_unprocessed_7d": null,
+        "median_hours_to_first_action": 18.89472,
+        "share_status_known": 1.0,
+        "n_applies": 2,
+        "share_overqualified": 0.0,
+        "share_underqualified": 0.0
+      },
+      "quality": {
+        "days_observed": 0,
+        "applies_with_views": 0,
+        "post_invite_status_coverage": null,
+        "observed_offer_decisions": 0,
+        "responses_observed": 2,
+        "mature_applications": 0,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 1,
+            "invites": 0
+          },
+          "other": {
+            "decisions": 0,
+            "invites": 0
+          }
+        }
+      },
+      "secondary_signals": []
+    },
+    {
+      "vacancy_id": "v0018",
+      "role": "Продакт-менеджер",
+      "grade": "middle",
+      "city": "Москва",
+      "remote": "hybrid",
+      "status": "withdrawn",
+      "published_at": "2026-11-02",
+      "closed_at": "2026-11-13",
+      "salary_from": 195000.0,
+      "positions": 1,
+      "salary_to": 243000.0,
+      "age_days": 12,
+      "diagnostic_status": "insufficient",
+      "problem_category": null,
+      "affected_stage": null,
+      "severity": "low",
+      "priority_score": 0,
+      "evidence": [
+        "Активных дней — 12, откликов — 19, зрелых откликов — 8."
+      ],
+      "actual_metrics": {
+        "views_per_day": 21.4,
+        "view_to_apply": 0.08411,
+        "share_relevant": 0.21053,
+        "apply_to_invite": 0.125,
+        "relevant_invite_rate": 0.5,
+        "median_hours_to_first_action": 16.43333,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": null,
+        "salary_midpoint": 219000.0,
+        "remote_share": 0.0,
+        "share_status_known": 0.94737,
+        "share_salary_above_range": 0.05263,
+        "screening_quality_gap": 1.0,
+        "invite_to_interview": null,
+        "invite_to_interview_days": null,
+        "interview_to_offer": null,
+        "interview_to_offer_days": null,
+        "offer_to_hire": null,
+        "offer_to_hire_days": null
+      },
+      "benchmark_metrics": {
+        "views_per_day": 16.64655,
+        "view_to_apply": 0.07068,
+        "share_relevant": 0.33333,
+        "apply_to_invite": 0.18,
+        "relevant_invite_rate": 0.3856,
+        "screening_quality_gap": 0.08333,
+        "median_hours_to_first_action": 20.07694,
+        "share_unprocessed_7d": 0.0,
+        "offer_accept": 0.66667,
+        "salary_midpoint": 215500.0,
+        "remote_share": 0.37209,
+        "share_status_known": 1.0,
+        "share_salary_above_range": 0.07454,
+        "invite_to_interview": 1.0,
+        "invite_to_interview_days": 10.625,
+        "interview_to_offer": 0.5,
+        "interview_to_offer_days": 3.45833,
+        "offer_to_hire": 0.6,
+        "offer_to_hire_days": 3.66667
+      },
+      "metric_details": {
+        "views_per_day": {
+          "denominator": 5,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "view_to_apply": {
+          "denominator": 107,
+          "benchmark_sample_size": 59,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "share_relevant": {
+          "denominator": 19,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "apply_to_invite": {
+          "denominator": 8,
+          "benchmark_sample_size": 56,
+          "benchmark_company_count": 42,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "relevant_invite_rate": {
+          "denominator": 4,
+          "benchmark_sample_size": 36,
+          "benchmark_company_count": 31,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "screening_quality_gap": {
+          "denominator": 2,
+          "benchmark_sample_size": 44,
+          "benchmark_company_count": 39,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "median_hours_to_first_action": {
+          "denominator": 18,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_unprocessed_7d": {
+          "denominator": 8,
+          "benchmark_sample_size": 57,
+          "benchmark_company_count": 43,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_accept": {
+          "denominator": 0,
+          "benchmark_sample_size": 52,
+          "benchmark_company_count": 41,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "salary_midpoint": {
+          "denominator": 1,
+          "benchmark_sample_size": 193,
+          "benchmark_company_count": 107,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "remote_share": {
+          "denominator": 1,
+          "benchmark_sample_size": 387,
+          "benchmark_company_count": 138,
+          "benchmark_segment": "Продакт-менеджер · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_status_known": {
+          "denominator": 19,
+          "benchmark_sample_size": 61,
+          "benchmark_company_count": 47,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "share_salary_above_range": {
+          "denominator": 19,
+          "benchmark_sample_size": 60,
+          "benchmark_company_count": 46,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": true
+        },
+        "invite_to_interview": {
+          "denominator": 0,
+          "benchmark_sample_size": 35,
+          "benchmark_company_count": 31,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "invite_to_interview_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 98,
+          "benchmark_company_count": 67,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer": {
+          "denominator": 0,
+          "benchmark_sample_size": 39,
+          "benchmark_company_count": 35,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "interview_to_offer_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 47,
+          "benchmark_company_count": 41,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "standard",
+          "eligible": false
+        },
+        "offer_to_hire": {
+          "denominator": 0,
+          "benchmark_sample_size": 13,
+          "benchmark_company_count": 13,
+          "benchmark_segment": "Продакт-менеджер · middle · все сроки публикации",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        },
+        "offer_to_hire_days": {
+          "denominator": 0,
+          "benchmark_sample_size": 10,
+          "benchmark_company_count": 10,
+          "benchmark_segment": "Продакт-менеджер · middle · Москва · все сроки публикации",
+          "benchmark_reliability": "limited",
+          "eligible": false
+        }
+      },
+      "benchmark_sample_size": 60,
+      "benchmark_company_count": 46,
+      "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
+      "primary_metric": null,
+      "hypotheses": [],
+      "recommendation": "Проверьте учёт просмотров и статусов откликов. Повторите сравнение после накопления наблюдений.",
+      "potential_impact": null,
+      "impact_unit": "",
+      "confidence_level": "low",
+      "data_coverage": 0.41667,
+      "limitations": [
+        "Просмотры измерены в 5 из 12 активных дней. Верх воронки не оценивается.",
+        "Для оценки просрочек нужно 10 откликов, у каждого из которых прошло полных семь суток.",
+        "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
+        "После приглашения известны статусы 50% откликов. Поздние этапы видны частично.",
+        "Вакансию сняли. Причина снятия и вероятность найма по этой воронке неизвестны."
+      ],
+      "success_metric": "",
+      "ai_insights": null,
+      "calculated_at": "2026-11-28",
+      "headline": "Данных для устойчивого вывода пока мало",
+      "short_problem": "Данных для устойчивого вывода пока мало.",
+      "cause_with_evidence": "Причина пока неясна — откликов за 12 дн. всего 19, дней с измеренными просмотрами — 5.",
+      "next_action": "Проверьте передачу просмотров из площадки.",
+      "funnel": {
+        "views": 107,
+        "applies": 19,
+        "invites": 2,
+        "interviews": 0,
+        "offers": 0,
+        "hires": 0,
+        "rejects_by_company": 16,
+        "rejects_by_candidate": 0,
+        "rejected_screening": 16,
+        "rejected_interview": 0,
+        "withdrawn": 0,
+        "offer_declined": 0
+      },
+      "profile": {
+        "share_relevant": 0.21053,
+        "share_salary_above_range": 0.05263,
+        "share_unprocessed_7d": 0.0,
+        "median_hours_to_first_action": 16.43333,
+        "share_status_known": 0.94737,
+        "n_applies": 19,
+        "share_overqualified": 0.05263,
+        "share_underqualified": 0.21053
+      },
+      "quality": {
+        "days_observed": 5,
+        "applies_with_views": 9,
+        "post_invite_status_coverage": 0.5,
+        "observed_offer_decisions": 0,
+        "responses_observed": 18,
+        "mature_applications": 8,
+        "screening_subgroups": {
+          "high": {
+            "decisions": 2,
+            "invites": 2
+          },
+          "other": {
+            "decisions": 2,
+            "invites": 0
+          }
+        }
+      },
+      "secondary_signals": []
+    }
+  ]
+}

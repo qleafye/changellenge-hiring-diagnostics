@@ -1,0 +1,175 @@
+﻿"""Offline evaluation. Closed scenario labels enter only after predictions are fixed."""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from statistics import median
+
+from analytics import AS_OF, ROOT, Market, diagnose, load_observations, records
+
+LABELS = {
+    "visibility": {"low_visibility"},
+    "attraction": {"salary_below_market", "salary_mismatch", "no_remote", "weak_text",
+                   "inflated_requirements", "low_conversion_unattributed"},
+    "profile": {"misleading_text"},
+    "process": {"slow_recruiter", "hr_ignores", "screening_filter_too_strict", "low_company_rating"},
+}
+QUALITY_LABELS = {"low_status_coverage", "recently_published", "insufficient_exposure_data", "withdrawn_requisition"}
+NAMES = {"visibility": "Видимость", "attraction": "Привлекательность",
+         "profile": "Профиль аудитории", "process": "Процесс"}
+STATUS = {"problem": "Есть проблема", "attention": "Внимание", "normal": "В норме", "insufficient": "Мало данных"}
+
+
+def scores(predicted, expected):
+    tp = len(predicted & expected)
+    fp = len(predicted - expected)
+    fn = len(expected - predicted)
+    def divide(a, b):
+        return a / b if b else None
+    return (tp, fp, fn, divide(tp, tp + fp), divide(tp, tp + fn), divide(2 * tp, 2 * tp + fp + fn))
+
+
+def value_text(value):
+    return f"{value:.3f}".replace(".", ",") if value is not None else "—"
+
+
+def table_row(title, predicted, expected):
+    tp, fp, fn, precision, recall, f1 = scores(predicted, expected)
+    return f"| {title} | {tp} | {fp} | {fn} | {value_text(precision)} | {value_text(recall)} | {value_text(f1)} |"
+
+
+def evaluate(folder):
+    observations = load_observations(folder, AS_OF)
+    market = Market(observations)
+    predicted = set()
+    primary = set()
+    statuses = Counter()
+    demo = {}
+    insuff = set()
+    ids = {obs.row["vacancy_id"] for obs in observations}
+    for obs in observations:
+        result = diagnose(obs, market, AS_OF)
+        key = result["vacancy_id"]
+        status = result["diagnostic_status"]
+        statuses[status] += 1
+        if status == "insufficient":
+            insuff.add(key)
+        if result["problem_category"]:
+            primary.add((key, result["problem_category"]))
+        predicted.update((key, secondary["category"]) for secondary in result["secondary_signals"])
+        if obs.row["company_id"] == "c01":
+            demo[key] = result
+    predicted |= primary
+
+    # The model has already processed every vacancy before the evaluator opens the labels.
+    truth, realized = {}, {}
+    for row in records(folder, "ground_truth"):
+        key = row["vacancy_id"]
+        truth[key] = set(filter(None, row["injected_problems"].split(";")))
+        if row.get("realized_signals"):
+            realized[key] = json.loads(row["realized_signals"])
+    if set(truth) != ids:
+        raise ValueError("Vacancy keys in the evaluation population and labels differ")
+    unexpected = set().union(*truth.values()) - set().union(*LABELS.values(), QUALITY_LABELS)
+    if unexpected:
+        raise ValueError(f"Labels without a documented evaluation policy: {unexpected}")
+    expected = {(key, category) for key, tags in truth.items() for category, group in LABELS.items() if tags & group}
+    return report(ids, expected, predicted, primary, statuses, demo, truth, insuff, realized)
+
+
+def report(ids, expected, predicted, primary, statuses, demo, truth, insuff, realized):
+    lines = [
+        "# Оценка диагностики", "",
+        f"Синтетический срез на {AS_OF.isoformat()}. В проверке {len(ids)} вакансий. Демонстрационный портфель включает {len(demo)} вакансий компании c01.",
+        "", "## Как читать результаты", "",
+        "Единица оценки — пара «вакансия, категория». Положительный прогноз означает основной или дополнительный сигнал, "
+        "преодолевший порог внимания. Несколько сигналов одной категории дают один прогноз. Повторный подсчёт только по основному сигналу показывает результат первого вывода в интерфейсе.",
+        "", "TP означает совпадение диагноза с заложенной категорией, FP — сигнал без такой категории, FN — пропущенную категорию. "
+        "Precision = TP / (TP + FP), recall = TP / (TP + FN), F1 = 2TP / (2TP + FP + FN). Прочерк означает нулевой знаменатель. "
+        "Вакансии со статусом «Мало данных» остаются в общей выборке. Заложенные в них категории засчитываются как пропуски.",
+        "", "| Категория | TP | FP | FN | Precision | Recall | F1 |", "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for key in LABELS:
+        lines.append(table_row(NAMES[key], {p for p in predicted if p[1] == key}, {e for e in expected if e[1] == key}))
+    lines.extend([table_row("Все категории, micro", predicted, expected),
+                  table_row("Только основной вывод, micro", primary, expected), ""])
+    if realized:
+        measurable = {key for key, r in realized.items()
+                      if r["active_days"] >= 7 and r["observed_view_days"] >= 0.75 * r["active_days"]
+                      and r["views_vs_simulated_baseline"] is not None}
+        traffic_loss = {key for key in measurable if realized[key]["views_vs_simulated_baseline"] < 0.60}
+        alarms = {key for key in measurable if (key, "visibility") in predicted}
+        lines.extend(["### Наблюдаемое проявление сценария", "",
+                      f"Для {len(measurable)} вакансий есть минимум неделя публикации, покрытие просмотров от 75 % и базовый трафик симулятора. "
+                      "Отдельный эталон потери видимости — фактически получено менее 60 % просмотров относительно обычного трафика для тех же роли, формата и дат. "
+                      "В диагностике этот контрфактический ориентир недоступен. Для остальных категорий генератор не сохраняет сопоставимый альтернативный исход.",
+                      "", "| Сигнал | TP | FP | FN | Precision | Recall | F1 |", "|---|---:|---:|---:|---:|---:|---:|",
+                      table_row("Проявившаяся потеря видимости", alarms, traffic_loss), "",
+                      "В таблице ниже приведены медианы фактических показателей среди вакансий с заданной причиной. "
+                      "Группы разделены по тому, обнаружила ли диагностика соответствующую категорию. Проценты и часы задают масштаб отклонений без дополнительной бинарной разметки.",
+                      "", "| Причина | Наблюдаемый показатель | Сигнал, медиана (n) | Пропуск, медиана (n) |", "|---|---|---:|---:|"])
+        for tag, category, metric, label, factor in (
+            ("salary_below_market", "attraction", "observed_view_to_apply", "Отклики от просмотров, %", 100),
+            ("no_remote", "attraction", "observed_view_to_apply", "Отклики от просмотров, %", 100),
+            ("misleading_text", "profile", "share_relevant", "Релевантные резюме, %", 100),
+            ("slow_recruiter", "process", "avg_hours_to_first_action", "Среднее время до действия, ч", 1),
+            ("hr_ignores", "process", "share_unprocessed_7d", "Просроченные решения, %", 100),
+        ):
+            cells = []
+            for detected in (True, False):
+                sample = [r[metric] * factor for key, r in realized.items() if tag in truth[key]
+                          and r[metric] is not None and ((key, category) in predicted) == detected]
+                cells.append(f"{median(sample):.1f} ({len(sample)})".replace(".", ",") if sample else "— (0)")
+            lines.append(f"| `{tag}` | {label} | {cells[0]} | {cells[1]} |")
+        lines.append("")
+    demo_ids = set(demo)
+    lines.append("### Демонстрационная компания")
+    lines.extend(["", "| Категория | TP | FP | FN | Precision | Recall | F1 |", "|---|---:|---:|---:|---:|---:|---:|"])
+    lines.append(table_row("Все категории, micro", {p for p in predicted if p[0] in demo_ids}, {e for e in expected if e[0] in demo_ids}))
+    lines.extend(["", "| Вакансия | Заложенные категории | Наблюдаемый основной сигнал | Статус |",
+                  "|---|---|---|---|"])
+    for key, result in demo.items():
+        expected_names = ", ".join(NAMES[cat] for cat in LABELS if (key, cat) in expected)
+        category = result["problem_category"]
+        lines.append(f"| {key} | {expected_names or '—'} | {NAMES.get(category, '—')} | {STATUS[result['diagnostic_status']]} |")
+    counts = ", ".join(f"«{STATUS[key]}» — {statuses[key]}" for key in STATUS)
+    lines.extend(["", f"По всем работодателям статусы распределились так: {counts}.",
+                  f"При воздержании от диагноза пропущено {sum(key in insuff for key, category in expected)} пар с заложенной категорией.",
+                  "", "## Что содержат эталонные метки", ""])
+    for key, tags in LABELS.items():
+        lines.append(f"- **{NAMES[key]}** — " + ", ".join(f"`{tag}`" for tag in sorted(tags)) + ".")
+    lines.extend(["", "Низкий рейтинг работодателя отнесён к процессу, поскольку в симуляторе рейтинг влияет на принятие оффера. "
+                  "Две зарплатные метки одной вакансии дают одну категорию привлекательности. Неполные статусы, недавняя публикация, неполная экспозиция и снятие вакансии описывают качество измерения или исход. Они не образуют пятую категорию.",
+                  "", "## Откуда берутся цифры в кабинете", "",
+                  "- Горизонт от даты публикации до конца дня закрытия, снятия или среза. Показаны наблюдаемые события, включая отказы. Средние просмотры за день и конверсия в отклик используют только дни с измеренными просмотрами. Для сравнения нужны семь активных дней и покрытие просмотров от 75 %. Нулевые просмотры считаются наблюдением.",
+                  "- Подходящее резюме совпадает по роли и грейду, опыт попадает в диапазон грейда. Доли используют резюме с заполненными признаками. Соответствие этим трём условиям не оценивает профессиональные навыки кандидата. Зарплатные ожидания сравниваются только при известной верхней границе вилки.",
+                  "- Доля приглашений за семь суток и просрочка используют только отклики с полным семидневным окном. Просмотр рекрутером без решения оставляет отклик в просрочке. Медиана первого действия берётся среди откликов с наблюдаемым действием. Строгость скрининга оценивается отдельно среди рассмотренных релевантных резюме.",
+                  "- Разрыв приглашений по оформлению проверяется только среди рассмотренных релевантных резюме. Нужны 8 решений в группе с оценкой оформления 4–5 и 12 в группе до 3. Разрыв сравнивается с типичным разрывом у других работодателей. Навыки и состав этих групп могут различаться, поэтому уверенность в такой гипотезе низкая. Этот показатель добавлен при исследовании демонстрационного среза. Результат оценки на том же seed требует независимой проверки.",
+                  "- Конверсия приглашения в интервью использует 21-дневную когорту, переход интервью в оффер и оффера в найм — семидневные когорты. Конверсия оффера по известным решениям равна числу наймов, делённому на сумму наймов и отказов от оффера. Поздние когорты включают отклики с наблюдаемым конечным статусом. Медианы дней рассчитаны по состоявшимся парам событий. При покрытии статусов после приглашения ниже 70 % поздние этапы исключаются из диагностики.",
+                  "- Для каждой метрики считаются медианы открытых и закрытых наймом вакансий остальных работодателей с достаточным знаменателем по этой метрике. Для формата работы считается доля удалённых вакансий. Приоритет отдан сопоставимым роли, грейду, городу, формату и длительности публикации (до 14, 15–45, свыше 45 дней). Иерархия расширяет выборку, последовательно снимая ограничения. Цель — 30 вакансий от 10 компаний. Слабая база допускает только низкую уверенность от 8 вакансий и 3 компаний. Для контекста зарплаты допустимы 4 вакансии трёх компаний с той же ролью, грейдом и городом. География просмотров сохраняется при расширении.",
+                  "- Сила сигнала учитывает относительный разрыв с рынком, для долей также размер наблюдаемой базы. Порог внимания равен 1, порог проблемы — 1,5. Приоритет до 100 учитывает силу отклонения, объём базы, уверенность и открыта ли вакансия. Показан основной сигнал с наибольшим отклонением относительно порога. При достаточных данных остальные сигналы сохраняются в карточке.",
+                  "- Сценарный эффект равен разнице между фактом и медианой при том же знаменателе. Для времени первого действия показано сокращение медианы в часах. Это ориентир для проверки действия. Эксперимент с контрольной группой нужен для оценки изменения времени до найма.",
+                  "", "## Ограничения проверки", "",
+                  "Результат измеряет восстановление заложенных категорий на одном синтетическом срезе. Случайная вариация способна дать наблюдаемый разрыв в здоровой вакансии, а заложенная причина может слабо проявляться в фактических событиях. Редкие решения по офферам, пересечение нескольких причин и короткие сроки ограничивают полноту. Чтобы подтвердить эффект действий работодателя, потребуется проверка на независимых реальных данных.",
+                  "", "Воспроизведение из корня репозитория:", "",
+                  "```sh", "python -X utf8 generate.py --size full", "python -X utf8 analytics.py",
+                  "python -X utf8 evaluation.py", "python -X utf8 -m unittest discover -s tests -p test_analytics.py", "```", ""])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs/EVALUATION.md")
+    args = parser.parse_args()
+    result = evaluate(args.data_dir)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(result, encoding="utf-8")
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()
+
