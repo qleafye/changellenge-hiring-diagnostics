@@ -15,3 +15,5 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Откройте [локальную демонстрацию](http://127.0.0.1:8080/). Агрегаты входят в репозиторий. Подробности — в [контракте данных](docs/DATA_CONTRACT.md), [описании архитектуры](docs/ARCHITECTURE.md), [оценке диагностики](docs/EVALUATION.md) и [инструкции по размещению](docs/DEPLOY.md).
 Для второй итерации доступны [независимый аудит](docs/AUDIT.md), [проверка на других seed](docs/SEEDS.md) и [стоимость AI-анализа](docs/AI_COST_ANALYSIS.md).
+
+Полная версия для сдачи помечена тегом `v1.1-full`. Для воспроизведения всего рынка запустите `python -X utf8 generate.py --size full --seed 42`, затем `python -X utf8 analytics.py`.
