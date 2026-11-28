@@ -1,0 +1,80 @@
+{
+  "comment": "USD planning assumptions, 30-day months. Editable. No provider invoices or measured successful-call rates.",
+  "strong": [
+    "gpt-6.2-astra",
+    "standard"
+  ],
+  "batch": [
+    "gpt-6.2-astra",
+    "batch"
+  ],
+  "budget": [
+    "qwen3.7-flash",
+    "batch"
+  ],
+  "updates_pct": 5,
+  "day_window_h": 8,
+  "horizon_months": 36,
+  "residual_fraction": 0.15,
+  "electricity_usd_kwh": 0.15,
+  "pue": 1.25,
+  "retry_fraction": 0.03,
+  "accepted_fraction": 0.98,
+  "reasoning_tokens": 128,
+  "budget_reasoning": 0,
+  "cached_tokens": 0,
+  "api_ops_usd_mo": 0,
+  "own_engineer_usd_mo": 200,
+  "rent_engineer_usd_mo": 65,
+  "maintenance_year_fraction": 0.05,
+  "network_gb_attempt": 1.5e-05,
+  "network_usd_gb": 0.09,
+  "backup_fraction": 0,
+  "storage_usd_gb_month": 0.07,
+  "rent_billing_quantum_s": 1,
+  "tiers": [
+    10000,
+    50000,
+    100000,
+    500000,
+    1000000
+  ],
+  "update_percentages": [
+    1,
+    5,
+    10,
+    25,
+    100
+  ],
+  "window_hours": [
+    4,
+    8,
+    12,
+    24
+  ],
+  "months": [
+    12,
+    24,
+    36,
+    48,
+    60
+  ],
+  "escalation_percentages": [
+    5,
+    10,
+    20,
+    30
+  ],
+  "lifetime_months": 60,
+  "own_engineer_node_usd_mo": 6,
+  "rent_engineer_node_usd_mo": 2,
+  "documented_limits": {
+    "Groq/openai/gpt-oss-20b": {
+      "tpm": 250000,
+      "rpm": 1000,
+      "source": "https://console.groq.com/docs/models",
+      "checked": "2026-11-28",
+      "tier": "Developer"
+    }
+  }
+}

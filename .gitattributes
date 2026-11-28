@@ -5,3 +5,5 @@
 *.css text eol=lf
 *.md text eol=lf
 *.png binary
+# Matplotlib breaks long SVG path data after coordinate separators.
+research/ai_economics/charts/*.svg whitespace=-blank-at-eol

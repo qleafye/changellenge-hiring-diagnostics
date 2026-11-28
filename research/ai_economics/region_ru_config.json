@@ -1,0 +1,48 @@
+{
+  "comment": "RUB scenario only, not a quotation for a whole installation. Component allowances cover host, storage, cooling, shipping and setup. Use exact hardware and rental quote keys. Operations prices below are planning assumptions.",
+  "electricity_rub_kwh": 10,
+  "pue": 1.25,
+  "own_labor_rub_mo": 18000,
+  "rent_labor_rub_mo": 6000,
+  "own_labor_rub_node_mo": 600,
+  "rent_labor_rub_node_mo": 200,
+  "storage_rub_gb_month": 6.3,
+  "network_rub_gb": 9,
+  "systems": [
+    {
+      "config": "qwen27_3090",
+      "gpu": "RTX 3090",
+      "board": "Palit GamingPro 24GB NED3090S19SB-132BA",
+      "host_rub": 105000,
+      "rental_sku": "rtx3090-1.8.32.160"
+    },
+    {
+      "config": "qwen27_2x3090",
+      "gpu": "RTX 3090",
+      "board": "Palit GamingPro 24GB NED3090S19SB-132BA",
+      "host_rub": 220000,
+      "rental_sku": "rtx3090-2.16.64.160"
+    },
+    {
+      "config": "oss20_4090",
+      "gpu": "RTX 4090",
+      "board": "AFOX 24GB AF4090-24GD6XH7",
+      "host_rub": 150000,
+      "rental_sku": "rtx4090-1.8.32.160"
+    },
+    {
+      "config": "oss20_5090",
+      "gpu": "RTX 5090",
+      "board": "Palit GameRock 32GB NE75090019R5-GB2020G",
+      "host_rub": 150000,
+      "rental_sku": "rtx5090-1.8.32.160"
+    },
+    {
+      "config": "oss120_pro",
+      "gpu": "RTX PRO 6000 Blackwell",
+      "board": "Workstation 96GB 900-5G144-2200(2500)-000",
+      "host_rub": 250000,
+      "rental_sku": "ru-7a 32 vCPU 180GB"
+    }
+  ]
+}

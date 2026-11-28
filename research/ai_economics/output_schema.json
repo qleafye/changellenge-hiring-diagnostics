@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "input_hash": {
+      "type": "string"
+    },
+    "responsibility": {
+      "enum": [
+        "employer",
+        "platform",
+        "shared",
+        "external",
+        "unknown"
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "hypothesis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "input_hash",
+    "responsibility",
+    "observations",
+    "themes",
+    "hypothesis",
+    "action"
+  ],
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "related_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "quote"
+            ]
+          }
+        }
+      },
+      "required": [
+        "text",
+        "source",
+        "quote",
+        "related_sources"
+      ]
+    }
+  }
+}

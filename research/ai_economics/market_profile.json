@@ -1,0 +1,23 @@
+{
+  "companies": 150,
+  "applications": 299459,
+  "application_events": 951583,
+  "candidates": 100000,
+  "nonempty_resumes": 100000,
+  "feedback": 14220,
+  "vacancies": 6000,
+  "open": 1846,
+  "closed_hired": 3833,
+  "withdrawn": 321,
+  "as_of": "2026-11-28",
+  "queue_days": 181,
+  "queue_totals": {
+    "active": 311109,
+    "published": 6000,
+    "three_new_reviews": 2879,
+    "unique_jobs": 8889,
+    "conversion_band_changed": 10,
+    "low_band": 55
+  },
+  "daily_jobs_p95": 96
+}

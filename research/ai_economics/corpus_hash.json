@@ -1,0 +1,7 @@
+{
+  "sources_lf_sha256": "0e4d53301e6bfc3b2132db3c1464a187cb8c0bd10d7126ded4638333c5433999",
+  "qwen_tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "tiktoken_version": "0.14.0",
+  "framing_assumption_tokens": 32,
+  "pairs": 18
+}
