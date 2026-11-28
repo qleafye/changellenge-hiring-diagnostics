@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722 186" width="722" height="186" role="img" aria-labelledby="title desc">
+  <title id="title">От данных к действию</title><desc id="desc">По наблюдаемым данным код сравнивает вакансию с аналогами и выделяет этап потерь. Основания определяют ответственного и первый шаг. Дословная цитата может уточнить действие.</desc>
+  <rect width="722" height="186" rx="12" fill="#fff"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#626262"/></marker></defs>
+  <g font-family="Arial, Helvetica, sans-serif"><rect x="12" y="12" width="202" height="64" rx="9" fill="#fff" stroke="#BFC3C4"/><text x="24" y="37" fill="#121217" font-size="17" font-weight="700">Наблюдения</text><text x="24" y="59" fill="#45454A" font-size="15" font-weight="400">Трафик, отклики, события</text>
+    <rect x="252" y="12" width="232" height="64" rx="9" fill="#fff" stroke="#BFC3C4"/><text x="264" y="37" fill="#121217" font-size="17" font-weight="700">Сравнение</text><text x="264" y="59" fill="#45454A" font-size="15" font-weight="400">Та же метрика у аналогов</text>
+    <rect x="520" y="12" width="190" height="64" rx="9" fill="#fff" stroke="#BFC3C4"/><text x="532" y="37" fill="#121217" font-size="17" font-weight="700">Сигнал</text><text x="532" y="59" fill="#45454A" font-size="15" font-weight="400">Этап и размер потерь</text>
+    <rect x="520" y="109" width="190" height="64" rx="9" fill="#fff" stroke="#BFC3C4"/><text x="532" y="134" fill="#121217" font-size="17" font-weight="700">Основания</text><text x="532" y="156" fill="#45454A" font-size="15" font-weight="400">Кто может проверить</text>
+    <rect x="252" y="109" width="232" height="64" rx="9" fill="#fff" stroke="#BD0C1E"/><text x="264" y="134" fill="#121217" font-size="17" font-weight="700">Действие</text><text x="264" y="156" fill="#45454A" font-size="15" font-weight="400">Один выполнимый шаг</text>
+    <rect x="12" y="109" width="202" height="64" rx="9" fill="#fff" stroke="#BFC3C4"/><text x="24" y="134" fill="#121217" font-size="17" font-weight="700">Цитата из текста</text><text x="24" y="156" fill="#45454A" font-size="15" font-weight="400">Если она уточняет совет</text>
+    <path d="M214 44h33" fill="none" stroke="#626262" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M484 44h31" fill="none" stroke="#626262" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M615 76v28" fill="none" stroke="#626262" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M520 141h-30" fill="none" stroke="#626262" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M214 141h33" fill="none" stroke="#626262" stroke-width="1.7" marker-end="url(#arrow)"/></g>
+</svg>

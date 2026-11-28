@@ -1,32 +1,12 @@
 # Контракт данных демонстрационного кабинета
 
-CSV и JSON используют UTF-8. Идентификаторы хранятся как непрозрачные строки. Даты и время соответствуют ISO 8601, время местное. Суммы указаны в рублях за месяц, доли лежат в диапазоне от 0 до 1. Пустая ячейка или `null` означают отсутствие измерения. Ноль означает наблюдаемое отсутствие событий.
+Кабинет читает `public/dashboard.json` на дату 2026-11-28 и при наличии `public/insights.json`, связанный по `vacancy_id`. Идентификаторы — непрозрачные строки. Пустая ячейка CSV или `null` в JSON обозначает пропуск, ноль — измеренное отсутствие событий.
 
-## Словарь таблиц
-
-Генератор задаёт точные заголовки CSV. Связи, объёмы и правила для синтетической выгрузки перечислены в справочнике. [Справочник CSV](../data/README.md)
-
-| Таблица | Поля и типы |
-|---|---|
-| `companies` | `company_id` (PK), `name`, `industry`, `size` (категория численности), `rating` (вещественное, от 1 до 5) |
-| `vacancies` | `vacancy_id` (PK), `company_id` (FK), `role`, `grade`, `city`, `remote`, `salary_from` и `salary_to` (целые, руб./мес.), `published_at` и `closed_at` (даты), `status`, `description`, `has_salary_in_text`, `mentions_remote`, `mentions_stack`, `mentions_growth` и `salary_shown_in_card` (логические), `description_len` (число слов), `recruiter_avg_response_hours` (часы), `positions` (число мест) |
-| `candidates` | `candidate_id` (PK), `role`, `grade`, `experience_years`, `city`, `remote_pref`, `expected_salary` (руб./мес.), `skills` (разделитель `;`), `resume_quality` (качество оформления), `adjacent_specialization`, `resume_summary` (текст) |
-| `applications` | `application_id` (PK), `vacancy_id` и `candidate_id` (FK), `applied_at`, `first_hr_action_at` и `status_updated_at` (дата и время), `status`, `status_is_known` (логическое), `withdrawn_reason` |
-| `application_events` | `application_id` (FK), `event_type`, `event_at` (дата и время). Один переход каждого вида на отклик в пределах среза |
-| `vacancy_daily` | Ключ `vacancy_id, date`. Число просмотров `views` и показов `impressions` (целые или пропуск) |
-| `vacancy_traffic_daily` | Ключ `vacancy_id, date, source`. Целые счётчики `eligible_opportunities`, `impressions`, `linked_views`, `direct_views`, `serving_errors`. Пропуск при отсутствии измерения или неприменимом источнике |
-| `market_demand_daily` | Ключ `role, grade, city, date, source`. `sessions` (число сессий сегмента до подбора вакансий) |
-| `funnel_daily` | Ключ `vacancy_id, date`. Дневные количества `views`, `applies`, `invites`, `interviews`, `offers`, `hires`, `rejects_by_company`, `rejects_by_candidate`, `impressions` |
-| `vacancy_applicant_profile` | `vacancy_id` (PK/FK), `n_applies` (целое), `share_relevant`, `share_overqualified`, `share_underqualified`, `share_salary_above_range`, `share_unprocessed_7d`, `share_status_known` (доли), `median_hours_to_first_action` (часы) |
-| `candidate_feedback` | `vacancy_id` (FK), `date` (дата), `stage` (этап), `rating` (от 1 до 5), `text`, `candidate_id` (FK). Уникальная пара `vacancy_id, candidate_id`. Номер записи служит ссылкой для AI-пакета |
-| `market_benchmarks` | `role`, `grade`, `city`, `median_salary`, `p25`, `p75` (руб./мес.), `median_view_to_apply`, `median_apply_to_invite`, `median_offer_accept` (доли), `median_days_to_close` (дни), `vacancies`, `companies`, `view_to_apply_sample_size`, `apply_to_invite_sample_size`, `offer_accept_sample_size`, `days_to_close_sample_size` (целые количества) |
-| `ground_truth` | `vacancy_id`, `injected_problems` (список факторов), `realized_signals` (JSON наблюдений и базы сравнения). Таблицу читает оценщик |
-
-Статусы вакансии — `open`, `closed`, `withdrawn`. В открытой многоместной вакансии могут быть наймы. Грейды — `junior`, `middle`, `senior`, форматы работы — `office`, `hybrid`, `remote`. Логические значения CSV записываются как `true` и `false`. Статус отклика и событие имеют разные значения. Например, статус `interview` соответствует событию `interviewed`. При расчёте покрытия учитываются пропуски статусов и просмотров. [Список событий и правила покрытия](../data/README.md#связи-и-расчёт)
+CSV и JSON используют UTF-8. Даты и время соответствуют ISO 8601, время местное. Суммы указаны в рублях за месяц, доли лежат в диапазоне от 0 до 1.
 
 ## Публичная сводка
 
-Объект `public/dashboard.json` содержит `as_of` (дата ISO), `company` (название) и массив `vacancies`. Аналитический модуль поддерживает дату среза 2026-11-28. Для другой даты потребуются наблюдения о статусах на эту дату. `public/insights.json` хранит текстовые разборы по `vacancy_id`. Браузер получает карточки из сводки и отобранные материалы разбора. [Подготовка и проверка разбора](AI_PIPELINE.md)
+Объект содержит `as_of` (дата ISO), `company` (название) и массив `vacancies`. Для расчёта на другую дату потребуются наблюдения о статусах на эту дату. [Подготовка и проверка разбора](AI_PIPELINE.md)
 
 | Поля карточки | Содержание |
 |---|---|
@@ -67,3 +47,30 @@ CTR равен сумме `linked_views`, делённой на сумму `impr
 `description` точно совпадает с `vacancies.description` для того же `vacancy_id`. Заголовок карточки строится из роли и грейда. Вилка и формат берутся из отдельных полей. При копировании кабинет берёт исходное описание целиком.
 
 Упаковщик добавляет `ai_input_hash` для подписанного среза. Для подсветки нужны флаг `observations[].highlight`, ссылка на объявление с тем же `vacancy_id` и дословная цитата. Уточнение действия `employer_action_refinement` содержит `text`, `source` и `quote`. Когда разбор отсутствует или устарел, в карточке остаётся исходное объявление. [Проверка пакета и архива](AI_PIPELINE.md)
+
+## Словарь таблиц
+
+<details>
+<summary>Поля 13 CSV, ключи, типы и статусы</summary>
+
+Генератор задаёт точные заголовки CSV. Связи, объёмы и правила для синтетической выгрузки перечислены в справочнике. [Справочник CSV](../data/README.md)
+
+| Таблица | Поля и типы |
+|---|---|
+| `companies` | `company_id` (PK), `name`, `industry`, `size` (категория численности), `rating` (вещественное, от 1 до 5) |
+| `vacancies` | `vacancy_id` (PK), `company_id` (FK), `role`, `grade`, `city`, `remote`, `salary_from` и `salary_to` (целые, руб./мес.), `published_at` и `closed_at` (даты), `status`, `description`, `has_salary_in_text`, `mentions_remote`, `mentions_stack`, `mentions_growth` и `salary_shown_in_card` (логические), `description_len` (число слов), `recruiter_avg_response_hours` (часы), `positions` (число мест) |
+| `candidates` | `candidate_id` (PK), `role`, `grade`, `experience_years`, `city`, `remote_pref`, `expected_salary` (руб./мес.), `skills` (разделитель `;`), `resume_quality` (качество оформления), `adjacent_specialization`, `resume_summary` (текст) |
+| `applications` | `application_id` (PK), `vacancy_id` и `candidate_id` (FK), `applied_at`, `first_hr_action_at` и `status_updated_at` (дата и время), `status`, `status_is_known` (логическое), `withdrawn_reason` |
+| `application_events` | `application_id` (FK), `event_type`, `event_at` (дата и время). Один переход каждого вида на отклик в пределах среза |
+| `vacancy_daily` | Ключ `vacancy_id, date`. Число просмотров `views` и показов `impressions` (целые или пропуск) |
+| `vacancy_traffic_daily` | Ключ `vacancy_id, date, source`. Целые счётчики `eligible_opportunities`, `impressions`, `linked_views`, `direct_views`, `serving_errors`. Пропуск при отсутствии измерения или неприменимом источнике |
+| `market_demand_daily` | Ключ `role, grade, city, date, source`. `sessions` (число сессий сегмента до подбора вакансий) |
+| `funnel_daily` | Ключ `vacancy_id, date`. Дневные количества `views`, `applies`, `invites`, `interviews`, `offers`, `hires`, `rejects_by_company`, `rejects_by_candidate`, `impressions` |
+| `vacancy_applicant_profile` | `vacancy_id` (PK/FK), `n_applies` (целое), `share_relevant`, `share_overqualified`, `share_underqualified`, `share_salary_above_range`, `share_unprocessed_7d`, `share_status_known` (доли), `median_hours_to_first_action` (часы) |
+| `candidate_feedback` | `vacancy_id` (FK), `date` (дата), `stage` (этап), `rating` (от 1 до 5), `text`, `candidate_id` (FK). Уникальная пара `vacancy_id, candidate_id`. Номер записи служит ссылкой для AI-пакета |
+| `market_benchmarks` | `role`, `grade`, `city`, `median_salary`, `p25`, `p75` (руб./мес.), `median_view_to_apply`, `median_apply_to_invite`, `median_offer_accept` (доли), `median_days_to_close` (дни), `vacancies`, `companies`, `view_to_apply_sample_size`, `apply_to_invite_sample_size`, `offer_accept_sample_size`, `days_to_close_sample_size` (целые количества) |
+| `ground_truth` | `vacancy_id`, `injected_problems` (список факторов), `realized_signals` (JSON наблюдений и базы сравнения). Таблицу читает оценщик |
+
+Статусы вакансии — `open`, `closed`, `withdrawn`. В открытой многоместной вакансии могут быть наймы. Грейды — `junior`, `middle`, `senior`, форматы работы — `office`, `hybrid`, `remote`. Логические значения CSV записываются как `true` и `false`. Статус отклика и событие имеют разные значения. Например, статус `interview` соответствует событию `interviewed`. При расчёте покрытия учитываются пропуски статусов и просмотров. [Список событий и правила покрытия](../data/README.md#связи-и-расчёт)
+
+</details>

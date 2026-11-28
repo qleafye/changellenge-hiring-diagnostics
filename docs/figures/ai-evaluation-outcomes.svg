@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="196" viewBox="0 0 540 196" role="img" aria-labelledby="title description">
+  <title id="title">Вклад модели в 18 рекомендаций</title>
+  <desc id="description">1 совет стал конкретнее, 4 получили полезный контекст, в 1 случае модель подтвердила известное, 12 вариантов совпали.</desc>
+  <rect width="540" height="196" rx="12" fill="#FAFAFA"/>
+  <g fill="#121217" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="18" dominant-baseline="central">
+    <text x="20" y="35">Совет стал конкретнее</text>
+    <text x="20" y="77">Добавила контекст</text>
+    <text x="20" y="119">Подтвердила известное</text>
+    <text x="20" y="161">Варианты совпали</text>
+    <g text-anchor="end" font-size="20" font-weight="600">
+      <text x="515" y="35">1</text>
+      <text x="515" y="77">4</text>
+      <text x="515" y="119">1</text>
+      <text x="515" y="161">12</text>
+    </g>
+  </g>
+  <g fill="#75757C">
+    <rect x="260" y="69" width="72" height="16" rx="3"/>
+    <rect x="260" y="111" width="18" height="16" rx="3"/>
+    <rect x="260" y="153" width="216" height="16" rx="3"/>
+  </g>
+  <rect x="260" y="27" width="18" height="16" rx="3" fill="#BD0C1E"/>
+</svg>
