@@ -1,0 +1,286 @@
+{
+  "v0001": {
+    "input_hash": "f52637ad37d606f8ebda9034bd73a52fcd2ac967cc9e40fdc8b3f7ca9c1ef65f",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": null
+  },
+  "v0002": {
+    "input_hash": "1ac1d69dcfe4ba81ccaadcd3548502c0658180b9d547e53f215346ef82e46a45",
+    "responsibility": "external",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": null
+  },
+  "v0003": {
+    "input_hash": "e77156313589f6257ebbed8466b8ec3b060a16b1622bbfa05cb82144650857dc",
+    "responsibility": "shared",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": null
+  },
+  "v0004": {
+    "input_hash": "07989219707a759ef9dd8db6ea1e5bc2ba628cbd08019474a984275a2a7b9663",
+    "responsibility": "employer",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": "Сверьте условия этих офферов с суммой, которую обсуждали с кандидатами."
+  },
+  "v0005": {
+    "input_hash": "839666a527b5a3acd818585bf87172750d79fcbca80d4ce7913e8335b0ea198c",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": null
+  },
+  "v0006": {
+    "input_hash": "f2ba5ebabbae359b45213095bf6f0f628c1e938172628e3266d14ee3c3bc8318",
+    "responsibility": "shared",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": null
+  },
+  "v0007": {
+    "input_hash": "daaf93fb83eb1341c55e5ca1fcf8727e6081b41dc10dbd1d50f5b6c24d900735",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": "Уточните у специалистов этой роли, что мешает откликнуться."
+  },
+  "v0008": {
+    "input_hash": "52eca7c4efc99de31bdcba62a99aac268e711a7297fedf724da6b75fad48af99",
+    "responsibility": "employer",
+    "observations": [
+      {
+        "text": "В описании график оставлен до встречи. В сопоставимом объявлении сразу сказано, как сочетаются офис и работа из дома.",
+        "source": "v0008",
+        "quote": "График обсуждается на встрече.",
+        "related_sources": [
+          {
+            "source": "peer-v0086",
+            "quote": "Формат: гибрид, часть недели в офисе в городе Москва, часть удалённо."
+          }
+        ],
+        "highlight": true
+      }
+    ],
+    "themes": [
+      {
+        "text": "Один автор не понял условия. Двое других сразу нашли в карточке уровень специалиста и формат работы.",
+        "source": "review-14",
+        "quote": "Канцелярит, по вакансии нельзя понять условия.",
+        "related_sources": [
+          {
+            "source": "review-13",
+            "quote": "Грейд и формат работы нашёл сразу в карточке."
+          },
+          {
+            "source": "review-15",
+            "quote": "Грейд и формат работы нашёл сразу в карточке."
+          }
+        ]
+      }
+    ],
+    "hypothesis": "Формат указан в карточке. Из текста объявления кандидат не узнает, как устроена рабочая неделя.",
+    "action": "Укажите рабочие инструменты и формат работы."
+  },
+  "v0009": {
+    "input_hash": "c545d89694518a61d0287f9ca0f6ac0a9a5130b8181bfa67b5cdbcfca7845cf4",
+    "responsibility": "employer",
+    "observations": [
+      {
+        "text": "От младшего специалиста требуют три года коммерческого опыта. В сопоставимом объявлении для того же уровня такого порога нет.",
+        "source": "v0009",
+        "quote": "Формальный уровень junior, при этом коммерческий опыт от 3 лет обязателен.",
+        "related_sources": [
+          {
+            "source": "peer-v0163",
+            "quote": "Уровень junior: рядом будет человек, который разбирает первые задачи и ревью."
+          }
+        ],
+        "highlight": true
+      }
+    ],
+    "themes": [
+      {
+        "text": "Один автор увидел несоответствие уровня и требований. Он не уточнил, помешало ли это откликнуться.",
+        "source": "review-17",
+        "quote": "Уровень не сходится с требованиями.",
+        "related_sources": []
+      }
+    ],
+    "hypothesis": "Если специалисты начального уровня воспринимают стаж как жёсткий фильтр, это должно проявиться в ответах читателей, которые сочли задачи посильными, но не откликнулись.",
+    "action": "Уточните у руководителя, обязательны ли три года опыта для начинающего специалиста."
+  },
+  "v0010": {
+    "input_hash": "663d295247667700629dce6d4e8ee46c8a43c9162be0777fbd0fed2ce03a241e",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": "Сверьте время контакта в переписке и время первого действия в кабинете."
+  },
+  "v0011": {
+    "input_hash": "705157eeb0a2ee50f05a249b657cc1f374197ccbc24dbac7f2e6e242d3b0b4bd",
+    "responsibility": "employer",
+    "observations": [],
+    "themes": [
+      {
+        "text": "Один автор ждал связи по открытой вакансии и, по его словам, ответа не получил.",
+        "source": "review-19",
+        "quote": "Вакансия открыта, но рекрутер так и не вышел на связь.",
+        "related_sources": []
+      }
+    ],
+    "hypothesis": null,
+    "action": "Назначьте ответственного за ежедневный разбор новых откликов."
+  },
+  "v0012": {
+    "input_hash": "e5628729e726ef5605ede1b1aecefe53107746bd4dd7d55a3a43e6fbc8a928d1",
+    "responsibility": "unknown",
+    "observations": [
+      {
+        "text": "В заголовке указан младший аналитик. В тексте рассматривают и стажёров, и специалистов среднего уровня, а в отдельных случаях — старших специалистов.",
+        "source": "v0012",
+        "quote": "Смотрим стажёров, junior, middle и точечно senior: отберём по разговору, не по строке в шапке.",
+        "related_sources": [
+          {
+            "source": "peer-v0019",
+            "quote": "Уровень junior: рядом будет человек, который разбирает первые задачи и ревью."
+          }
+        ],
+        "highlight": true
+      }
+    ],
+    "themes": [
+      {
+        "text": "Двое ожидали по заголовку другого уровня задач. Ещё один автор не понял, нужен младший специалист или специалист среднего уровня.",
+        "source": "review-23",
+        "quote": "По заголовку ждал один грейд, на созвоне задачи другие.",
+        "related_sources": [
+          {
+            "source": "review-25",
+            "quote": "Текст размытый: непонятно, junior это или middle."
+          },
+          {
+            "source": "review-24",
+            "quote": "По заголовку ждал один грейд, на созвоне задачи другие."
+          }
+        ]
+      },
+      {
+        "text": "Другой кандидат сообщил, что задачи на интервью совпали с описанием.",
+        "source": "review-27",
+        "quote": "Задачи на интервью совпали с текстом вакансии.",
+        "related_sources": []
+      }
+    ],
+    "hypothesis": "Состав откликов может отражать и широкое приглашение в тексте, и состав аудитории показа. Для различения нужны сведения о том, кто увидел карточку и как понял название роли.",
+    "action": "Уточните в заголовке и первых задачах, специалист какой профессии нужен.",
+    "employer_action_refinement": {
+      "text": "Укажите в заголовке и первых задачах, какой аналитик нужен. Замените перечень от стажёра до старшего специалиста одним уровнем.",
+      "source": "v0012",
+      "quote": "Смотрим стажёров, junior, middle и точечно senior: отберём по разговору, не по строке в шапке."
+    }
+  },
+  "v0013": {
+    "input_hash": "0d734dbd29fce42076f81266165ed05a6bcf388ff94a659ca75390a2eb865142",
+    "responsibility": "unknown",
+    "observations": [
+      {
+        "text": "Оба объявления связывают средний уровень с самостоятельной работой. В этой вакансии уровень тут же назван плавающим.",
+        "source": "v0013",
+        "quote": "В заголовке стоит middle, но круг задач шире и грейд на практике плавающий.",
+        "related_sources": [
+          {
+            "source": "peer-v0131",
+            "quote": "Уровень middle: задачи можно вести самому, ревью по существу, не по форме."
+          },
+          {
+            "source": "v0013",
+            "quote": "Уровень middle: задачи можно вести самому, ревью по существу, не по форме."
+          }
+        ],
+        "highlight": true
+      }
+    ],
+    "themes": [
+      {
+        "text": "Трое не поняли, нужен младший специалист или специалист среднего уровня. Ещё один автор заметил расхождение между заголовком и требованиями.",
+        "source": "review-28",
+        "quote": "Текст размытый: непонятно, junior это или middle.",
+        "related_sources": [
+          {
+            "source": "review-29",
+            "quote": "Текст размытый: непонятно, junior это или middle."
+          },
+          {
+            "source": "review-35",
+            "quote": "Требования не совпали с заголовком."
+          },
+          {
+            "source": "review-32",
+            "quote": "Текст размытый: непонятно, junior это или middle."
+          }
+        ]
+      }
+    ],
+    "hypothesis": "Текст допускал несколько трактовок уровня. Состав аудитории, которой показали объявление, неизвестен.",
+    "action": null
+  },
+  "v0014": {
+    "input_hash": "1611fcd0f4023cee3c049ab22bdc8701ab6a0838f0b1495f858a528b84accb72",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [
+      {
+        "text": "Одного кандидата пригласили на интервью после того, как он принял другое предложение о работе. Когда с ним впервые связались, из отзыва неизвестно.",
+        "source": "review-36",
+        "quote": "Слот на интервью предложили, когда я уже принял другой оффер.",
+        "related_sources": []
+      }
+    ],
+    "hypothesis": null,
+    "action": null
+  },
+  "v0015": {
+    "input_hash": "b4984e86a3c67114d22d36ca7e027549e267380cfd7bfffc4871152c6346a0fd",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": "Повторно оцените выборку приглашений и отказов по одним рабочим критериям, скрыв оформление резюме."
+  },
+  "v0016": {
+    "input_hash": "bdf977d5072e4438d048ae44bdeca5c3a7733659d708ca18570af562dec35662",
+    "responsibility": "platform",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": "Передайте команде платформы ссылку на вакансию и период с 21.07.2026 по 28.11.2026 для проверки ошибок выдачи."
+  },
+  "v0017": {
+    "input_hash": "506ca8eadc3b1ed639b4e2c7c2054fd5813014c1a6cf3b9d350c5610570ad365",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": null
+  },
+  "v0018": {
+    "input_hash": "93637f390a1fcf5374d100f2e5d3a8ae5c8b8df0a5a30b75ba145c03244ae812",
+    "responsibility": "unknown",
+    "observations": [],
+    "themes": [],
+    "hypothesis": null,
+    "action": null
+  }
+}

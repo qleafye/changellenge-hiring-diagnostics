@@ -77,9 +77,9 @@ const focusMetrics = {
   normal: ["impressions_per_day", "views_per_day", "view_to_apply", "share_relevant", "median_hours_to_first_action"],
 };
 const profileMetrics = [
-  ["share_relevant", "Соответствуют требованиям"],
-  ["share_overqualified", "Опыт или уровень выше требований"],
-  ["share_underqualified", "Опыт или уровень ниже требований"],
+  ["share_relevant", "Совпали по всем трём признакам"],
+  ["share_overqualified", "Уровень выше указанного или стаж выше типичного"],
+  ["share_underqualified", "Уровень ниже указанного или стаж ниже типичного"],
   ["share_other_role", "Другая профессия"],
 ];
 const notAvailable = "Нет данных";
@@ -200,6 +200,7 @@ function briefMarkup(vacancy) {
   const weakScreening = metric === "screening_quality_gap" && vacancy.confidence_level === "low" &&
     !/уверенность/i.test(explanation ?? "");
   const action = vacancy.status === "open" ? firstAction(vacancy) : null;
+  const handoff = action && vacancy.responsibility === "platform" && action === vacancy.platform_action ? vacancy.employer_action : null;
   let actionLabel = "Что дальше";
   if (vacancy.employer_action && vacancy.next_action === vacancy.employer_action) actionLabel = "Первое действие работодателя";
   if (vacancy.platform_action && vacancy.next_action === vacancy.platform_action) actionLabel = "Первое действие площадки";
@@ -207,6 +208,7 @@ function briefMarkup(vacancy) {
     ${problem ? `<p class="cl-brief__problem">${escape(problem)}</p>` : ""}
     ${explanation ? `<p class="cl-brief__explanation">${escape(explanation)}${weakScreening ? ' <strong class="cl-brief__confidence">Низкая уверенность.</strong>' : ""}</p>` : ""}
     ${action ? `<dl class="cl-brief__notes"><div><dt>${actionLabel}</dt><dd data-brief-action="${escape(vacancy.vacancy_id)}">${escape(action)}</dd></div></dl>` : ""}
+    ${handoff ? `<p class="cl-caption cl-brief__handoff">${escape(handoff)}</p>` : ""}
   </div>`;
 }
 
@@ -234,9 +236,12 @@ function renderSpotlight(vacancies, category) {
       <h2 class="cl-priority__role" id="priority-label">${headline}</h2><p>${detail}</p>
     </div></section>`;
   }
+  const tied = Number.isFinite(vacancy.priority_score) && vacancies.some((other) =>
+    other !== vacancy && other.status === "open" && hasSignal(other) && other.next_action?.trim() &&
+    other.priority_score === vacancy.priority_score);
   return `<section class="cl-priority" aria-labelledby="priority-label">
     <div class="cl-priority__intro">
-      <h2 class="cl-priority__label" id="priority-label">С какой вакансии начать?</h2>
+      <h2 class="cl-priority__label" id="priority-label">${tied ? "С чего можно начать?" : "С какой вакансии начать?"}</h2>
       <h3 class="cl-priority__role">${escape(vacancy.role)}</h3>
       <p class="cl-vacancy-context">${context(vacancy)}</p>
       <div class="cl-detail-intro__meta">${diagnostic(vacancy.diagnostic_status)}</div>
@@ -420,7 +425,7 @@ function metricBasis(vacancy, key, details = vacancy.metric_details?.[key] ?? {}
 
 function metricPeriod(details) {
   const period = details.period_start && details.period_end
-    ? `Период с ${dateMarkup(details.period_start)} по ${dateMarkup(details.period_end)}.` : "";
+    ? `Период с ${dateMarkup(details.period_start)} по ${dateMarkup(details.period_end)}` : "";
   const window = Number.isFinite(details.maturity_days)
     ? ` Окно наблюдения ${count(details.maturity_days)} дн.` : "";
   const measured = Number.isFinite(details.observed_days) ? ` Дней с данными ${count(details.observed_days)}.` : "";
@@ -687,6 +692,9 @@ function profileMarkup(vacancy) {
   const salary = profile.share_salary_above_range;
   const available = profileMetrics.filter(([key]) => Number.isFinite(profile[key]));
   const profileCounts = vacancy.quality?.profile_counts ?? {};
+  const experience = vacancy.quality?.explicit_experience;
+  const years = experience?.minimum_years;
+  const yearLabel = { one: "год", few: "года", many: "лет", other: "года" }[plural.select(years)];
   const salaryCount = vacancy.quality?.salary_above_range_count;
   const salaryBase = vacancy.metric_details?.share_salary_above_range?.denominator;
   const profileBase = vacancy.metric_details?.share_relevant?.denominator;
@@ -696,11 +704,21 @@ function profileMarkup(vacancy) {
   return `<section class="cl-card cl-details-card" aria-labelledby="profile-label">
     <h2 class="cl-section-title" id="profile-label">Профиль кандидатов</h2>
     ${Number.isFinite(n) ? `<p class="cl-muted">Откликов в выборке <strong>${count(n)}</strong></p>` : ""}
+    ${available.length ? '<p class="cl-caption">Сравниваем профессию, уровень и стаж, типичный для этого уровня.</p>' : ""}
     ${available.length ? `<dl class="cl-profile-grid">${descriptionItems(available.map(([key, label]) => {
       const profiles = profileCounts[countKeys[key]];
       const context = Number.isFinite(profiles) && Number.isFinite(profileBase) ? `<small>${count(profiles)} из ${count(profileBase)}</small>` : "";
       return [label, `${metricValue(profile[key], "percent")}${context}`];
     }))}</dl>` : ""}
+    ${Number.isFinite(years) ? `<section class="cl-explicit-experience" aria-labelledby="experience-minimum-label">
+      <h3 class="cl-subtitle" id="experience-minimum-label">Минимальный стаж в объявлении</h3>
+      <p>В объявлении требуется минимум ${count(years)} ${yearLabel} опыта.</p>
+      <dl class="cl-reliability">${descriptionItems([
+        ["Достигли минимума среди всех анкет с известным стажем", `${count(experience.meets)} из ${count(experience.observed)}`],
+        ["Достигли минимума среди анкет с той же профессией и уровнем", `${count(experience.profile_meets)} из ${count(experience.profile_observed)}`],
+      ])}</dl>
+      <p class="cl-caption">В анкетах указан общий стаж. Коммерческий опыт требует отдельного подтверждения.</p>
+    </section>` : ""}
     ${Number.isFinite(profileCounts.unknown) && profileCounts.unknown > 0 ? `<p class="cl-caption">Откликов без данных для сравнения профиля ${count(profileCounts.unknown)}.</p>` : ""}
     ${Number.isFinite(salary) ? `<dl><div class="cl-profile-salary"><dt>Зарплатные ожидания выше диапазона</dt><dd>${metricValue(salary, "percent")}${Number.isFinite(salaryCount) && Number.isFinite(salaryBase) ? `<small>У ${count(salaryCount)} из ${count(salaryBase)} с указанными ожиданиями</small>` : ""}</dd>${salaryRange ? `<small>Диапазон вакансии ${salaryRange}</small>` : ""}</div></dl>` : ""}
     ${!available.length && !Number.isFinite(salary) ? '<p class="cl-muted">Нет данных о квалификации и зарплатных ожиданиях откликнувшихся.</p>' : ""}
@@ -836,7 +854,7 @@ function impactMarkup(vacancy, historical) {
 
 function checksMarkup(vacancy, historical) {
   const checks = historical ? [] : [
-    ["Дополнительная проверка работодателя", vacancy.employer_action],
+    ["Дополнительная проверка работодателя", vacancy.responsibility === "platform" && vacancy.next_action === vacancy.platform_action ? null : vacancy.employer_action],
     ["Что проверить площадке", vacancy.platform_action],
   ].filter(([, action]) => action && action !== vacancy.next_action);
   const followup = !historical ? vacancy.success_metric : null;

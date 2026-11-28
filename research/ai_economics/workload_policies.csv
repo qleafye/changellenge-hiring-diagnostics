@@ -1,28 +1,28 @@
 policy,scope,period,jobs,architecture,usd
-initial_market,market,once,6000,strong,189.52
-initial_market,market,once,6000,batch,94.76
-initial_market,market,once,6000,budget,0.28024446
-daily_all_open_snapshot,market,one day,1846,strong,58.30898667
-daily_all_open_snapshot,market,one day,1846,batch,29.15449333
-daily_all_open_snapshot,market,one day,1846,budget,0.08622188
-all_active_history,market,181 days,311109,strong,9826.89628
-all_active_history,market,181 days,311109,batch,4913.44814
-all_active_history,market,181 days,311109,budget,14.53109562
-all_significant_history,market,181 days,8889,strong,280.77388
-all_significant_history,market,181 days,8889,batch,140.38694
-all_significant_history,market,181 days,8889,budget,0.41518217
-new_review_triplets,market,181 days,2879,strong,90.93801333
-new_review_triplets,market,181 days,2879,batch,45.46900667
-new_review_triplets,market,181 days,2879,budget,0.13447063
-observed_conversion_transitions_proxy,market,181 days,10,strong,0.31586667
-observed_conversion_transitions_proxy,market,181 days,10,batch,0.15793333
-observed_conversion_transitions_proxy,market,181 days,10,budget,0.00046707
-open_problem_diagnoses,demo only,one day,8,strong,0.25269333
-open_problem_diagnoses,demo only,one day,8,batch,0.12634667
-open_problem_diagnoses,demo only,one day,8,budget,0.00037366
-new_publication_as_first_text,market,181 days,6000,strong,189.52
-new_publication_as_first_text,market,181 days,6000,batch,94.76
-new_publication_as_first_text,market,181 days,6000,budget,0.28024446
+initial_market,market,once,6000,strong,190.13525333
+initial_market,market,once,6000,batch,95.06762667
+initial_market,market,once,6000,budget,0.28094761
+daily_all_open_snapshot,market,one day,1846,strong,58.49827961
+daily_all_open_snapshot,market,one day,1846,batch,29.2491398
+daily_all_open_snapshot,market,one day,1846,budget,0.08643821
+all_active_history,market,181 days,311109,strong,9858.79808821
+all_active_history,market,181 days,311109,batch,4929.39904411
+all_active_history,market,181 days,311109,budget,14.56755483
+all_significant_history,market,181 days,8889,strong,281.68537781
+all_significant_history,market,181 days,8889,batch,140.84268891
+all_significant_history,market,181 days,8889,budget,0.41622388
+new_review_triplets,market,181 days,2879,strong,91.23323239
+new_review_triplets,market,181 days,2879,batch,45.6166162
+new_review_triplets,market,181 days,2879,budget,0.13480803
+observed_conversion_transitions_proxy,market,181 days,10,strong,0.31689209
+observed_conversion_transitions_proxy,market,181 days,10,batch,0.15844604
+observed_conversion_transitions_proxy,market,181 days,10,budget,0.00046825
+open_problem_diagnoses,demo only,one day,8,strong,0.25351367
+open_problem_diagnoses,demo only,one day,8,batch,0.12675684
+open_problem_diagnoses,demo only,one day,8,budget,0.0003746
+new_publication_as_first_text,market,181 days,6000,strong,190.13525333
+new_publication_as_first_text,market,181 days,6000,batch,95.06762667
+new_publication_as_first_text,market,181 days,6000,budget,0.28094761
 edited_descriptions,market,revision history unavailable,,strong,
 edited_descriptions,market,revision history unavailable,,batch,
 edited_descriptions,market,revision history unavailable,,budget,

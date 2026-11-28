@@ -12,6 +12,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from statistics import median, quantiles
 
+from applicant_examples import minimum_experience_years
 from responsibility import percent, route
 
 ROOT = Path(__file__).resolve().parent
@@ -102,7 +103,7 @@ METRIC_DEFINITION = {
     "share_unprocessed_7d": "Отклики без приглашения или отказа на скрининге за семь суток / все отклики, для которых прошли полные семь суток.",
     "median_hours_to_first_action": "Медиана часов от подачи до первого зарегистрированного действия среди откликов с такой отметкой.",
     "offer_accept": "Наймы / сумма наймов и отказов от предложения. Учитываются зарегистрированные решения по предложениям.",
-    "share_relevant": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+    "share_relevant": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
     "share_salary_above_range": "Отклики с ожиданием выше верхней границы / отклики с известными ожиданием и границей.",
     "share_status_known": "Отклики с известным статусом / все отклики за период.",
     "salary_midpoint": "Полусумма опубликованных нижней и верхней границ зарплаты, рублей в месяц.",
@@ -208,6 +209,9 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
     counts = Counter()
     buckets = Counter()
     observed_salaries = []
+    required_years = minimum_experience_years(row.get("description", ""))
+    explicit_experience = ({"minimum_years": required_years, "observed": 0, "meets": 0,
+                            "profile_observed": 0, "profile_meets": 0} if required_years is not None else None)
     stack = re.search(r"(?:^|[.!?]\s+)Стек:\s*([^.!?]+)", row.get("description", ""))
     advertised_skills = re.split(r",\s*|\s+и\s+", stack[1]) if stack else []
     skill_mentions = Counter()
@@ -256,6 +260,15 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
         bucket = profile_bucket(person, row)
         if bucket:
             buckets[bucket] += 1
+        if explicit_experience is not None and person:
+            years = number(person.get("experience_years"))
+            if years is not None:
+                meets = years >= required_years
+                explicit_experience["observed"] += 1
+                explicit_experience["meets"] += meets
+                if person.get("role") == row["role"] and person.get("grade") == row["grade"]:
+                    explicit_experience["profile_observed"] += 1
+                    explicit_experience["profile_meets"] += meets
         if person and row.get("salary_to") and person.get("expected_salary"):
             observed_salaries.append(float(person["expected_salary"]) > float(row["salary_to"]))
         if advertised_skills and person and person.get("skills"):
@@ -347,7 +360,7 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
                "mature_applications": mature, "mature_without_timely_decision": mature - timely,
                "profile_counts": {**{k: buckets[k] for k in ("relevant", "over", "under", "other")},
                                   "unknown": n - profiles},
-               "salary_above_range_count": sum(observed_salaries),
+               "salary_above_range_count": sum(observed_salaries), "explicit_experience": explicit_experience,
                "skills_observed": skills_observed,
                "advertised_skill_mentions": {s: skill_mentions[s] for s in advertised_skills}}
     quality["screening_subgroups"] = {name: {"decisions": group["decisions"], "invites": group["invites"]}
@@ -740,7 +753,7 @@ def diagnose(obs, market, as_of):
         limits.append("Для CTR нужны связанные просмотры и показы поиска и рекомендаций за одни и те же дни.")
     if not enough:
         limits.append("Ни для одного этапа пока нет одновременно достаточной базы вакансии и сопоставимого рынка.")
-    status = "normal" if obs.age >= 7 and len(assessed) >= 3 else "insufficient"
+    status = "normal" if obs.age >= 7 and obs.coverage >= 0.75 and len(assessed) >= 3 else "insufficient"
     metric = signals[0]["metric"] if signals else next((k for k in RULES if k in enough), "views_per_day")
     meta = details[metric]
     confidence = "low"
@@ -796,8 +809,8 @@ def diagnose(obs, market, as_of):
         headline = ("Для оценки нужна полная неделя публикации" if obs.age < 7 and row["status"] == "open"
                     else "За период наблюдения собрано мало данных")
         evidence = [f"Активных дней — {obs.age}, откликов — {obs.funnel['applies']}, зрелых откликов — {obs.quality['mature_applications']}."]
-        cause = (f"За {obs.age} дн. зарегистрировано {obs.funnel['applies']} откликов. "
-                 f"Дней с измеренными просмотрами — {obs.quality['days_observed']}.")
+        cause = (f"Просмотры измерены за {obs.quality['days_observed']} из {obs.age} дней публикации. "
+                 f"Зарегистрировано откликов — {obs.funnel['applies']}.")
     if metric == "median_hours_to_first_action" and signals:
         limits.append(f"Первый разбор зарегистрирован у {obs.bases[metric]} из {obs.funnel['applies']} откликов.")
     if row["status"] == "withdrawn":

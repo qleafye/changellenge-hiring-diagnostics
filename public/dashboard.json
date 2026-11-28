@@ -124,7 +124,7 @@
           "numerator": 19,
           "denominator": 56,
           "value": 0.33929,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -742,6 +742,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 9,
+        "explicit_experience": null,
         "skills_observed": 56,
         "advertised_skill_mentions": {
           "Python": 18,
@@ -1112,7 +1113,7 @@
           "numerator": 1,
           "denominator": 9,
           "value": 0.11111,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -1778,6 +1779,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 2,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -2128,7 +2130,7 @@
           "numerator": 8,
           "denominator": 13,
           "value": 0.61538,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -2753,6 +2755,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 3,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -3108,7 +3111,7 @@
           "numerator": 16,
           "denominator": 53,
           "value": 0.30189,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -3754,6 +3757,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 38,
+        "explicit_experience": null,
         "skills_observed": 53,
         "advertised_skill_mentions": {
           "SQL": 29,
@@ -4104,7 +4108,7 @@
           "numerator": 19,
           "denominator": 49,
           "value": 0.38776,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -4723,6 +4727,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 33,
+        "explicit_experience": null,
         "skills_observed": 49,
         "advertised_skill_mentions": {
           "Python": 20,
@@ -5085,7 +5090,7 @@
           "numerator": 4,
           "denominator": 10,
           "value": 0.4,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -5748,6 +5753,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 0,
+        "explicit_experience": null,
         "skills_observed": 10,
         "advertised_skill_mentions": {
           "Python": 3,
@@ -6102,7 +6108,7 @@
           "numerator": 24,
           "denominator": 52,
           "value": 0.46154,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -6717,6 +6723,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 10,
+        "explicit_experience": null,
         "skills_observed": 52,
         "advertised_skill_mentions": {
           "SQL": 27,
@@ -7082,7 +7089,7 @@
           "numerator": 17,
           "denominator": 58,
           "value": 0.2931,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -7722,6 +7729,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 0,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -8084,7 +8092,7 @@
           "numerator": 28,
           "denominator": 84,
           "value": 0.33333,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -8726,6 +8734,13 @@
           "unknown": 0
         },
         "salary_above_range_count": 27,
+        "explicit_experience": {
+          "minimum_years": 3,
+          "observed": 84,
+          "meets": 26,
+          "profile_observed": 29,
+          "profile_meets": 1
+        },
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -8868,7 +8883,7 @@
           "differences": [
             "Основной профиль в анкете смежный; среди специализаций указана роль вакансии «Тестировщик».",
             "Заявленный уровень совпадает: junior.",
-            "В описании требуется опыт от 3 лет; в резюме указан стаж 2 г."
+            "Минимальный стаж по объявлению — 3 г. Общий стаж в резюме — 2 г. Коммерческий стаж отдельно не указан."
           ]
         },
         {
@@ -8890,7 +8905,7 @@
           "differences": [
             "В вакансии указана роль «Тестировщик», в анкете — «Менеджер по продажам».",
             "Уровень вакансии — junior, в резюме указан intern.",
-            "В описании требуется опыт от 3 лет; в резюме указан стаж 0 г."
+            "Минимальный стаж по объявлению — 3 г. Общий стаж в резюме — 0 г. Коммерческий стаж отдельно не указан."
           ]
         },
         {
@@ -8911,7 +8926,7 @@
           "differences": [
             "Профессия совпадает: Тестировщик.",
             "Заявленный уровень совпадает: junior.",
-            "В описании требуется опыт от 3 лет; в резюме указан стаж 0 г."
+            "Минимальный стаж по объявлению — 3 г. Общий стаж в резюме — 0 г. Коммерческий стаж отдельно не указан."
           ]
         },
         {
@@ -8932,7 +8947,7 @@
           "differences": [
             "Профессия совпадает: Тестировщик.",
             "Уровень вакансии — junior, в резюме указан intern.",
-            "В описании требуется опыт от 3 лет; в резюме указан стаж 0 г."
+            "Минимальный стаж по объявлению — 3 г. Общий стаж в резюме — 0 г. Коммерческий стаж отдельно не указан."
           ]
         },
         {
@@ -8955,7 +8970,7 @@
           "differences": [
             "Профессия совпадает: Тестировщик.",
             "Уровень вакансии — junior, в резюме указан middle.",
-            "В описании требуется опыт от 3 лет; в резюме указан стаж 3 г.",
+            "Минимальный стаж по объявлению — 3 г. Общий стаж в резюме — 3 г. Коммерческий стаж отдельно не указан.",
             "Ожидания превышают верхнюю границу вилки на 47 000 ₽ в месяц."
           ]
         }
@@ -9088,7 +9103,7 @@
           "numerator": 22,
           "denominator": 60,
           "value": 0.36667,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -9743,6 +9758,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 13,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -10094,7 +10110,7 @@
           "numerator": 21,
           "denominator": 74,
           "value": 0.28378,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -10746,6 +10762,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 13,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -11107,7 +11124,7 @@
           "numerator": 31,
           "denominator": 261,
           "value": 0.11877,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -11734,6 +11751,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 127,
+        "explicit_experience": null,
         "skills_observed": 261,
         "advertised_skill_mentions": {
           "SQL": 146,
@@ -12100,7 +12118,7 @@
           "numerator": 11,
           "denominator": 109,
           "value": 0.10092,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -12724,6 +12742,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 13,
+        "explicit_experience": null,
         "skills_observed": 109,
         "advertised_skill_mentions": {
           "Python": 38,
@@ -13087,7 +13106,7 @@
           "numerator": 6,
           "denominator": 61,
           "value": 0.09836,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -13755,6 +13774,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 34,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -14106,7 +14126,7 @@
           "numerator": 80,
           "denominator": 213,
           "value": 0.37559,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -14730,6 +14750,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 18,
+        "explicit_experience": null,
         "skills_observed": 213,
         "advertised_skill_mentions": {
           "SQL": 116,
@@ -15093,7 +15114,7 @@
           "numerator": 20,
           "denominator": 47,
           "value": 0.42553,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -15561,7 +15582,7 @@
         "Показы за день — 34, у аналогов — 152.",
         "Карточку открыли после 10,3 % показов, у аналогов — 10,5 %."
       ],
-      "employer_action": null,
+      "employer_action": "Передайте команде платформы ссылку на вакансию и период с 21.07.2026 по 28.11.2026 для проверки ошибок выдачи.",
       "platform_action": "Проверьте журналы ошибок поиска и рекомендаций.",
       "additional_data_required": [
         "Журналы ошибок поиска и рекомендаций по датам публикации."
@@ -15712,6 +15733,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 12,
+        "explicit_experience": null,
         "skills_observed": 47,
         "advertised_skill_mentions": {
           "Python": 22,
@@ -16062,7 +16084,7 @@
           "numerator": 0,
           "denominator": 0,
           "value": null,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -16611,7 +16633,7 @@
       "calculated_at": "2026-11-28",
       "headline": "Для оценки нужна полная неделя публикации",
       "short_problem": "Для оценки нужна полная неделя публикации.",
-      "cause_with_evidence": "За 3 дн. зарегистрировано 0 откликов. Дней с измеренными просмотрами — 0.",
+      "cause_with_evidence": "Просмотры измерены за 0 из 3 дней публикации. Зарегистрировано откликов — 0.",
       "next_action": "Повторите оценку после первой недели публикации, по итогам 02.12.2026.",
       "funnel": {
         "views": null,
@@ -16741,6 +16763,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 0,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {
@@ -16841,7 +16864,7 @@
       "positions": 1,
       "salary_to": 243000.0,
       "age_days": 12,
-      "diagnostic_status": "normal",
+      "diagnostic_status": "insufficient",
       "problem_category": null,
       "problem_categories": [],
       "affected_stage": null,
@@ -16849,9 +16872,7 @@
       "priority_score": null,
       "signal_strength": null,
       "evidence": [
-        "Возможности показа в поиске и рекомендациях за день — 180,0, ориентир — 210,6.",
-        "Доля резюме с нужными профессией, уровнем и опытом — 62 %, ориентир — 31 %.",
-        "Медиана часов до первого действия — 17,2, ориентир — 20,2."
+        "Активных дней — 12, откликов — 16, зрелых откликов — 8."
       ],
       "actual_metrics": {
         "views_per_day": 19.0,
@@ -16953,7 +16974,7 @@
           "numerator": 10,
           "denominator": 16,
           "value": 0.625,
-          "definition": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+          "definition": "Совпадения по профессии, уровню и типичному стажу уровня / отклики, у которых заполнены все три признака. Явный минимум из объявления проверяется отдельно.",
           "sources": [
             "vacancies.csv",
             "applications.csv",
@@ -17445,18 +17466,20 @@
       "recommendation": "Вакансия снята с публикации.",
       "responsibility": "unknown",
       "responsibility_evidence": [
-        "Измеренные показатели находятся в пределах порогов сравнения."
+        "Измерено 1 из 12 дней просмотров, зрелых откликов — 8."
       ],
       "employer_action": null,
       "platform_action": null,
-      "additional_data_required": [],
+      "additional_data_required": [
+        "Полная неделя измерений и сопоставимая выборка по этапу."
+      ],
       "theoretical_gap": null,
       "impact_unit": "",
       "projected_effect_7d": null,
       "projection_basis": null,
       "action_effect": null,
       "candidates_needing_attention": null,
-      "confidence_level": "medium",
+      "confidence_level": "low",
       "data_coverage": 0.08333,
       "limitations": [
         "Просмотры измерены в 1 из 12 активных дней. Верх воронки не оценивается.",
@@ -17468,9 +17491,9 @@
       "success_metric": "",
       "ai_insights": null,
       "calculated_at": "2026-11-28",
-      "headline": "За период публикации показатели были близки к ориентирам платформы",
-      "short_problem": "За период публикации показатели были близки к ориентирам платформы.",
-      "cause_with_evidence": "Возможности показа в поиске и рекомендациях за день — 180,0, ориентир — 210,6.",
+      "headline": "За период наблюдения собрано мало данных",
+      "short_problem": "За период наблюдения собрано мало данных.",
+      "cause_with_evidence": "Просмотры измерены за 1 из 12 дней публикации. Зарегистрировано откликов — 16.",
       "next_action": "Вакансия снята с публикации.",
       "funnel": {
         "views": 19,
@@ -17600,6 +17623,7 @@
           "unknown": 0
         },
         "salary_above_range_count": 0,
+        "explicit_experience": null,
         "skills_observed": 0,
         "advertised_skill_mentions": {},
         "screening_subgroups": {

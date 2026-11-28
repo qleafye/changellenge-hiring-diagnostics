@@ -2,6 +2,7 @@
 from datetime import date, datetime, timedelta
 
 from analytics import Market, diagnose, eligible, observe, traffic_metrics
+from applicant_examples import minimum_experience_years
 from evaluation import scores
 
 
@@ -31,6 +32,22 @@ def example(base=None, views=20, days=30, n=0, events_by_index=None, candidate_g
 
 
 class ObservationTests(unittest.TestCase):
+    def test_published_minimum_is_separate_from_typical_grade_experience(self):
+        row = vacancy()
+        row.update(grade="junior", description="Требуется коммерческий опыт от 3 лет.")
+        candidates = {str(i): {"role": role, "grade": grade, "experience_years": years}
+                      for i, (role, grade, years) in enumerate([
+                          ("Аналитик", "junior", "2"), ("Аналитик", "junior", "3"),
+                          ("Аналитик", "middle", "4"), ("Другой", "junior", "6"),
+                          ("Аналитик", "junior", "")])}
+        apps = [dict(application_id=k, candidate_id=k, applied_at=START.isoformat(), status_is_known="true")
+                for k in candidates]
+        obs = observe(row, END, {}, apps, candidates, {})
+        self.assertEqual(obs.quality["explicit_experience"],
+                         dict(minimum_years=3, observed=4, meets=3, profile_observed=2, profile_meets=1))
+        self.assertEqual(obs.quality["profile_counts"]["relevant"], 1)
+        self.assertIsNone(minimum_experience_years("Льготы для детей от 3 лет."))
+        self.assertEqual(minimum_experience_years("Не менее 4 лет коммерческого опыта."), 4)
     def test_missing_exposure_and_observed_zero(self):
         missing = example(views="", n=2)
         self.assertIsNone(missing.values["views_per_day"])
@@ -147,6 +164,26 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(result["problem_categories"], [])
         self.assertIsNone(result["platform_action"])
         self.assertIn("04.12.2026", result["next_action"])
+
+    def test_poor_page_view_coverage_blocks_all_clear_but_keeps_measured_signals(self):
+        at = datetime.combine(START, datetime.min.time())
+        def timely(i):
+            return at, "true", at.isoformat(), [("invited", 1)]
+        def measured(row):
+            obs = example(row, n=24, days=1, events_by_index=timely)
+            obs.values["linked_ctr"] = 0.1
+            obs.bases["linked_ctr"] = 1000
+            obs.numerators["linked_ctr"] = 100
+            obs.quality["traffic_coverage"]["linked_ctr"] = 1
+            return obs
+        market = Market([measured(vacancy(f"p{i}", f"c{i % 12}")) for i in range(36)])
+        target = measured(vacancy())
+        report = diagnose(target, market, END)
+        self.assertEqual(report["diagnostic_status"], "insufficient")
+        self.assertIn("1 из 30", report["cause_with_evidence"])
+        target.values["linked_ctr"] = 0.01
+        target.numerators["linked_ctr"] = 10
+        self.assertEqual(diagnose(target, market, END)["primary_metric"], "linked_ctr")
 
     def test_archived_vacancies_keep_historical_measurements_and_no_open_task(self):
         market = Market(self.peers)
@@ -281,6 +318,10 @@ class DiagnosticTests(unittest.TestCase):
                 self.assertEqual(report["problem_category"], "visibility")
                 self.assertTrue(report["responsibility_evidence"])
                 self.assertIsNone(report["action_effect"])
+                if expected == "platform":
+                    self.assertIn("30.10.2026", report["employer_action"])
+                    self.assertIn("28.11.2026", report["employer_action"])
+                    self.assertEqual(report["next_action"], report["platform_action"])
 
 
 if __name__ == "__main__":

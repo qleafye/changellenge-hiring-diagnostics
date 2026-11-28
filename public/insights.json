@@ -89,7 +89,7 @@
         ]
       }
     ],
-    "hypothesis": "Формат указан в карточке. Из текста объявления кандидат не узнает, как устроена рабочая неделя.",
+    "hypothesis": "Двое авторов пишут, что нашли формат в карточке. Из самого объявления неясно, какие дни и где предстоит работать.",
     "action": "Укажите рабочие инструменты и формат работы."
   },
   "v0009": {
@@ -260,15 +260,15 @@
     "action": "Повторно оцените выборку приглашений и отказов по одним рабочим критериям, скрыв оформление резюме."
   },
   "v0016": {
-    "input_hash": "8d75bc2f143c0145c570f27e32ef33327a623323206cf2ad6f36f5c6e0396ee3",
+    "input_hash": "bdf977d5072e4438d048ae44bdeca5c3a7733659d708ca18570af562dec35662",
     "responsibility": "platform",
     "observations": [],
     "themes": [],
     "hypothesis": null,
-    "action": null
+    "action": "Передайте команде платформы ссылку на вакансию и период с 21.07.2026 по 28.11.2026 для проверки ошибок выдачи."
   },
   "v0017": {
-    "input_hash": "2d1579ca538a9f07bd63c47c4f27ba9d295a44e1169f87184aeef95987b8f197",
+    "input_hash": "506ca8eadc3b1ed639b4e2c7c2054fd5813014c1a6cf3b9d350c5610570ad365",
     "responsibility": "unknown",
     "observations": [],
     "themes": [],
@@ -276,7 +276,7 @@
     "action": null
   },
   "v0018": {
-    "input_hash": "a0748ce359cc1a8233998f69f82b821adc890997ddd2b136d8496c6c92f24d28",
+    "input_hash": "93637f390a1fcf5374d100f2e5d3a8ae5c8b8df0a5a30b75ba145c03244ae812",
     "responsibility": "unknown",
     "observations": [],
     "themes": [],

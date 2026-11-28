@@ -27,6 +27,7 @@ def check_brief(brief, vacancy, insight=None):
     if vacancy["primary_metric"] == "screening_quality_gap" and vacancy["confidence_level"] == "low":
         expect(brief.locator(".cl-brief__explanation")).to_contain_text(re.compile("(низкая уверенность|уверенность[^.]+низкая)", re.I))
     action = brief.locator(".cl-brief__notes dd")
+    handoff = brief.locator(".cl-brief__handoff")
     if vacancy["status"] == "open" and vacancy.get("next_action"):
         refinement = (insight or {}).get("employer_action_refinement") or {}
         expect(action).to_have_count(1)
@@ -37,6 +38,12 @@ def check_brief(brief, vacancy, insight=None):
             expect(brief.locator("dt")).to_have_text("Первое действие работодателя")
     else:
         expect(action).to_have_count(0)
+    if vacancy["vacancy_id"] == "v0016" and vacancy["status"] == "open":
+        expect(handoff).to_be_visible()
+        expect(handoff).to_have_text(vacancy["employer_action"])
+        expect(handoff.locator("a, button")).to_have_count(0)
+    else:
+        expect(handoff).to_have_count(0)
 
 
 def check_description(page, vacancy, insight=None):
@@ -94,8 +101,8 @@ def check_focused_metrics(page, vacancy):
         expect(panel.locator("[data-focus-metric]").first).to_have_attribute("data-focus-metric", vacancy["primary_metric"])
         expect(panel.locator("[data-focus-metric]").first.locator("small")).to_be_visible()
     if vacancy["diagnostic_status"] == "insufficient":
-        expect(panel.locator('[data-focus-metric="observed_views"] strong')).to_have_text("0")
-        expect(panel.locator('[data-focus-metric="views"] strong')).to_have_text("Нет данных")
+        expect(panel.locator('[data-focus-metric="observed_views"] strong')).to_have_text(format_value(page, vacancy["quality"]["days_observed"]))
+        expect(panel.locator('[data-focus-metric="views"] strong')).to_have_text(format_value(page, vacancy["funnel"]["views"]))
 
 
 def check_funnel(page, vacancy):
@@ -127,6 +134,7 @@ def check_funnel(page, vacancy):
         dates = transition.locator("time")
         expect(dates.first).to_have_attribute("datetime", details["period_start"])
         expect(dates.last).to_have_attribute("datetime", details["period_end"])
+        expect(transition.get_by_text("Период с", exact=False)).not_to_contain_text("г..")
     cohorts = disclosure.locator(".cl-cohort-details")
     expect(cohorts).not_to_have_attribute("open", "")
     cohorts.locator("summary").click()
@@ -145,6 +153,16 @@ def check_examples(page, vacancy):
     profile = page.locator(".cl-disclosures > details").filter(has=page.locator("#profile-label"))
     expect(profile).not_to_have_attribute("open", "")
     profile.locator("summary").first.click()
+    experience = profile.locator(".cl-explicit-experience")
+    if vacancy["vacancy_id"] == "v0009":
+        expect(profile.get_by_text("Совпали по всем трём признакам", exact=True)).to_be_visible()
+        expect(profile.get_by_text("Сравниваем профессию, уровень и стаж, типичный для этого уровня.", exact=True)).to_be_visible()
+        expect(experience.get_by_text("В объявлении требуется минимум 3 года опыта.", exact=True)).to_be_visible()
+        expect(experience.get_by_text("26 из 84", exact=True)).to_be_visible()
+        expect(experience.get_by_text("1 из 29", exact=True)).to_be_visible()
+        expect(experience.get_by_text("В анкетах указан общий стаж. Коммерческий опыт требует отдельного подтверждения.")).to_be_visible()
+    if not vacancy["quality"].get("explicit_experience"):
+        expect(experience).to_have_count(0)
     examples = profile.locator(".cl-applicant-examples")
     expect(examples).not_to_have_attribute("open", "")
     cards = examples.locator(".cl-applicant-list > li")
@@ -438,6 +456,9 @@ def main():
             spotlight_id = priority.get_attribute("href").removeprefix("#vacancy/")
             spotlight = vacancies[spotlight_id]
             assert spotlight["status"] == "open" and spotlight["diagnostic_status"] in {"problem", "attention"}
+            assert spotlight_id in {"v0009", "v0011"}
+            assert vacancies["v0009"]["priority_score"] == vacancies["v0011"]["priority_score"]
+            expect(page.locator("#priority-label")).to_have_text("С чего можно начать?")
             for width, height in sizes:
                 page.set_viewport_size({"width": width, "height": height})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width

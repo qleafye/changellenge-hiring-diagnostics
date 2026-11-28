@@ -25,6 +25,17 @@ def amount(value):
     return int(float(value)) if value not in (None, "") else None
 
 
+def minimum_experience_years(description):
+    experience = r"(?:опыт\w*|стаж\w*)"
+    threshold = r"(?:от|не менее|не меньше|минимум)\s+(\d+)(?:-х)?\s+(?:лет|год\w*)\b"
+    for pattern in (experience + r"[^.!?;\d]{0,45}?" + threshold,
+                    threshold + r"\s+(?:коммерческ\w*\s+|профессиональн\w*\s+)?" + experience):
+        match = re.search(pattern, description, re.I)
+        if match:
+            return int(match[1])
+    return None
+
+
 def profile_labels(vacancy, candidate, bucket):
     labels = {bucket} if bucket else set()
     if candidate.get("adjacent_specialization") == vacancy["role"] and candidate["role"] != vacancy["role"]:
@@ -51,9 +62,10 @@ def describe(vacancy, candidate, application, description):
     else:
         differences.append(f"Уровень вакансии — {vacancy['grade']}, в резюме указан {candidate['grade']}.")
     years = amount(candidate.get("experience_years"))
-    minimum = re.search(r"(?:опыт[а-яё\s]{0,22})?от\s+(\d+)\s+(?:лет|год[а-яё]*)\b", description, re.I)
-    if minimum and years is not None:
-        differences.append(f"В описании требуется опыт от {minimum[1]} лет; в резюме указан стаж {years} г.")
+    minimum = minimum_experience_years(description)
+    if minimum is not None and years is not None:
+        differences.append(f"Минимальный стаж по объявлению — {minimum} г. Общий стаж в резюме — {years} г. "
+                           "Коммерческий стаж отдельно не указан.")
     if expected is not None and maximum is not None and expected > maximum:
         differences.append(f"Ожидания превышают верхнюю границу вилки на {expected - maximum:,} ₽ в месяц.".replace(",", " "))
     known = str(application["status_is_known"]).lower() in {"1", "true"}

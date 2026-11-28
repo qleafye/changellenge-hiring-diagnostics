@@ -42,6 +42,10 @@ def traffic_advice(obs, bench, details):
                           f"у аналогов — {percent(bench['delivery_rate'])}.")
         a.evidence.append(f"Ошибка выдачи зарегистрирована в {percent(errors)} возможностей показа.")
         a.platform = "Проверьте журналы ошибок поиска и рекомендаций."
+        start = date.fromisoformat(obs.row["published_at"][:10])
+        end = start + timedelta(days=obs.age - 1)
+        a.employer = (f"Передайте команде платформы ссылку на вакансию и период с {start:%d.%m.%Y} "
+                      f"по {end:%d.%m.%Y} для проверки ошибок выдачи.")
         a.needed.append("Журналы ошибок поиска и рекомендаций по датам публикации.")
     if imp is not None:
         a.evidence.append(f"Показы за день — {v['impressions_per_day']:.0f}, у аналогов — {bench['impressions_per_day']:.0f}.")

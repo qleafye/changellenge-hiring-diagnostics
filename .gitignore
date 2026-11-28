@@ -9,6 +9,8 @@ dist/
 .qa/
 .playwright-cli/
 .env
+.env.*
+!.env.example
 .venv/
 .data-check*/
 data-small/
