@@ -47,13 +47,20 @@ def verify(packets, insights):
         packet = packets[key]
         if insight["input_hash"] != packet["input_hash"]:
             raise ValueError(f"{key}: устаревший разбор")
-        for claim in insight["observations"] + insight["themes"]:
-            quote = claim["quote"]
-            if not quote.strip() or quote not in packet["sources"][claim["source"]]:
-                raise ValueError(f"{key}: неверная цитата")
-            for reference in claim.get("related_sources", []):
-                if reference["quote"] not in packet["sources"][reference["source"]]:
-                    raise ValueError(f"{key}: неверное дополнительное свидетельство")
+        for group in ("observations", "themes"):
+            for claim in insight[group]:
+                references = [claim, *claim.get("related_sources", [])]
+                source_ids = set()
+                for reference in references:
+                    source = reference["source"]
+                    quote = reference["quote"]
+                    if not quote.strip() or quote not in packet["sources"].get(source, ""):
+                        raise ValueError(f"{key}: цитата отсутствует в указанном источнике")
+                    source_ids.add(source)
+                if group == "observations" and (key not in source_ids or not any(s.startswith("peer-") for s in source_ids)):
+                    raise ValueError(f"{key}: для сравнения нужны цитаты из обеих вакансий")
+                if group == "themes" and any(not s.startswith("review-") for s in source_ids):
+                    raise ValueError(f"{key}: тема должна ссылаться на отзыв")
 
 
 if __name__ == "__main__":

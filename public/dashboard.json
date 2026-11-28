@@ -261,7 +261,8 @@
         "share_status_known": 0.92857,
         "n_applies": 56,
         "share_overqualified": 0.07143,
-        "share_underqualified": 0.21429
+        "share_underqualified": 0.21429,
+        "share_other_role": 0.30357
       },
       "quality": {
         "days_observed": 43,
@@ -544,7 +545,8 @@
         "share_status_known": 1.0,
         "n_applies": 20,
         "share_overqualified": 0.15,
-        "share_underqualified": 0.2
+        "share_underqualified": 0.2,
+        "share_other_role": 0.3
       },
       "quality": {
         "days_observed": 30,
@@ -828,7 +830,8 @@
         "share_status_known": 0.92593,
         "n_applies": 54,
         "share_overqualified": 0.09259,
-        "share_underqualified": 0.18519
+        "share_underqualified": 0.18519,
+        "share_other_role": 0.2037
       },
       "quality": {
         "days_observed": 27,
@@ -1114,7 +1117,8 @@
         "share_status_known": 0.90566,
         "n_applies": 53,
         "share_overqualified": 0.24528,
-        "share_underqualified": 0.07547
+        "share_underqualified": 0.07547,
+        "share_other_role": 0.43396
       },
       "quality": {
         "days_observed": 57,
@@ -1397,7 +1401,8 @@
         "share_status_known": 0.98485,
         "n_applies": 66,
         "share_overqualified": 0.09091,
-        "share_underqualified": 0.27273
+        "share_underqualified": 0.27273,
+        "share_other_role": 0.31818
       },
       "quality": {
         "days_observed": 82,
@@ -1681,7 +1686,8 @@
         "share_status_known": 0.90476,
         "n_applies": 21,
         "share_overqualified": 0.04762,
-        "share_underqualified": 0.19048
+        "share_underqualified": 0.19048,
+        "share_other_role": 0.42857
       },
       "quality": {
         "days_observed": 18,
@@ -1925,10 +1931,8 @@
       "benchmark_company_count": 32,
       "benchmark_segment": "Аналитик данных · middle · Санкт-Петербург · remote · более 45 дней",
       "primary_metric": "view_to_apply",
-      "hypotheses": [
-        "Условия или описание роли могут расходиться с ожиданиями читателей."
-      ],
-      "recommendation": "Покажите условия и первые задачи в начале карточки. Сравните конверсию за следующие 100 просмотров.",
+      "hypotheses": [],
+      "recommendation": "Покажите описание пяти специалистам этого профиля и спросите, что мешает откликнуться.",
       "potential_impact": 46.4,
       "impact_unit": "дополнительных откликов",
       "confidence_level": "medium",
@@ -1941,8 +1945,8 @@
       "calculated_at": "2026-11-28",
       "headline": "После просмотра вакансии кандидаты редко откликаются",
       "short_problem": "После просмотра вакансии кандидаты редко откликаются.",
-      "cause_with_evidence": "Условия могут не подходить читателям — отклик оставляют 5 % при ориентире 8 %.",
-      "next_action": "Покажите вилку и первые задачи в начале вакансии.",
+      "cause_with_evidence": "Причина пока неизвестна: отклик оставляют 5 % читателей при ориентире 8 %.",
+      "next_action": "Покажите описание пяти специалистам этого профиля и спросите, что мешает откликнуться.",
       "funnel": {
         "views": 1484,
         "applies": 68,
@@ -1965,7 +1969,8 @@
         "share_status_known": 0.97059,
         "n_applies": 68,
         "share_overqualified": 0.07353,
-        "share_underqualified": 0.13235
+        "share_underqualified": 0.13235,
+        "share_other_role": 0.41176
       },
       "quality": {
         "days_observed": 88,
@@ -2227,7 +2232,7 @@
       "headline": "После просмотра вакансии кандидаты редко откликаются",
       "short_problem": "После просмотра вакансии кандидаты редко откликаются.",
       "cause_with_evidence": "Тексту может не хватать конкретики — в нём не описаны ни инструменты, ни формат работы, а откликаются 4 % читателей.",
-      "next_action": "Покажите вилку и первые задачи в начале вакансии.",
+      "next_action": "Укажите рабочие инструменты и формат работы в описании.",
       "funnel": {
         "views": 1100,
         "applies": 47,
@@ -2250,7 +2255,8 @@
         "share_status_known": 1.0,
         "n_applies": 47,
         "share_overqualified": 0.04255,
-        "share_underqualified": 0.06383
+        "share_underqualified": 0.06383,
+        "share_other_role": 0.57447
       },
       "quality": {
         "days_observed": 56,
@@ -2534,7 +2540,8 @@
         "share_status_known": 0.93939,
         "n_applies": 33,
         "share_overqualified": 0.06061,
-        "share_underqualified": 0.0
+        "share_underqualified": 0.0,
+        "share_other_role": 0.48485
       },
       "quality": {
         "days_observed": 47,
@@ -2571,7 +2578,7 @@
       "age_days": 51,
       "diagnostic_status": "problem",
       "problem_category": "process",
-      "affected_stage": "Отклики → первый ответ",
+      "affected_stage": "Отклики → первый разбор",
       "severity": "high",
       "priority_score": 83,
       "evidence": [
@@ -2787,7 +2794,8 @@
       "confidence_level": "high",
       "data_coverage": 1.0,
       "limitations": [
-        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен.",
+        "Первое действие известно для 56 из 60 откликов. Для остальных время ожидания ещё неизвестно."
       ],
       "success_metric": "Медиана часов до первого действия",
       "ai_insights": null,
@@ -2818,7 +2826,8 @@
         "share_status_known": 0.96667,
         "n_applies": 60,
         "share_overqualified": 0.05,
-        "share_underqualified": 0.08333
+        "share_underqualified": 0.08333,
+        "share_other_role": 0.5
       },
       "quality": {
         "days_observed": 51,
@@ -2855,7 +2864,7 @@
       "age_days": 54,
       "diagnostic_status": "problem",
       "problem_category": "process",
-      "affected_stage": "Отклики → первый ответ",
+      "affected_stage": "Отклики → первый разбор",
       "severity": "high",
       "priority_score": 99,
       "evidence": [
@@ -3071,7 +3080,8 @@
       "confidence_level": "high",
       "data_coverage": 1.0,
       "limitations": [
-        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен.",
+        "Первое действие известно для 33 из 82 откликов. Для остальных время ожидания ещё неизвестно."
       ],
       "success_metric": "Медиана часов до первого действия",
       "ai_insights": null,
@@ -3102,7 +3112,8 @@
         "share_status_known": 1.0,
         "n_applies": 82,
         "share_overqualified": 0.04878,
-        "share_underqualified": 0.09756
+        "share_underqualified": 0.09756,
+        "share_other_role": 0.60976
       },
       "quality": {
         "days_observed": 54,
@@ -3353,9 +3364,9 @@
       "benchmark_segment": "Аналитик данных · junior · Москва · remote · 15–45 дней",
       "primary_metric": "share_relevant",
       "hypotheses": [
-        "Формулировки о задачах и опыте могут привлекать кандидатов другого уровня."
+        "Роль может быть неясна из заголовка: 51% резюме относятся к другой профессии."
       ],
-      "recommendation": "Уточните в заголовке грейд и опишите обязательный опыт. Проверьте состав следующих 20 резюме.",
+      "recommendation": "Укажите основную специализацию в заголовке и первую задачу в описании.",
       "potential_impact": 74.6,
       "impact_unit": "дополнительных подходящих резюме",
       "confidence_level": "high",
@@ -3368,8 +3379,8 @@
       "calculated_at": "2026-11-28",
       "headline": "Среди откликов мало резюме с нужной ролью и уровнем опыта",
       "short_problem": "Среди откликов мало резюме с нужной ролью и уровнем опыта.",
-      "cause_with_evidence": "Описание может привлекать людей другого уровня — требованиям соответствуют 15 % резюме при ориентире 42 %.",
-      "next_action": "Уточните грейд и обязательный опыт в заголовке и первых строках.",
+      "cause_with_evidence": "Роль может быть неясна из заголовка: 51% резюме относятся к другой профессии.",
+      "next_action": "Укажите основную специализацию в заголовке и первую задачу в описании.",
       "funnel": {
         "views": 3403,
         "applies": 281,
@@ -3392,7 +3403,8 @@
         "share_status_known": 0.96797,
         "n_applies": 281,
         "share_overqualified": 0.27046,
-        "share_underqualified": 0.07117
+        "share_underqualified": 0.07117,
+        "share_other_role": 0.5089
       },
       "quality": {
         "days_observed": 34,
@@ -3677,7 +3689,8 @@
         "share_status_known": 0.97802,
         "n_applies": 91,
         "share_overqualified": 0.13187,
-        "share_underqualified": 0.35165
+        "share_underqualified": 0.35165,
+        "share_other_role": 0.3956
       },
       "quality": {
         "days_observed": 18,
@@ -3714,7 +3727,7 @@
       "age_days": 118,
       "diagnostic_status": "problem",
       "problem_category": "process",
-      "affected_stage": "Отклики → первый ответ",
+      "affected_stage": "Отклики → первый разбор",
       "severity": "high",
       "priority_score": 95,
       "evidence": [
@@ -3932,7 +3945,8 @@
       "limitations": [
         "Для сравнения офферов нужны четыре известных решения, достаточное покрытие статусов и рыночная выборка.",
         "После приглашения известны статусы 10% откликов. Поздние этапы видны частично.",
-        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен."
+        "Сценарий рассчитан при достижении медианы на том же объёме наблюдений. Причинный эффект не измерен.",
+        "Первое действие известно для 295 из 306 откликов. Для остальных время ожидания ещё неизвестно."
       ],
       "success_metric": "Медиана часов до первого действия",
       "ai_insights": null,
@@ -3963,7 +3977,8 @@
         "share_status_known": 0.93791,
         "n_applies": 306,
         "share_overqualified": 0.24183,
-        "share_underqualified": 0.07516
+        "share_underqualified": 0.07516,
+        "share_other_role": 0.61765
       },
       "quality": {
         "days_observed": 118,
@@ -4228,10 +4243,10 @@
       "success_metric": "Разрыв долей приглашений между группами резюме",
       "ai_insights": null,
       "calculated_at": "2026-11-28",
-      "headline": "Приглашения подходящим кандидатам сильно различаются по оформлению резюме",
-      "short_problem": "Приглашения подходящим кандидатам сильно различаются по оформлению резюме.",
-      "cause_with_evidence": "На отбор может влиять оформление резюме — приглашены 20 из 22 с оценкой 4–5 и 17 из 60 с оценкой до 3.",
-      "next_action": "Пересмотрите десять отказов по подходящим резюме с оценкой оформления до 3.",
+      "headline": "Кандидатов одного профиля приглашают с разной частотой",
+      "short_problem": "Кандидатов одного профиля приглашают с разной частотой.",
+      "cause_with_evidence": "Оформление может влиять на отбор: при оценке 4–5 приглашают 91% случаев, при 1–3 — 28%.",
+      "next_action": "Проверьте десять отказов по резюме с оценкой оформления до 3.",
       "funnel": {
         "views": 2894,
         "applies": 223,
@@ -4254,7 +4269,8 @@
         "share_status_known": 0.96861,
         "n_applies": 223,
         "share_overqualified": 0.10762,
-        "share_underqualified": 0.1704
+        "share_underqualified": 0.1704,
+        "share_other_role": 0.35426
       },
       "quality": {
         "days_observed": 37,
@@ -4538,7 +4554,8 @@
         "share_status_known": 0.97222,
         "n_applies": 36,
         "share_overqualified": 0.02778,
-        "share_underqualified": 0.16667
+        "share_underqualified": 0.16667,
+        "share_other_role": 0.44444
       },
       "quality": {
         "days_observed": 131,
@@ -4803,7 +4820,7 @@
       "cause_with_evidence": "Причина пока неясна — откликов за 3 дн. всего 2, дней с измеренными просмотрами — 0.",
       "next_action": "Проверьте передачу просмотров из площадки.",
       "funnel": {
-        "views": 0,
+        "views": null,
         "applies": 2,
         "invites": 0,
         "interviews": 0,
@@ -4824,7 +4841,8 @@
         "share_status_known": 1.0,
         "n_applies": 2,
         "share_overqualified": 0.0,
-        "share_underqualified": 0.0
+        "share_underqualified": 0.0,
+        "share_other_role": 0.5
       },
       "quality": {
         "days_observed": 0,
@@ -5068,7 +5086,7 @@
       "benchmark_segment": "Продакт-менеджер · middle · Москва · hybrid · все сроки публикации",
       "primary_metric": null,
       "hypotheses": [],
-      "recommendation": "Проверьте учёт просмотров и статусов откликов. Повторите сравнение после накопления наблюдений.",
+      "recommendation": "Перед следующей публикацией проверьте передачу просмотров и статусов.",
       "potential_impact": null,
       "impact_unit": "",
       "confidence_level": "low",
@@ -5086,7 +5104,7 @@
       "headline": "Данных для устойчивого вывода пока мало",
       "short_problem": "Данных для устойчивого вывода пока мало.",
       "cause_with_evidence": "Причина пока неясна — откликов за 12 дн. всего 19, дней с измеренными просмотрами — 5.",
-      "next_action": "Проверьте передачу просмотров из площадки.",
+      "next_action": "Перед следующей публикацией проверьте передачу просмотров и статусов.",
       "funnel": {
         "views": 107,
         "applies": 19,
@@ -5109,7 +5127,8 @@
         "share_status_known": 0.94737,
         "n_applies": 19,
         "share_overqualified": 0.05263,
-        "share_underqualified": 0.21053
+        "share_underqualified": 0.21053,
+        "share_other_role": 0.52632
       },
       "quality": {
         "days_observed": 5,

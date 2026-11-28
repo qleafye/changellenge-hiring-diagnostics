@@ -51,8 +51,9 @@ const supportingMetrics = {
 };
 const profileMetrics = [
   ["share_relevant", "Соответствуют требованиям"],
-  ["share_overqualified", "Квалификация выше требований"],
-  ["share_underqualified", "Квалификация ниже требований"],
+  ["share_overqualified", "Опыт или уровень выше требований"],
+  ["share_underqualified", "Опыт или уровень ниже требований"],
+  ["share_other_role", "Другая профессия"],
 ];
 const notAvailable = "Нет данных";
 const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
@@ -259,7 +260,8 @@ function compareMetric(vacancy, key) {
   const segment = details.benchmark_segment;
   const limited = details.benchmark_reliability === "limited";
   const showDelta = unit === "percent" && Number.isFinite(actual) && Number.isFinite(peer);
-  const denominator = Number.isFinite(details.denominator) ? `<small>${count(details.denominator)} ${baseLabel}</small>` : "";
+  const base = key === "median_hours_to_first_action" ? `${count(details.denominator)} из ${count(vacancy.funnel?.applies)} откликов с первым действием` : `${count(details.denominator)} ${baseLabel}`;
+  const denominator = Number.isFinite(details.denominator) ? `<small>${base}</small>` : "";
   return `<article class="cl-metric-card">
     <h3>${label}</h3>
     <dl class="cl-metric-compare">
@@ -323,6 +325,8 @@ function funnelMarkup(vacancy) {
   return `<section class="cl-card cl-details-card" aria-labelledby="funnel-label">
     <h2 class="cl-section-title" id="funnel-label">Воронка найма</h2>
     ${stage ? `<p class="cl-funnel-affected"><strong>Проблемный этап</strong> ${escape(stage)}</p>` : ""}
+    ${Number.isFinite(vacancy.quality?.post_invite_status_coverage) && vacancy.quality.post_invite_status_coverage < 0.7
+      ? `<p class="cl-comparison-note">После приглашения известны статусы ${metricValue(vacancy.quality.post_invite_status_coverage, "percent")} откликов. Показаны только зарегистрированные интервью, офферы и наймы.</p>` : ""}
     <div class="cl-funnel-rows">
       <div class="cl-funnel-row cl-funnel-row--head" aria-hidden="true"><span>Этап</span><span></span><span>Количество</span><span>Переход</span></div>
       ${stages.map((stageInfo, index) => funnelRow(stageInfo, index, vacancy, max)).join("")}

@@ -194,8 +194,11 @@ def observe(row, as_of, exposure, applications, candidates, events):
     profile = {key: actual[key] for key in ("share_relevant", "share_salary_above_range",
                "share_unprocessed_7d", "median_hours_to_first_action", "share_status_known")}
     profile.update(n_applies=n, share_overqualified=ratio(buckets["over"], profiles),
-                   share_underqualified=ratio(buckets["under"], profiles))
+                   share_underqualified=ratio(buckets["under"], profiles),
+                   share_other_role=ratio(buckets["other"], profiles))
     funnel = {stage: counts[kind] if kind else displayed for stage, kind in STAGES.items()}
+    if not days:
+        funnel["views"] = None
     funnel.update(rejects_by_company=counts["rejected_screening"] + counts["rejected_interview"],
                   rejects_by_candidate=counts["withdrawn"] + counts["offer_declined"],
                   rejected_screening=counts["rejected_screening"], rejected_interview=counts["rejected_interview"],
@@ -326,7 +329,7 @@ RULES = {
     "share_relevant": Rule("profile", "Отклики → подходящие резюме", "Резюме с нужной ролью, грейдом и опытом",
         "Уточните в заголовке грейд и опишите обязательный опыт. Проверьте состав следующих 20 резюме.",
         "Формулировки о задачах и опыте могут привлекать кандидатов другого уровня.", "Доля релевантных резюме", "дополнительных подходящих резюме"),
-    "median_hours_to_first_action": Rule("process", "Отклики → первый ответ", "Медиана времени до первого действия, ч",
+    "median_hours_to_first_action": Rule("process", "Отклики → первый разбор", "Медиана времени до первого действия, ч",
         "Назначьте ответственного за новые отклики и поставьте проверку очереди дважды в день.",
         "Очередь может ждать первого разбора дольше, чем у похожих работодателей.", "Медиана часов до первого действия", "часов до первого действия"),
     "share_unprocessed_7d": Rule("process", "Отклики → решение за 7 дней", "Без решения за первые 7 дней",
@@ -356,7 +359,7 @@ HEADLINES = {
     "median_hours_to_first_action": "Отклики долго ждут первого разбора",
     "share_unprocessed_7d": "Отклики остаются без решения дольше недели",
     "relevant_invite_rate": "Подходящие по профилю кандидаты редко получают приглашение",
-    "screening_quality_gap": "Приглашения подходящим кандидатам сильно различаются по оформлению резюме",
+    "screening_quality_gap": "Кандидатов одного профиля приглашают с разной частотой",
     "offer_accept": "Кандидаты редко принимают предложения о работе",
     "invite_to_interview": "После приглашения кандидаты редко доходят до интервью",
     "interview_to_offer": "После интервью мало кандидатов получают оффер",
@@ -364,12 +367,12 @@ HEADLINES = {
 
 SHORT_ACTIONS = {
     "views_per_day": "Проверьте рубрику объявления и протестируйте дополнительный канал.",
-    "view_to_apply": "Покажите вилку и первые задачи в начале вакансии.",
+    "view_to_apply": "Покажите описание пяти специалистам этого профиля и спросите, что мешает откликнуться.",
     "share_relevant": "Уточните грейд и обязательный опыт в заголовке и первых строках.",
     "median_hours_to_first_action": "Назначьте ответственного за ежедневный разбор новых откликов.",
     "share_unprocessed_7d": "Разберите просроченные отклики и закрепите за каждым ответственного.",
     "relevant_invite_rate": "Сверьте с руководителем десять отказов по подходящим резюме.",
-    "screening_quality_gap": "Пересмотрите десять отказов по подходящим резюме с оценкой оформления до 3.",
+    "screening_quality_gap": "Проверьте десять отказов по резюме с оценкой оформления до 3.",
     "offer_accept": "Разберите причины отказов и заранее согласуйте условия следующего оффера.",
     "invite_to_interview": "Предлагайте два слота встречи сразу после приглашения.",
     "interview_to_offer": "Согласуйте с руководителем срок решения после интервью.",
@@ -377,7 +380,7 @@ SHORT_ACTIONS = {
 
 CAUSE_TEMPLATES = {
     "views_per_day": "Канал публикации может давать мало трафика — {value} просмотра за день при ориентире {peer}.",
-    "view_to_apply": "Условия могут не подходить читателям — отклик оставляют {value} при ориентире {peer}.",
+    "view_to_apply": "Причина пока неизвестна: отклик оставляют {value} читателей при ориентире {peer}.",
     "share_relevant": "Описание может привлекать людей другого уровня — требованиям соответствуют {value} резюме при ориентире {peer}.",
     "median_hours_to_first_action": "Возможно, очередь разбирают редко — до первого действия проходит {value} ч при ориентире {peer} ч.",
     "share_unprocessed_7d": "Возможно, очередь растёт — без решения за неделю остаются {value} откликов при ориентире {peer}.",
@@ -536,11 +539,18 @@ def diagnose(obs, market, as_of):
             value, peer = f"{actual[metric]:.0f}", f"{bench[metric]:.0f}"
         cause = CAUSE_TEMPLATES[metric].format(value=value, peer=peer)
         action = SHORT_ACTIONS[metric]
+        if metric == "share_relevant":
+            other = obs.profile.get("share_other_role") or 0
+            grade_mismatch = sum(obs.profile.get(key) or 0 for key in ("share_underqualified", "share_overqualified"))
+            if other > grade_mismatch:
+                cause = f"Роль может быть неясна из заголовка: {other:.0%} резюме относятся к другой профессии."
+                action = "Укажите основную специализацию в заголовке и первую задачу в описании."
+                hypotheses, rec = [cause], action
         if metric == "screening_quality_gap":
             hi = obs.quality["screening_subgroups"]["high"]
             lo = obs.quality["screening_subgroups"]["other"]
-            cause = (f"На отбор может влиять оформление резюме — приглашены {hi['invites']} из {hi['decisions']} "
-                     f"с оценкой 4–5 и {lo['invites']} из {lo['decisions']} с оценкой до 3.")
+            cause = (f"Оформление может влиять на отбор: при оценке 4–5 приглашают {hi['invites']/hi['decisions']:.0%} случаев, "
+                     f"при 1–3 — {lo['invites']/lo['decisions']:.0%}.")
             confidence = "low"
             limits.append("Группы рассмотренных релевантных кандидатов могут различаться по навыкам. "
                           "Сценарий сохраняет долю приглашений группы 4–5 и сокращает разрыв до рыночного.")
@@ -554,6 +564,7 @@ def diagnose(obs, market, as_of):
                 cause = f"Офисный формат может сужать аудиторию — у {bench['remote_share']:.0%} похожих вакансий доступна удалённая работа."
                 action = "Проверьте возможность гибрида и укажите число офисных дней."
             elif kind == "description":
+                action = "Укажите рабочие инструменты и формат работы в описании."
                 cause = f"Тексту может не хватать конкретики — в нём не описаны ни инструменты, ни формат работы, а откликаются {fmt(metric, actual[metric])} читателей."
             else:
                 cause = f"Требование трёх лет опыта для junior может сдерживать отклики — их оставляют {fmt(metric, actual[metric])} читателей."
@@ -580,6 +591,12 @@ def diagnose(obs, market, as_of):
         action = ("Проверьте передачу просмотров из площадки." if obs.coverage < 0.75
                   else "Дождитесь полной недели наблюдений." if obs.age < 7
                   else "Проверьте учёт событий и накопите зрелую когорту откликов.")
+    if metric == "view_to_apply" and signals and not context:
+        hypotheses, rec = [], action
+    if row["status"] != "open" and status == "insufficient":
+        rec = action = "Перед следующей публикацией проверьте передачу просмотров и статусов."
+    if metric == "median_hours_to_first_action" and signals:
+        limits.append(f"Первое действие известно для {obs.bases[metric]} из {obs.funnel['applies']} откликов. Для остальных время ожидания ещё неизвестно.")
     if row["status"] == "withdrawn":
         limits.append("Вакансию сняли. Причина снятия и вероятность найма по этой воронке неизвестны.")
     if row["status"] != "open" and signals:

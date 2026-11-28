@@ -390,3 +390,15 @@
   .cl-overview > .cl-priority { grid-row: 2; }
   .cl-overview-intro > .cl-portfolio-summary { grid-row: 3; }
 }
+
+@media (max-width: 420px) and (max-height: 720px) {
+  .cl-main { padding-top: var(--space-xs); }
+  .cl-shell-header__product { display: none; }
+  .cl-shell-header__inner { gap: var(--space-2xs); padding-block: var(--space-xs); }
+  .cl-main .cl-view-title { font-size: 24px; line-height: 1.1; }
+  .cl-overview { gap: var(--space-xs); }
+  .cl-priority { gap: var(--space-xs); padding: 12px; }
+  .cl-priority__intro { gap: var(--space-2xs); }
+  .cl-priority__action { padding: var(--space-xs); }
+  .cl-brief { gap: 6px; line-height: 1.3; }
+}

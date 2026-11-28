@@ -5,6 +5,8 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from prepare_insights import verify
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ("index.html", "app.css", "app.js", "changellenge-tokens.css",
@@ -13,9 +15,19 @@ ASSETS = ("index.html", "app.css", "app.js", "changellenge-tokens.css",
 
 def main():
     destination = ROOT / "dist"
-    stamp = ROOT / "ai/reviewed-dashboard.sha256"
-    dashboard_hash = hashlib.sha256((ROOT / "public/dashboard.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-    include_insights = stamp.exists() and stamp.read_text(encoding="ascii").strip() == dashboard_hash
+    reviews = ROOT / "public/insights.json"
+    stamp = ROOT / "ai/reviewed-files.json"
+    include_insights = False
+    if stamp.exists() and reviews.exists():
+        expected = json.loads(stamp.read_text(encoding="utf-8"))
+        reviewed = ("public/dashboard.json", "public/insights.json", "ai/inputs.json")
+        actual = {name: hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+                  for name in reviewed if (ROOT / name).is_file()}
+        if actual == expected and len(actual) == len(reviewed):
+            packets = json.loads((ROOT / "ai/inputs.json").read_text(encoding="utf-8"))
+            insights = json.loads(reviews.read_text(encoding="utf-8"))
+            verify(packets, insights)
+            include_insights = True
     if not include_insights:
         print("AI review is absent or belongs to a different snapshot. Publishing numerical diagnostics.")
     with TemporaryDirectory(dir=ROOT) as staging:

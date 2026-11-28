@@ -42,3 +42,24 @@ def test_published_quotes_match_archived_input(vacancies):
     assert insights
     assert insights.keys() <= {v["vacancy_id"] for v in vacancies}
     verify(packets, insights)
+
+
+def test_missing_views_and_profile_denominators(vacancies):
+    for v in vacancies:
+        if v["quality"]["days_observed"] == 0:
+            assert v["funnel"]["views"] is None
+        shares = [v["profile"][k] for k in ("share_relevant", "share_underqualified",
+                  "share_overqualified", "share_other_role")]
+        if all(value is not None for value in shares):
+            assert sum(shares) == pytest.approx(1, abs=0.0003)
+
+
+def test_comparison_needs_both_texts():
+    packets = {"demo": {"input_hash": "test", "sources": {"demo": "текст", "peer-1": "пример"}}}
+    observation = {"quote": "текст", "source": "demo"}
+    result = {"demo": {"input_hash": "test", "observations": [observation], "themes": []}}
+    with pytest.raises(ValueError):
+        verify(packets, result)
+    observation["related_sources"] = [{"source": "peer-1", "quote": ""}]
+    with pytest.raises(ValueError):
+        verify(packets, result)
