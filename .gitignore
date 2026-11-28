@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyz
+data/*
+!data/README.md
+build/
+dist/
+.qa/
+.playwright-cli/
+.env
+.venv/
+.data-check*/
+data-small/
+delivery/
+*.bundle

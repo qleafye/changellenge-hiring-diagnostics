@@ -1,0 +1,549 @@
+/*
+ * Changellenge design tokens — извлечено 28.11.2026
+ * Источники (ничего не выдумано):
+ *   https://changellenge.com/local/templates/new/assets/css/ui-kit/tokens.css
+ *   ui-kit/font.css, buttons.css, tags.css, chips.css, cards.css, tables.css, progress.css
+ *   /local/templates/new/assets/fonts/Factor-A/stylesheet.css
+ *   /local/templates/new/assets/css/styles.css (body / .page)
+ *   /local/components/changellenge/content/templates/main-page-ai/new-main.css
+ *   /local/templates/.default/components/bitrix/news.list/students/styles.css
+ *   /local/components/changellenge/content/templates/menu/style.css
+ *   /local/components/changellenge/content/templates/footer/style.css
+ *
+ * Фирменный шрифт — Factor A (коммерческий, с сайта Changellenge).
+ * Публично лучше подключать ближайший бесплатный аналог: Onest (Google Fonts),
+ * те же начертания 300 / 400 / 500 / 700 / 800 / 900 и кириллица.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;700;800;900&display=swap");
+
+:root,
+[data-theme="light"] {
+	/* ===== BG (ui-kit/tokens.css, светлая тема) ===== */
+	--bg-primary: #ffffff;
+	--bg-secondary: #f2f2f2;
+	--bg-secondary-grey: #e7e7e7;
+	--bg-white: #ffffff;
+	--bg-component-primary: #ffffff;
+	--bg-component-secondary: #f2f2f2;
+	--bg-component-pr-on_click: #f2f2f2;
+	--bg-component-sec-on_click: #e7e7e7;
+	--bg-components-base: var(--bg-component-primary);
+	--bg-components-light: #9d9d9d;
+	--bg-brand-base: #bd0c1e;
+	--bg-brand-on_click: #900513;
+	--bg-brand-disabled: #a3a3a3;
+	--bg-success: #f7fdf9;
+	--bg-yellow: #fffbf3;
+	--bg-error: #fff9f9;
+	--bg-green: #03c73a;
+	--green-on_click: #008a27;
+
+	/* ===== Text ===== */
+	--text-primary: #ffffff;
+	--text-primary-inverse: #121217;
+	--text-primary-on-color: #ffffff;
+	--text-black: #121217;
+	--text-secondary: #626262;
+	--text-tertiary: #9d9d9d;
+	--text-brand: #bd0c1e;
+	--text-brand-on_click: #900513;
+	--text-brand-disabled: #a3a3a3;
+	--text-success: #00a02d;
+	--text-yellow: #ffae00;
+	--text-error: #ff453a;
+
+	/* ===== Stroke ===== */
+	--stroke-primary: #f2f2f2;
+	--stroke-brand: #bd0c1e;
+	--stroke-grey: #e7e7e7;
+	--stroke-error: #ff453a;
+
+	/* ===== Icon ===== */
+	--icon-primary: #ffffff;
+	--icon-primary-inverse: #121217;
+	--icon-primary-on-color: #ffffff;
+	--icon-secondary: #626262;
+	--icon-tertiary: #9d9d9d;
+	--icon-brand: #bd0c1e;
+
+	--content-emphasis: #374151;
+	--brand: var(--bg-brand-base);
+
+	/* ===== Spacing (tokens.css) ===== */
+	--space-3xl: 72px;
+	--space-2xl: 72px;
+	--space-xl: 64px;
+	--space-l: 48px;
+	--space-large: 32px;
+	--space-m: 24px;
+	--space-s: 16px;
+	--space-xs: 8px;
+	--space-2xs: 4px;
+
+	/* ===== Radius ===== */
+	--radius-small: 8px;
+	--radius-base: 16px;
+	--radius-large: 24px;
+	--radius-xlarge: 32px;
+	--radius-full: 800px;
+	--small: var(--radius-small);
+
+	/* ===== Shadows ===== */
+	--shadow-base-light: 0 0 8px rgba(157, 157, 157, 0.2);
+	--shadow-base-dark: 0 0 30px rgba(0, 0, 0, 0.42);
+	--shadow-base-red: 0 0 8px rgba(189, 12, 30, 0.24);
+	--shadow-base-blue: 0 0 15px 0 rgba(108, 179, 204, 0.502);
+
+	/* ===== Цвета с сайта, которых нет в ui-kit tokens ===== */
+	--cl-page-soft: #f8f8f8;          /* footer, блок ЛК на /for-students/ */
+	--cl-home-bg: #0b0b0b;           /* фон главной (.nmp) */
+	--cl-home-surface: #131313;      /* hero и KPI-статы на главной */
+	--cl-home-chip: #191919;         /* теги на тёмных карточках вакансий */
+	--cl-home-stroke: #2f2f2f;       /* обводка тёмных карточек (совпадает с --stroke-primary тёмной темы) */
+	--cl-muted-teal: #aab4b6;        /* зарплата на тёмной карточке, копирайт футера */
+	--cl-btn-second-border: #cdcdcf; /* обводка .btn-second */
+	--cl-disabled-text: #b2b2b2;     /* текст disabled-кнопок (legacy) */
+	--cl-hero-muted: #aeaeb2;        /* «Привет» на главной */
+	--cl-page-legacy: #27272c;       /* цвет текста .page в styles.css */
+
+	/* ===== Типографика ===== */
+	--font: "Factor A", "Onest", ui-sans-serif, system-ui, sans-serif;
+	--font-size-h1: 34px;
+	--line-h1: 41px;
+	--font-size-display: 48px;
+	--font-size-title: 24px;
+	--font-size-title-sm: 20px;
+	--font-size-body: 16px;
+	--line-body: 21px;
+	--font-size-caption: 14px;
+	--font-size-tag: 12px;
+
+	/* Палитра графиков: 1–5 брендовые, 6-й из тени --shadow-base-blue */
+	--chart-1: #bd0c1e;
+	--chart-2: #121217;
+	--chart-3: #00a02d;
+	--chart-4: #ffae00;
+	--chart-5: #626262;
+	--chart-6: #6cb3cc;
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+	--bg-primary: #010101;
+	--bg-secondary: #121217;
+	--bg-secondary-grey: #e7e7e7;
+	--bg-white: #121217;
+	--bg-component-primary: #1a1a23;
+	--bg-component-secondary: #121217;
+	--bg-component-pr-on_click: #121217;
+	--bg-component-sec-on_click: #010101;
+	--bg-components-base: var(--bg-component-primary);
+	--bg-components-light: #626262;
+	--bg-success: #002a0e;
+	--bg-yellow: #332200;
+	--bg-error: #2a0000;
+	--text-primary: #ffffff;
+	--text-primary-inverse: #ffffff;
+	--text-black: #ffffff;
+	--text-secondary: #9d9d9d;
+	--text-tertiary: #9d9d9d;
+	--text-brand: #ffffff;
+	--text-brand-on_click: #ffffff;
+	--text-brand-disabled: #e7e7e7;
+	--stroke-primary: #2f2f2f;
+	--stroke-grey: #626262;
+	--icon-primary: #ffffff;
+	--icon-primary-inverse: #ffffff;
+	--icon-primary-on-color: #ffffff;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: var(--font);
+	color: var(--text-black);
+	background: var(--bg-secondary);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-size: var(--font-size-body);
+	font-weight: 400;
+	line-height: var(--line-body);
+}
+
+/* ===== Typography ===== */
+.cl-h1,
+h1.cl-h1 {
+	margin: 0;
+	color: var(--text-black);
+	font-size: var(--font-size-h1);
+	font-weight: 700;
+	line-height: var(--line-h1);
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+.cl-h2 {
+	margin: 0;
+	color: var(--text-black);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+.cl-h3 {
+	margin: 0;
+	color: var(--text-black);
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 25px;
+	letter-spacing: 0;
+}
+
+.cl-text {
+	margin: 0;
+	color: var(--text-black);
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 21px;
+}
+
+.cl-caption {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 16px;
+}
+
+.cl-meta {
+	margin: 0;
+	color: var(--text-tertiary);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 16px;
+}
+
+/* ===== Layout helpers ===== */
+.cl-page {
+	min-height: 100vh;
+	background: var(--bg-secondary);
+	color: var(--text-black);
+}
+
+.cl-container {
+	max-width: 1260px;
+	margin: 0 auto;
+	padding: 0 var(--space-s);
+}
+
+/* ===== Cards ===== */
+.cl-card {
+	box-sizing: border-box;
+	background: var(--bg-primary);
+	border: 1px solid var(--stroke-primary);
+	border-radius: var(--radius-base);
+	color: var(--text-primary-inverse);
+	padding: var(--space-m);
+}
+
+.cl-card--soft {
+	/* Карточки ЛК на /for-students/: фон #F8F8F8, радиус 24px, без обводки */
+	background: var(--cl-page-soft);
+	border: 0;
+	border-radius: var(--radius-large);
+	padding: 20px;
+}
+
+.cl-card--dark {
+	/* Карточки вакансий на главной */
+	background: var(--text-black);
+	border: 1px solid var(--cl-home-stroke);
+	border-radius: var(--radius-large);
+	color: #fff;
+}
+
+/* ===== KPI (сочетание .nmp-stat с главной + светлой темы продукта) ===== */
+.cl-kpi {
+	background: var(--bg-primary);
+	border: 1px solid var(--stroke-primary);
+	border-radius: var(--radius-base);
+	padding: var(--space-s) var(--space-m);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+	min-height: 112px;
+}
+
+.cl-kpi--dark {
+	background: var(--cl-home-surface);
+	border: 0;
+	color: #fff;
+}
+
+.cl-kpi__value {
+	margin: 0;
+	color: var(--text-black);
+	font-size: 34px;
+	font-weight: 500;
+	line-height: 41px;
+}
+
+.cl-kpi--dark .cl-kpi__value { color: #fff; }
+
+.cl-kpi__label {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 16px;
+}
+
+.cl-kpi__delta {
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 16px;
+}
+
+.cl-kpi__delta.is-up { color: var(--text-success); }
+.cl-kpi__delta.is-down { color: var(--text-error); }
+
+/* ===== Buttons ===== */
+.cl-btn {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-xs);
+	margin: 0;
+	height: 48px;
+	padding: 0 var(--space-m);
+	border: 0;
+	border-radius: var(--radius-base);
+	background: var(--bg-brand-base);
+	color: var(--text-primary-on-color);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 16px;
+	letter-spacing: 0;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color .2s linear, color .2s linear, border-color .2s linear;
+}
+
+.cl-btn:hover {
+	background: var(--bg-brand-on_click);
+	color: var(--text-primary-on-color);
+}
+
+.cl-btn--secondary {
+	color: var(--text-brand);
+	background: var(--bg-component-primary);
+	border: 1px solid var(--stroke-primary);
+}
+
+.cl-btn--secondary:hover {
+	color: var(--text-primary-inverse);
+	background: var(--bg-component-primary);
+	border-color: var(--stroke-primary);
+}
+
+.cl-btn--ghost {
+	height: auto;
+	padding: var(--space-xs) var(--space-s);
+	border-radius: 0;
+	color: var(--text-brand);
+	background: transparent;
+}
+
+.cl-btn--ghost:hover { color: var(--text-brand-on_click); background: transparent; }
+
+.cl-btn--sm {
+	height: auto;
+	min-height: 0;
+	padding: var(--space-xs) var(--space-s);
+	font-size: 14px;
+	line-height: 1.25;
+}
+
+/* ===== Tags / chips ===== */
+.cl-tag {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-xs);
+	width: max-content;
+	padding: 6px 16px 8px;
+	border: 1px solid var(--stroke-primary);
+	border-radius: var(--radius-base);
+	background: var(--bg-primary);
+	color: var(--text-black);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 16px;
+	white-space: nowrap;
+}
+
+.cl-tag--sm {
+	font-size: 12px;
+	line-height: 16px;
+	padding: 3px 8px 4px;
+}
+
+.cl-tag--red {
+	border-color: var(--stroke-brand);
+}
+
+.cl-tag--solid {
+	border: 0;
+	background: var(--bg-brand-base);
+	color: var(--text-primary-on-color);
+}
+
+.cl-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px;
+	border-radius: 16px;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 16px;
+	white-space: nowrap;
+}
+
+.cl-chip--success { background: var(--bg-success); color: var(--text-success); }
+.cl-chip--warning { background: var(--bg-yellow); color: var(--text-yellow); }
+.cl-chip--error { background: var(--bg-error); color: var(--text-error); }
+
+/* ===== Table ===== */
+.cl-table-wrap {
+	width: 100%;
+	overflow-x: auto;
+	background: var(--bg-primary);
+	border: 1px solid var(--stroke-primary);
+	border-radius: var(--radius-base);
+}
+
+.cl-table {
+	width: 100%;
+	min-width: 720px;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: var(--bg-primary);
+}
+
+.cl-table th,
+.cl-table td {
+	padding: 16px;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.25;
+	color: var(--text-black);
+	text-align: left;
+	vertical-align: middle;
+	border: 0;
+}
+
+.cl-table th {
+	font-weight: 500;
+	background: var(--bg-secondary);
+}
+
+.cl-table thead th:first-child { border-top-left-radius: 16px; }
+.cl-table thead th:last-child { border-top-right-radius: 16px; }
+
+.cl-table tbody tr + tr td {
+	border-top: 8px solid var(--bg-primary);
+}
+
+.cl-table tbody tr.is-current td {
+	background: var(--bg-secondary);
+}
+
+.cl-table tbody tr.is-current td:first-child {
+	box-shadow: inset 2px 0 0 var(--stroke-brand);
+}
+
+/* ===== Progress / funnel bar ===== */
+.cl-progress {
+	display: block;
+	width: 100%;
+	height: 8px;
+	overflow: hidden;
+	border-radius: var(--radius-full);
+	background: var(--bg-secondary);
+}
+
+.cl-progress__bar {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--bg-brand-base);
+}
+
+.cl-progress--muted .cl-progress__bar {
+	background: var(--icon-secondary);
+}
+
+/* ===== Logo lockup ===== */
+.cl-logo {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	text-decoration: none;
+	color: var(--text-black);
+	font-size: 14px;
+	font-weight: 300;
+	line-height: 100%;
+}
+
+.cl-logo:hover { color: var(--cl-muted-teal); }
+
+.cl-logo img,
+.cl-logo svg {
+	display: block;
+	height: 12px;
+	width: auto;
+}
+
+.cl-logo--lg img,
+.cl-logo--lg svg { height: 20px; }
+
+.cl-logo--lg { font-size: 14px; font-weight: 300; gap: 4px; }
+
+/* ===== Chart placeholder ===== */
+.cl-chart {
+	background: var(--bg-primary);
+	border: 1px solid var(--stroke-primary);
+	border-radius: var(--radius-base);
+	padding: var(--space-m);
+	min-height: 280px;
+}
+
+.cl-example-flag {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 8px 4px;
+	border: 1px solid var(--stroke-brand);
+	border-radius: var(--radius-base);
+	color: var(--text-brand);
+	background: transparent;
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 400;
+	white-space: nowrap;
+}

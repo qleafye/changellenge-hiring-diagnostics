@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Changellenge >> кабинет работодателя — шаблон дашборда</title>
+  <link rel="stylesheet" href="changellenge-tokens.css" />
+  <style>
+    .dash-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--stroke-primary);
+      padding: 20px 0;
+    }
+    .dash-header__inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .dash-header__meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dash-main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .dash-title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .dash-title-row .cl-caption { max-width: 520px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    .layout-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .funnel { display: flex; flex-direction: column; gap: 16px; }
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 72px;
+      gap: 16px;
+      align-items: center;
+    }
+    .funnel-row__name { font-size: 16px; font-weight: 400; line-height: 21px; color: var(--text-black); }
+    .funnel-row__val { font-size: 16px; font-weight: 500; text-align: right; color: var(--text-black); }
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      height: 220px;
+      padding: 8px 0 0;
+      border-bottom: 1px solid var(--stroke-grey);
+    }
+    .bars__col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      height: 100%;
+    }
+    .bars__fill {
+      width: 100%;
+      max-width: 48px;
+      border-radius: 8px 8px 0 0;
+      background: var(--chart-1);
+    }
+    .bars__col:nth-child(2) .bars__fill { background: var(--chart-2); }
+    .bars__col:nth-child(3) .bars__fill { background: var(--chart-3); }
+    .bars__col:nth-child(4) .bars__fill { background: var(--chart-4); }
+    .bars__col:nth-child(5) .bars__fill { background: var(--chart-5); }
+    .bars__col:nth-child(6) .bars__fill { background: var(--chart-6); }
+    .bars__lbl {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .legend i {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .note {
+      margin: 0;
+      padding: 16px 20px;
+      background: var(--bg-yellow);
+      color: var(--text-black);
+      border-radius: var(--radius-base);
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .note strong { color: var(--text-brand); font-weight: 500; }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .layout-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .funnel-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body class="cl-page">
+  <header class="dash-header">
+    <div class="dash-header__inner">
+      <a class="cl-logo cl-logo--lg" href="https://changellenge.com/" target="_blank" rel="noopener">
+        <img src="logo-changellenge-dark.svg" alt="CHANGELLENGE >>" width="197" height="20" />
+        карьерная платформа
+      </a>
+      <div class="dash-header__meta">
+        <span class="cl-example-flag">примерные данные</span>
+        <span class="cl-tag cl-tag--sm">Кабинет работодателя</span>
+        <span class="cl-caption">ноябрь 2026 · шаблон для тестового</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <p class="note">
+      <strong>Это стартовый шаблон, не отчёт.</strong>
+      Все цифры, названия компаний и этапы воронки — <strong>примерные</strong>,
+      чтобы показать стиль Changellenge. На тестовом подставь формулировку задания и реальную (или согласованную) модель метрик.
+    </p>
+
+    <div class="dash-title-row">
+      <div>
+        <h1 class="cl-h1">Аналитика найма &gt;&gt;</h1>
+        <p class="cl-text" style="margin-top:8px;color:var(--text-secondary)">
+          Как AI-слой (Женя) доводит студента до целевого действия и как держится ретеншен.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="cl-btn cl-btn--secondary cl-btn--sm" type="button">30 дней</button>
+        <button class="cl-btn cl-btn--sm" type="button">Экспорт</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2 class="cl-h2">Ключевые показатели</h2>
+        <span class="cl-example-flag">примерные данные</span>
+      </div>
+      <div class="kpi-grid">
+        <article class="cl-kpi">
+          <p class="cl-kpi__label">Наймы за период</p>
+          <p class="cl-kpi__value">42</p>
+          <p class="cl-kpi__delta is-up">+18% к прошлому</p>
+        </article>
+        <article class="cl-kpi">
+          <p class="cl-kpi__label">Конверсия AI → действие</p>
+          <p class="cl-kpi__value">23%</p>
+          <p class="cl-kpi__delta is-up">+4 п.п.</p>
+        </article>
+        <article class="cl-kpi">
+          <p class="cl-kpi__label">Ретеншен 30 дней</p>
+          <p class="cl-kpi__value">61%</p>
+          <p class="cl-kpi__delta is-down">−3 п.п.</p>
+        </article>
+        <article class="cl-kpi">
+          <p class="cl-kpi__label">Студенты в воронке</p>
+          <p class="cl-kpi__value">1 284</p>
+          <p class="cl-caption">активные за 30 дней</p>
+        </article>
+        <article class="cl-kpi">
+          <p class="cl-kpi__label">Отклики за неделю</p>
+          <p class="cl-kpi__value">317</p>
+          <p class="cl-kpi__delta is-up">+9%</p>
+        </article>
+        <article class="cl-kpi">
+          <p class="cl-kpi__label">Время до оффера</p>
+          <p class="cl-kpi__value">16 дн.</p>
+          <p class="cl-kpi__delta is-up">−2 дня</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="layout-2">
+      <div class="cl-card">
+        <div class="section-head" style="margin-bottom:24px">
+          <h2 class="cl-h3">Воронка: от Жени до найма</h2>
+          <span class="cl-example-flag">примерные данные</span>
+        </div>
+        <div class="funnel">
+          <div class="funnel-row">
+            <div class="funnel-row__name">Диалог с Женей</div>
+            <div class="cl-progress"><span class="cl-progress__bar" style="width:100%"></span></div>
+            <div class="funnel-row__val">4 820</div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-row__name">Просмотр вакансии</div>
+            <div class="cl-progress"><span class="cl-progress__bar" style="width:64%"></span></div>
+            <div class="funnel-row__val">3 084</div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-row__name">Отклик</div>
+            <div class="cl-progress"><span class="cl-progress__bar" style="width:36%"></span></div>
+            <div class="funnel-row__val">1 736</div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-row__name">Скрин</div>
+            <div class="cl-progress"><span class="cl-progress__bar" style="width:14%"></span></div>
+            <div class="funnel-row__val">674</div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-row__name">Оффер</div>
+            <div class="cl-progress"><span class="cl-progress__bar" style="width:6%"></span></div>
+            <div class="funnel-row__val">89</div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-row__name">Наём</div>
+            <div class="cl-progress"><span class="cl-progress__bar" style="width:3%"></span></div>
+            <div class="funnel-row__val">42</div>
+          </div>
+        </div>
+        <p class="cl-caption" style="margin-top:20px">Конверсия диалог → наём: 0,9% (пример). Целевое действие здесь — отклик; найм — северная звезда для работодателя.</p>
+      </div>
+
+      <div class="cl-chart">
+        <div class="section-head" style="margin-bottom:8px">
+          <h2 class="cl-h3">Откуда приходят наймы</h2>
+          <span class="cl-example-flag">примерные данные</span>
+        </div>
+        <p class="cl-caption" style="margin-bottom:16px">Место под график (в BI замени на чарт DataLens / Metabase / Superset). Цвета серий — брендовая палитра.</p>
+        <div class="bars" aria-hidden="true">
+          <div class="bars__col"><div class="bars__fill" style="height:82%"></div><div class="bars__lbl">Женя</div></div>
+          <div class="bars__col"><div class="bars__fill" style="height:54%"></div><div class="bars__lbl">Каталог</div></div>
+          <div class="bars__col"><div class="bars__fill" style="height:38%"></div><div class="bars__lbl">Рассылка</div></div>
+          <div class="bars__col"><div class="bars__fill" style="height:28%"></div><div class="bars__lbl">Чемпионаты</div></div>
+          <div class="bars__col"><div class="bars__fill" style="height:18%"></div><div class="bars__lbl">Форум</div></div>
+          <div class="bars__col"><div class="bars__fill" style="height:12%"></div><div class="bars__lbl">Другое</div></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#BD0C1E"></i>#BD0C1E бренд</span>
+          <span><i style="background:#121217"></i>#121217 текст</span>
+          <span><i style="background:#00A02D"></i>#00A02D успех</span>
+          <span><i style="background:#FFAE00"></i>#FFAE00 warning</span>
+          <span><i style="background:#626262"></i>#626262 вторичный</span>
+          <span><i style="background:#6CB3CC"></i>#6CB3CC подобранный</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="cl-h2">Вакансии в работе</h2>
+        <span class="cl-example-flag">примерные данные</span>
+      </div>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th>Вакансия</th>
+              <th>Город</th>
+              <th>Тип</th>
+              <th>В воронке</th>
+              <th>Отклики</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-current">
+              <td>Junior AI Product Manager</td>
+              <td><span class="cl-tag cl-tag--sm">Москва</span></td>
+              <td><span class="cl-tag cl-tag--sm cl-tag--red">Стажировка</span></td>
+              <td>186</td>
+              <td>54</td>
+              <td><span class="cl-chip cl-chip--success">активна</span></td>
+            </tr>
+            <tr>
+              <td>Стажёр в управление стратегии</td>
+              <td><span class="cl-tag cl-tag--sm">Москва</span></td>
+              <td><span class="cl-tag cl-tag--sm">Стажировка</span></td>
+              <td>142</td>
+              <td>41</td>
+              <td><span class="cl-chip cl-chip--success">активна</span></td>
+            </tr>
+            <tr>
+              <td>Начинающий менеджер проектов</td>
+              <td><span class="cl-tag cl-tag--sm">Санкт-Петербург</span></td>
+              <td><span class="cl-tag cl-tag--sm">Нет опыта</span></td>
+              <td>97</td>
+              <td>22</td>
+              <td><span class="cl-chip cl-chip--warning">мало откликов</span></td>
+            </tr>
+            <tr>
+              <td>AI-проекты, intern</td>
+              <td><span class="cl-tag cl-tag--sm">Удалённо</span></td>
+              <td><span class="cl-tag cl-tag--sm">Стажировка</span></td>
+              <td>64</td>
+              <td>11</td>
+              <td><span class="cl-chip cl-chip--error">снята с публикации</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
