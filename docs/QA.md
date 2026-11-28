@@ -42,7 +42,7 @@ python -X utf8 -m pytest -q tests/test_pipeline_changes.py tests/test_dataset.py
 python -X utf8 -m pytest -q tests/test_display_reconciliation.py
 ```
 
-## Проверка публичной страницы 28 ноября 2026 года
+## Проверка публичной страницы до обновления 28 ноября 2026 года
 
 В чистом сеансе Chrome страница и `dashboard.json` вернули HTTP 200. Фильтр «Видимость» сократил результаты с 18 вакансий до одной. Карточка `v0016` открылась, переход назад сохранил фильтр. Ошибок JavaScript не зарегистрировано. Хеш SHA-256 опубликованного `dashboard.json` начинается с `b42010994038`, хеши обоих локальных файлов `public/dashboard.json` и `dist/public/dashboard.json` на момент проверки начинались с `87e89e431082`. [Демонстрация на GitHub Pages](https://qleafye.github.io/changellenge-hiring-diagnostics/)
 
