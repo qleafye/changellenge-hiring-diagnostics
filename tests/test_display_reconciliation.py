@@ -245,7 +245,7 @@ def test_one_vacancy_per_problem_even_with_repeated_signals(dashboard):
 
 
 def test_release_export_and_ai_reference_the_same_numbers(dashboard, tmp_path):
-    paths = ("scripts/package_site.py", "scripts/prepare_insights.py", "index.html", "app.css", "app.js",
+    paths = ("scripts/package_site.py", "scripts/prepare_insights.py", "index.html", "app.css", "app.js", "display_copy.js",
              "changellenge-tokens.css", "logo-changellenge-dark.svg", "public/dashboard.json", "public/insights.json",
              "ai/inputs.json", "ai/reviewed-files.json")
     for name in paths:

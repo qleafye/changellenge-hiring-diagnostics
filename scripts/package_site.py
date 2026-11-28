@@ -9,7 +9,7 @@ from prepare_insights import verify
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ("index.html", "app.css", "app.js", "changellenge-tokens.css",
+ASSETS = ("index.html", "app.css", "app.js", "display_copy.js", "changellenge-tokens.css",
           "logo-changellenge-dark.svg", "public/dashboard.json")
 
 

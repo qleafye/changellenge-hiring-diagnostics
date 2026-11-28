@@ -660,7 +660,7 @@ def diagnose(obs, market, as_of):
         expanded = [k for k in market.segments(metric)[0] if k not in fields]
         if age is None and metric not in {"salary_midpoint", "remote_share"}:
             expanded.append("age")
-        bench[metric] = rounded(peer)
+        bench[metric] = peer
         maturity_days = TRANSITIONS[metric][2] if metric in TRANSITIONS else (
             7 if metric in {"apply_to_invite", "share_unprocessed_7d"} else None)
         details[metric] = {"numerator": obs.numerators.get(metric), "denominator": obs.bases[metric],
@@ -839,7 +839,7 @@ def diagnose(obs, market, as_of):
             "affected_stage": stage, "severity": severity, "priority_score": priority,
             "signal_strength": rounded(signals[0]["strength"]) if signals else None,
             "evidence": evidence, "actual_metrics": {k: rounded(v) for k, v in actual.items()},
-            "benchmark_metrics": bench, "metric_details": details, "benchmark_sample_size": meta["benchmark_sample_size"],
+            "benchmark_metrics": {key: rounded(value) for key, value in bench.items()}, "metric_details": details, "benchmark_sample_size": meta["benchmark_sample_size"],
             "benchmark_company_count": meta["benchmark_company_count"], "benchmark_segment": meta["benchmark_segment"],
             "primary_metric": metric if signals else None, "hypotheses": hypotheses, "recommendation": action, **routing,
             "theoretical_gap": impact, "impact_unit": unit, "projected_effect_7d": projection,

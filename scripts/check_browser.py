@@ -13,6 +13,11 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 GRADE_LABELS = {"intern": "Стажёр", "junior": "Младший", "middle": "Средний", "senior": "Старший"}
 SEVERITY_LABELS = {"high": "Высокая", "medium": "Средняя", "low": "Низкая"}
+EXPERIENCE_QUOTE = "Формальный уровень junior, при этом коммерческий опыт от 3 лет обязателен."
+PERCENT_METRICS = {"delivery_rate", "serving_error_rate", "linked_ctr", "view_to_apply", "share_relevant", "apply_to_invite",
+                   "relevant_invite_rate", "share_unprocessed_7d", "offer_accept", "invite_to_interview", "interview_to_offer",
+                   "offer_to_hire", "remote_share", "share_status_known", "share_salary_above_range", "share_other_role",
+                   "first_action_coverage"}
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -21,9 +26,49 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def check_brief(brief, vacancy, insight=None):
-    expect(brief.locator(".cl-brief__problem")).to_have_text(vacancy["short_problem"])
+    page = brief.page
+    problem = brief.locator(".cl-brief__problem")
+    key = vacancy["primary_metric"]
+    actual = vacancy["actual_metrics"]
+    market = vacancy["benchmark_metrics"]
+    if key == "view_to_apply":
+        detail = vacancy["metric_details"][key]
+        conversion = format_value(page, detail["numerator"] / detail["denominator"], "percent")
+        median = format_value(page, market[key], "percent")
+        expect(problem).to_have_text(f"Отношение откликов к просмотрам составило {conversion} при медиане {median} у похожих вакансий.")
+    elif vacancy["vacancy_id"] == "v0018":
+        expect(problem).to_have_text("Недостаточно данных за период наблюдения.")
+    else:
+        expect(problem).to_have_text(vacancy["short_problem"])
     if vacancy.get("cause_with_evidence"):
-        expect(brief.locator(".cl-brief__explanation")).to_contain_text(vacancy["cause_with_evidence"])
+        explanation = brief.locator(".cl-brief__explanation")
+        expect(explanation).not_to_be_empty()
+        assert not re.search(r"(?<![\d,])\d+\s*%", explanation.text_content()), vacancy["vacancy_id"]
+        if key == "view_to_apply":
+            if vacancy["vacancy_id"] == "v0007":
+                expect(explanation).to_contain_text(f"{format_value(page, detail['numerator'])} отклика")
+                expect(explanation).to_contain_text(f"{format_value(page, detail['denominator'])} просмотров")
+            if vacancy["vacancy_id"] == "v0008":
+                expect(explanation).to_contain_text("В тексте не указаны инструменты и формат работы.")
+            if vacancy["vacancy_id"] == "v0009":
+                expect(problem).to_contain_text("3,7 % при медиане 7,9 %")
+                expect(explanation).to_contain_text("Для начинающего специалиста указан опыт от трёх лет.")
+        elif key in PERCENT_METRICS:
+            detail = vacancy["metric_details"][key]
+            value = detail["numerator"] / detail["denominator"] if detail["denominator"] else actual[key]
+            for rate in (value, market[key]):
+                if rate is not None:
+                    expect(explanation).to_contain_text(format_value(page, rate, "percent"))
+        elif vacancy["vacancy_id"] == "v0016":
+            for rate in (actual["delivery_rate"], market["delivery_rate"]):
+                expect(explanation).to_contain_text(format_value(page, rate, "percent"))
+        elif key == "median_hours_to_first_action":
+            observed = vacancy["quality"]["responses_observed"]
+            total = vacancy["funnel"]["applies"]
+            expect(explanation).to_contain_text(f"Первое действие зарегистрировано у {observed} из {total} откликов")
+            expect(explanation).to_contain_text(format_value(page, observed / total, "percent"))
+        else:
+            expect(explanation).to_contain_text(vacancy["cause_with_evidence"])
     if vacancy["primary_metric"] == "screening_quality_gap" and vacancy["confidence_level"] == "low":
         expect(brief.locator(".cl-brief__explanation")).to_contain_text(re.compile("(низкая уверенность|уверенность[^.]+низкая)", re.I))
     action = brief.locator(".cl-brief__notes dd")
@@ -59,6 +104,8 @@ def check_description(page, vacancy, insight=None):
     expect(disclosure.get_by_text("Формат работы", exact=True)).to_be_visible()
     highlights = {item["quote"]: item["text"] for item in (insight or {}).get("observations", [])
                   if item.get("highlight") is True and item["source"] == vacancy["vacancy_id"]}
+    if vacancy["vacancy_id"] == "v0009":
+        highlights.setdefault(EXPERIENCE_QUOTE, "В объявлении указан обязательный коммерческий опыт для уровня junior.")
     marked = original.locator("mark")
     expect(marked).to_have_count(len(highlights))
     assert set(marked.all_text_contents()) == highlights.keys()
@@ -80,8 +127,9 @@ def check_description(page, vacancy, insight=None):
 
 def format_value(page, value, unit="number"):
     return page.evaluate(
-        "([value, unit]) => value === null ? 'Нет данных' : "
-        "new Intl.NumberFormat('ru-RU', {style: unit === 'percent' ? 'percent' : 'decimal', maximumFractionDigits: 1}).format(Number(value))",
+        "([value, unit]) => value === null ? 'Недостаточно данных' : new Intl.NumberFormat('ru-RU', "
+        "{style: unit === 'percent' ? 'percent' : 'decimal', minimumFractionDigits: unit === 'percent' ? 1 : 0, "
+        "maximumFractionDigits: 1}).format(Number(value))",
         [None if value is None else str(value), unit],
     )
 
@@ -91,8 +139,10 @@ def check_focused_metrics(page, vacancy):
     expect(severity.locator("dt")).to_have_text("Критичность проблемы")
     expected = SEVERITY_LABELS.get(vacancy["severity"], "Проблем не выявлено")
     if vacancy["diagnostic_status"] == "insufficient":
-        expected = "Мало данных для оценки"
+        expected = "Недостаточно данных"
     expect(severity.locator("dd")).to_have_text(expected)
+    if vacancy["diagnostic_status"] == "insufficient":
+        expect(page.locator(".cl-detail-heading .cl-diagnostic-status")).to_have_text(expected)
     expect(page.locator(".cl-detail-intro__meta")).to_contain_text(GRADE_LABELS[vacancy["grade"]])
     panel = page.locator(".cl-focus-metrics")
     expect(panel.get_by_role("heading", name="Ключевые метрики")).to_be_visible()
@@ -100,22 +150,39 @@ def check_focused_metrics(page, vacancy):
     if vacancy["primary_metric"]:
         expect(panel.locator("[data-focus-metric]").first).to_have_attribute("data-focus-metric", vacancy["primary_metric"])
         expect(panel.locator("[data-focus-metric]").first.locator("small")).to_be_visible()
+    for metric in panel.locator("[data-focus-metric]").all():
+        key = metric.get_attribute("data-focus-metric")
+        if key in PERCENT_METRICS:
+            value = next((vacancy[section][key] for section in ("actual_metrics", "profile", "quality")
+                          if key in vacancy.get(section, {}) and vacancy[section][key] is not None), None)
+            expect(metric.locator("strong")).to_have_text(format_value(page, value, "percent"))
     if vacancy["diagnostic_status"] == "insufficient":
         expect(panel.locator('[data-focus-metric="observed_views"] strong')).to_have_text(format_value(page, vacancy["quality"]["days_observed"]))
         expect(panel.locator('[data-focus-metric="views"] strong')).to_have_text(format_value(page, vacancy["funnel"]["views"]))
 
 
 def check_funnel(page, vacancy):
-    disclosure = page.locator(".cl-disclosures > details").first
-    expect(disclosure).not_to_have_attribute("open", "")
+    disclosure = page.locator(".cl-metrics-funnel")
+    expect(disclosure).to_have_attribute("open", "")
+    expect(disclosure.locator("#funnel-label")).to_be_visible()
+    expect(disclosure.locator("#evidence-label")).to_be_visible()
+    assert disclosure.locator(".cl-detail-comparisons > section").first.get_attribute("aria-labelledby") == "funnel-label"
+    assert page.locator(".cl-conclusion").bounding_box()["y"] < disclosure.bounding_box()["y"]
+    disclosure.locator(":scope > summary").click()
+    expect(disclosure.locator("#funnel-label")).to_be_hidden()
     disclosure.locator(":scope > summary").click()
     names = ["Показы", "Просмотры", "Отклики", "Приглашения", "Интервью", "Офферы", "Наймы"]
     rows = disclosure.locator("[data-stage]")
     expect(rows).to_have_count(len(names))
     for row, name in zip(rows.all(), names):
         expect(row.locator(".cl-funnel-row__stage")).to_contain_text(name)
+        value = vacancy["funnel"][row.get_attribute("data-stage")]
+        expect(row.locator(".cl-funnel-row__count")).to_contain_text(format_value(page, value))
     expect(rows.locator(".cl-funnel-row__rate")).to_have_count(0)
     expect(disclosure.get_by_text(f"Накопленные числа за {vacancy['age_days']} дн.", exact=False)).to_be_visible()
+    methodology = disclosure.locator(".cl-funnel-methodology")
+    expect(methodology).not_to_have_attribute("open", "")
+    methodology.locator("summary").click()
     aligned = vacancy["quality"].get("view_sources_aligned") is not False
     coverage = "Просмотры по прямым ссылкам входят"
     if not aligned:
@@ -146,7 +213,8 @@ def check_funnel(page, vacancy):
         expect(cohort.get_by_text("Окно наблюдения 21 дн.", exact=False)).to_be_visible()
     cohorts.locator("summary").click()
     if vacancy["funnel"].get("impressions") is None:
-        expect(disclosure.locator("[data-stage=impressions]")).to_contain_text("Нет данных")
+        expect(disclosure.locator("[data-stage=impressions]")).to_contain_text("Недостаточно данных")
+    methodology.locator("summary").click()
 
 
 def check_examples(page, vacancy):
@@ -239,9 +307,20 @@ def check_checks(page, vacancy):
         expect(page.locator(".cl-queue-state")).to_have_count(0)
 
 
-def check_provenance(page, insight):
-    source = page.locator(".cl-action-source")
+def check_provenance(page, vacancy, insight):
     refinement = (insight or {}).get("employer_action_refinement")
+    if vacancy["vacancy_id"] == "v0009":
+        source = page.locator(".cl-conclusion .cl-action-source")
+        expect(source.locator("blockquote")).to_be_visible()
+        expect(source.locator("blockquote")).to_have_text(f"«{EXPERIENCE_QUOTE}»")
+        expect(source.locator("figcaption")).to_have_text("Требование в описании вакансии")
+        expect(page.locator(".cl-description")).not_to_have_attribute("open", "")
+        source.get_by_role("button", name="Показать фрагмент в описании").click()
+        expect(page.locator(".cl-description mark")).to_have_text(EXPERIENCE_QUOTE)
+        expect(page.locator(".cl-description mark")).to_be_focused()
+        assert page.locator(".cl-description__original").text_content() == vacancy["description"]
+        return
+    source = page.locator(".cl-action-source")
     if not refinement:
         expect(source.locator("blockquote")).to_have_count(0)
         return
@@ -260,6 +339,9 @@ def check_company_charts(page, payload, screenshots):
     active = [row for row in vacancies if row["status"] == "open"]
     card = page.locator(".cl-company")
     expect(card.locator(".cl-company__total strong")).to_have_text(str(len(vacancies)))
+    result_count = page.locator("#result-count")
+    initial_count = f"Показано {len(active)} из {len(active)} открытых"
+    expect(result_count).to_have_text(initial_count)
     assert 250 <= card.bounding_box()["height"] <= 320
     card.screenshot(path=screenshots / "company-overview.png")
     states = card.locator("[data-state]").evaluate_all("items => items.map(x => x.dataset.state)")
@@ -272,6 +354,10 @@ def check_company_charts(page, payload, screenshots):
         expect(button.locator("b")).to_have_text(str(expected))
         button.click()
         expect(button).to_have_attribute("aria-pressed", "true")
+        if state == "completed":
+            expect(result_count).to_have_text(f"Завершены · Показано {expected} из {len(vacancies) - len(active)} завершённых")
+        else:
+            expect(result_count).to_contain_text(f"Показано {expected} из {len(active)} открытых")
         matches = [row for row in vacancies if (row["diagnostic_status"] if row["status"] == "open" else "completed") == state]
         found = page.locator("#vacancy-results [data-vacancy]").evaluate_all("rows => rows.map(x => x.dataset.vacancy)")
         assert set(found) == {row["vacancy_id"] for row in matches}
@@ -281,6 +367,7 @@ def check_company_charts(page, payload, screenshots):
             page.go_back()
             expect(button).to_have_attribute("aria-pressed", "true")
         page.locator(".cl-clear-filter").click()
+        expect(result_count).to_have_text(initial_count)
     arc = card.locator("svg [data-chart-state]").first
     first_state = arc.get_attribute("data-chart-state")
     arc.evaluate("""path => {
@@ -289,6 +376,14 @@ def check_company_charts(page, payload, screenshots):
         document.elementFromPoint(hit.x, hit.y).dispatchEvent(new MouseEvent('click', {bubbles:true}));
     }""")
     expect(card.locator(f'[data-state="{first_state}"]')).to_have_attribute("aria-pressed", "true")
+    expect(arc).to_have_attribute("aria-pressed", "true")
+    expect(arc).to_have_css("stroke-width", "21px")
+    expect(arc).to_be_focused()
+    arc.press("Space")
+    expect(arc).to_have_attribute("aria-pressed", "false")
+    expect(result_count).to_have_text(initial_count)
+    arc.press("Enter")
+    expect(arc).to_have_attribute("aria-pressed", "true")
     page.locator(".cl-clear-filter").click()
     previous_count = len(active) + 1
     for key in card.locator("[data-category]").evaluate_all("items => items.map(x => x.dataset.category)"):
@@ -298,8 +393,11 @@ def check_company_charts(page, payload, screenshots):
         assert len(matches) <= previous_count
         previous_count = len(matches)
         expect(button.locator("b")).to_have_text(str(len(matches)))
-        button.click()
+        button.focus()
+        button.press("Enter")
         expect(button).to_have_attribute("aria-pressed", "true")
+        expect(result_count).to_contain_text(f"Показано {len(matches)} из {len(active)} открытых")
+        expect(button).to_be_focused()
         ids = page.locator("#vacancy-results [data-vacancy]").evaluate_all("rows => rows.map(x => x.dataset.vacancy)")
         assert set(ids) == {row["vacancy_id"] for row in matches}
         if matches:
@@ -314,7 +412,7 @@ def check_lifecycle_states(page, url, payload, vacancies):
     views = (
         ([], "В портфеле пока нет вакансий"),
         ([vacancies["v0001"], vacancies["v0013"]], "Активных проблем нет"),
-        ([vacancies["v0017"], vacancies["v0013"]], "Пока мало данных для вывода"),
+        ([vacancies["v0017"], vacancies["v0013"]], "Недостаточно данных"),
         ([vacancies["v0013"], vacancies["v0018"]], "Открытых вакансий нет"),
     )
     for rows, state in views:
@@ -374,6 +472,23 @@ def check_insight_fallback(page, url, vacancy, insight):
         expect(page.locator(".cl-action-source blockquote")).to_have_count(0)
         expect(page.locator(".cl-description__original")).to_have_text(vacancy["description"])
         page.unroute("**/public/insights.json")
+
+
+def check_requirement_without_insight(page, url, payload, vacancy):
+    dashboard_path = "**/public/dashboard.json"
+    insight_path = "**/public/insights.json"
+    page.route(insight_path, lambda route: route.fulfill(status=404, body=""))
+    reopen(page, url + "#vacancy/v0009")
+    check_provenance(page, vacancy, None)
+    page.unroute(insight_path)
+
+    changed = {**vacancy, "description": vacancy["description"].replace(EXPERIENCE_QUOTE + " ", "")}
+    page.route(dashboard_path, lambda route: route.fulfill(json={**payload, "vacancies": [changed]}))
+    reopen(page, url + "#vacancy/v0009")
+    expect(page.locator(".cl-conclusion .cl-action-source")).to_have_count(0)
+    expect(page.locator(".cl-description mark")).to_have_count(0)
+    assert page.locator(".cl-description__original").text_content() == changed["description"]
+    page.unroute(dashboard_path)
 
 
 def check_delayed_insight(page, url, vacancy, insight):
@@ -470,7 +585,12 @@ def main():
                 priority.click()
                 expect(page.locator(".cl-back-link").first).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+                action = page.locator(".cl-conclusion .cl-brief__notes dd")
+                assert action.bounding_box()["y"] + action.bounding_box()["height"] <= height, width
                 if width == 1440:
+                    funnel_heading = page.locator("#funnel-label").bounding_box()
+                    assert funnel_heading["y"] + funnel_heading["height"] <= height
+                    assert page.locator(".cl-focus-metrics").bounding_box()["x"] > action.bounding_box()["x"]
                     page.screenshot(path=args.screenshots / "detail.png")
                 page.go_back()
                 expect(links).to_have_count(len(active))
@@ -507,7 +627,7 @@ def main():
                     check_focused_metrics(page, vacancy)
                     check_funnel(page, vacancy)
                     check_description(page, vacancy, insight)
-                    check_provenance(page, insight)
+                    check_provenance(page, vacancy, insight)
                     feedback = page.locator("details").filter(has=page.locator("#feedback-label")).first
                     expect(feedback).not_to_have_attribute("open", "")
                     feedback.locator("summary").first.click()
@@ -544,6 +664,7 @@ def main():
             ):
                 expect(response.get_by_text(label, exact=True).locator("+ dd")).to_have_text(value)
             check_insight_fallback(page, url, vacancies["v0012"], insights.get("v0012"))
+            check_requirement_without_insight(page, url, payload, vacancies["v0009"])
             check_delayed_insight(page, url, vacancies["v0012"], insights.get("v0012"))
             check_clipboard_fallback(page, url, vacancies["v0012"])
             page.goto(url + "#vacancy/missing")

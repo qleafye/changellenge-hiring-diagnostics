@@ -16,3 +16,7 @@ dist/
 data-small/
 delivery/
 *.bundle
+
+# Local orchestration notes
+.planning/
+docs/WORKLOG.md

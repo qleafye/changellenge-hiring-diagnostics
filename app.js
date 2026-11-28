@@ -6,7 +6,7 @@ const statusLabels = {
   problem: "Есть проблема",
   attention: "Требует внимания",
   normal: "В норме",
-  insufficient: "Мало данных",
+  insufficient: "Недостаточно данных",
 };
 const categories = {
   all: "Все",
@@ -15,7 +15,7 @@ const categories = {
   profile: "Профиль кандидатов",
   process: "Процесс найма",
 };
-const companyStates = { problem: "Есть проблема", attention: "Требуют внимания", normal: "В норме", insufficient: "Недостаточно данных", completed: "Завершены" };
+const companyStates = { ...statusLabels, attention: "Требуют внимания", completed: "Завершены" };
 const publication = { open: "Открыта", closed: "Закрыта наймом", withdrawn: "Снята" };
 const formats = { office: "Офис", hybrid: "Гибрид", remote: "Удалённо" };
 const grades = { intern: "Стажёр", junior: "Младший", middle: "Средний", senior: "Старший" };
@@ -82,10 +82,10 @@ const profileMetrics = [
   ["share_underqualified", "Уровень ниже указанного или стаж ниже типичного"],
   ["share_other_role", "Другая профессия"],
 ];
-const notAvailable = "Нет данных";
+const notAvailable = statusLabels.insufficient;
 const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
 const signed = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1, signDisplay: "exceptZero" });
-const percent = new Intl.NumberFormat("ru-RU", { style: "percent", maximumFractionDigits: 1 });
+const percent = new Intl.NumberFormat("ru-RU", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const plural = new Intl.PluralRules("ru-RU");
 const date = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -224,7 +224,7 @@ function renderSpotlight(vacancies, category) {
       headline = category === "all" ? "Открытых вакансий нет" : "В этой категории нет открытых вакансий";
       detail = "Результаты завершённых вакансий доступны в истории.";
     } else if (vacancies.every(({ diagnostic_status }) => diagnostic_status === "insufficient")) {
-      headline = "Пока мало данных для вывода";
+      headline = statusLabels.insufficient;
       detail = "Подробности о доступных данных есть в карточке вакансии.";
     } else if (vacancies.some(hasSignal)) {
       headline = "Первое действие пока не определено";
@@ -300,9 +300,10 @@ function belongsToProblem(vacancy, category) {
     (vacancy.problem_categories ?? [vacancy.problem_category]).includes(category);
 }
 
-function ringSector(key, value, total, offset) {
+function ringSector(key, label, value, total, offset, selected) {
   if (!value) return "";
-  const attrs = `class="cl-state-segment cl-status--${key}" data-chart-state="${key}" fill="none" stroke-width="13"`;
+  const attrs = `class="cl-state-segment cl-status--${key}" data-chart-state="${key}" fill="none" stroke-width="13"
+      role="button" tabindex="0" aria-label="${label}, ${count(value)}" aria-pressed="${selected === key}" aria-controls="vacancy-results"`;
   if (value === total) return `<circle cx="60" cy="60" r="48" ${attrs}/>`;
   const point = (n) => {
     const angle = 2 * Math.PI * n / total - Math.PI / 2;
@@ -314,7 +315,7 @@ function ringSector(key, value, total, offset) {
 function companyAdvice(problems, active) {
   const [first] = problems;
   if (!active.length) return "Сейчас у компании нет открытых вакансий.";
-  if (active.every((vacancy) => vacancy.diagnostic_status === "insufficient")) return "Данных пока мало, чтобы определить общие проблемы найма.";
+  if (active.every((vacancy) => vacancy.diagnostic_status === "insufficient")) return "Недостаточно данных, чтобы определить общие проблемы найма.";
   if (!first?.value) return "Среди открытых вакансий с достаточными данными общих проблем пока не видно.";
   if (first.value === 1) return "Каждая отмеченная категория встретилась в одной открытой вакансии. Начните с её рекомендации.";
   const leaders = problems.filter(({ value }) => value === first.value);
@@ -332,7 +333,7 @@ function companyMarkup(vacancies, selected) {
   let offset = 0;
   const states = Object.entries(companyStates).map(([key, label]) => {
     const value = vacancies.filter((vacancy) => companyState(vacancy) === key).length;
-    const arc = ringSector(key, value, vacancies.length, offset);
+    const arc = ringSector(key, label, value, vacancies.length, offset, selected);
     offset += value;
     return { key, label, value, arc };
   });
@@ -345,7 +346,7 @@ function companyMarkup(vacancies, selected) {
     <div class="cl-company__charts">
       <div class="cl-company__distribution"><h3>Распределение вакансий</h3>
         <div class="cl-company__distribution-body"><div class="cl-company__donut">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--stroke-grey)" stroke-width="13"/>${states.map(({ arc }) => arc).join("")}</svg>
+          <svg viewBox="0 0 120 120" role="group" aria-label="Фильтр по состоянию на кольцевом графике"${Object.hasOwn(companyStates, selected) ? ' class="cl-company__ring--filtered"' : ""}><circle cx="60" cy="60" r="48" fill="none" stroke="var(--stroke-grey)" stroke-width="13" aria-hidden="true"/>${states.map(({ arc }) => arc).join("")}</svg>
           <div class="cl-company__total"><strong>${count(vacancies.length)}</strong><span>всего</span></div>
         </div><div class="cl-company__legend" role="group" aria-label="Фильтр по состоянию">${states.map(({ key, label, value }) => `
           <button type="button" class="cl-state-filter cl-status--${key}" data-state="${key}" aria-pressed="${selected === key}" aria-controls="vacancy-results">
@@ -374,13 +375,16 @@ function renderOverview(category) {
   const historical = found.filter(({ status }) => status !== "open");
   const allActive = vacancies.filter(({ status }) => status === "open").length;
   const label = companyStates[category] || categories[category];
+  const shown = archivedOnly ? historical.length : active.length;
+  const total = archivedOnly ? vacancies.length - allActive : allActive;
+  const population = archivedOnly ? "завершённых" : "открытых";
   return `<div class="cl-overview">
     <h1 class="cl-h1 cl-view-title" tabindex="-1">Диагностика вакансий</h1>
     ${archivedOnly ? '<section class="cl-priority cl-priority--quiet"><div class="cl-priority__intro"><h2 class="cl-priority__role">Выбраны завершённые вакансии</h2><p>Их результаты доступны в истории под сводкой.</p></div></section>' : renderSpotlight(active, category)}
     ${companyMarkup(vacancies, category)}
     <section class="cl-vacancies" aria-labelledby="vacancies-label">
       <div class="cl-vacancies__heading"><h2 class="cl-section-title" id="vacancies-label">${archivedOnly ? "Завершённые вакансии" : "Вакансии в работе"}</h2>
-        <p class="cl-caption" id="result-count" role="status">${filtered ? `${label} · ` : ""}${archivedOnly ? `Показано ${count(historical.length)}` : `Показано ${count(active.length)} из ${count(allActive)}`}</p>
+        <p class="cl-caption" id="result-count" role="status">${filtered ? `${label} · ` : ""}Показано ${count(shown)} из ${count(total)} ${population}</p>
         ${filtered ? '<button type="button" class="cl-clear-filter" data-category="all">Сбросить фильтр</button>' : ""}
       </div>
       <div id="vacancy-results">
@@ -569,6 +573,18 @@ function funnelMarkup(vacancy) {
   const stage = vacancy.affected_stage;
   const partial = Number.isFinite(vacancy.data_coverage) && vacancy.data_coverage < 1;
   const mismatchedDays = vacancy.quality?.view_sources_aligned === false;
+  const methodology = `
+    ${transitionMarkup(vacancy)}
+    <p class="cl-comparison-note">Возможность показа возникает, когда вакансия подходит для поиска или рекомендации. Показ засчитывается, когда карточка появилась в выдаче.</p>
+    ${trafficBreakdown.length ? `<dl class="cl-reliability cl-traffic-breakdown">${descriptionItems(trafficBreakdown.map(([label, value, days]) =>
+      [label, `${count(value)}${Number.isFinite(days) ? ` <small>за ${count(days)} дн. с данными</small>` : ""}`]))}</dl>` : ""}
+    ${mismatchedDays ? `<p class="cl-comparison-note">${trafficBreakdown.length === 2 ? "Связанные и прямые просмотры учтены за разные дни. Общее число просмотров рассчитано отдельно." : "Связанные просмотры пока не измерены. Прямые просмотры учитываются отдельно."}</p>` :
+      '<p class="cl-comparison-note">Переход от показа к просмотру учитывает связанные просмотры из поиска и рекомендаций. Просмотры по прямым ссылкам входят в общее число просмотров.</p>'}
+    ${Number.isFinite(vacancy.quality?.post_invite_status_coverage) && vacancy.quality.post_invite_status_coverage < 0.7
+      ? `<p class="cl-comparison-note">После приглашения известны статусы ${metricValue(vacancy.quality.post_invite_status_coverage, "percent")} откликов. В воронке видны зарегистрированные интервью, офферы и наймы.</p>` : ""}
+    ${partial ? '<p class="cl-comparison-note">Переход к отклику рассчитан по дням с известным числом просмотров.</p>' : ""}
+    ${times.length ? `<h3 class="cl-subtitle">Время переходов</h3><dl class="cl-reliability">${descriptionItems(times.map((key) => [metricInfo[key][0], metricValue(vacancy.actual_metrics[key], metricInfo[key][1])]))}</dl>` : ""}
+    ${rejects.length ? `<h3 class="cl-subtitle">Отказы и отозванные отклики</h3><dl class="cl-reliability">${descriptionItems(rejects.map(([key, label]) => [label, count(funnel[key])]))}</dl>` : ""}`;
   return `<section class="cl-card cl-details-card" aria-labelledby="funnel-label">
     <h2 class="cl-section-title" id="funnel-label">Воронка найма</h2>
     <p class="cl-comparison-note">Накопленные числа за ${count(vacancy.age_days)} дн. публикации.</p>
@@ -577,18 +593,8 @@ function funnelMarkup(vacancy) {
       <div class="cl-funnel-row cl-funnel-row--head" aria-hidden="true"><span>Этап</span><span></span><span>Всего</span></div>
       ${stages.map((stageInfo) => funnelRow(stageInfo, vacancy, max)).join("")}
     </div>
-    <p class="cl-comparison-note">Возможность показа возникает, когда вакансия подходит для поиска или рекомендации. Показ засчитывается, когда карточка появилась в выдаче.</p>
-    ${trafficBreakdown.length ? `<dl class="cl-reliability cl-traffic-breakdown">${descriptionItems(trafficBreakdown.map(([label, value, days]) =>
-      [label, `${count(value)}${Number.isFinite(days) ? ` <small>за ${count(days)} дн. с данными</small>` : ""}`]))}</dl>` : ""}
-    ${mismatchedDays ? `<p class="cl-comparison-note">${trafficBreakdown.length === 2 ? "Связанные и прямые просмотры учтены за разные дни. Общее число просмотров рассчитано отдельно." : "Связанные просмотры пока не измерены. Прямые просмотры учитываются отдельно."}</p>` :
-      '<p class="cl-comparison-note">Переход от показа к просмотру учитывает связанные просмотры из поиска и рекомендаций. Просмотры по прямым ссылкам входят в общее число просмотров.</p>'}
-    ${transitionMarkup(vacancy)}
+    ${disclosure("Переходы за период и методика", methodology, "cl-funnel-methodology")}
     ${cohortMarkup(vacancy)}
-    ${Number.isFinite(vacancy.quality?.post_invite_status_coverage) && vacancy.quality.post_invite_status_coverage < 0.7
-      ? `<p class="cl-comparison-note">После приглашения известны статусы ${metricValue(vacancy.quality.post_invite_status_coverage, "percent")} откликов. В воронке видны зарегистрированные интервью, офферы и наймы.</p>` : ""}
-    ${partial ? '<p class="cl-comparison-note">Переход к отклику рассчитан по дням с известным числом просмотров.</p>' : ""}
-    ${times.length ? `<h3 class="cl-subtitle">Время переходов</h3><dl class="cl-reliability">${descriptionItems(times.map((key) => [metricInfo[key][0], metricValue(vacancy.actual_metrics[key], metricInfo[key][1])]))}</dl>` : ""}
-    ${rejects.length ? `<h3 class="cl-subtitle">Отказы и отозванные отклики</h3><dl class="cl-reliability">${descriptionItems(rejects.map(([key, label]) => [label, count(funnel[key])]))}</dl>` : ""}
   </section>`;
 }
 
@@ -758,15 +764,42 @@ function actionSourceMarkup(vacancy) {
   return `<h3 class="cl-subtitle">${vacancy.status === "open" ? "Источник первого действия" : "Урок из публикации"}</h3>
     ${vacancy.status === "open" ? "" : `<p>${escape(refinement.text)}</p>`}
     <div class="cl-quote">${quoteMarkup(refinement.quote, quoteSource(refinement.source, vacancy))}</div>
-    <button class="cl-row-brief-toggle" type="button" data-show-description>Показать фрагмент в описании</button>`;
+    ${descriptionQuoteLink(refinement.quote)}`;
+}
+
+function descriptionQuoteLink(quote) {
+  return `<button class="cl-row-brief-toggle" type="button" data-show-description="${escape(quote)}">Показать фрагмент в описании</button>`;
+}
+
+function experienceHighlight(vacancy) {
+  const years = vacancy.quality?.explicit_experience?.minimum_years;
+  if (vacancy.status !== "open" || !hasSignal(vacancy) || vacancy.problem_category !== "attraction" ||
+      vacancy.grade !== "junior" || vacancy.responsibility !== "employer" || !vacancy.next_action ||
+      vacancy.next_action !== vacancy.employer_action || !Number.isInteger(years) || years < 3) return;
+  const phrase = new RegExp(`(?:опыт|стаж)\\s+от\\s+${years}\\s+лет\\s+обязателен`, "iu");
+  const quote = vacancy.description?.match(/[^.!?\r\n]+[.!?]?/gu)?.map((sentence) => sentence.trim())
+    .find((sentence) => phrase.test(sentence));
+  if (quote) return { quote, text: "В объявлении указан обязательный коммерческий опыт для уровня junior." };
+}
+
+function requirementSourceMarkup(vacancy) {
+  const requirement = experienceHighlight(vacancy);
+  if (!requirement) return "";
+  return `<div class="cl-action-source cl-action-source--inline">
+    ${quoteMarkup(requirement.quote, "Требование в описании вакансии")}
+    ${descriptionQuoteLink(requirement.quote)}
+  </div>`;
 }
 
 function descriptionHighlights(vacancy) {
-  const observations = currentInsight(vacancy)?.observations;
   const original = vacancy.description;
-  if (!Array.isArray(observations) || typeof original !== "string") return [];
-  const ranges = observations.filter((item) => item?.highlight === true && item.source === vacancy.vacancy_id &&
-    typeof item.text === "string" && item.text.trim() && typeof item.quote === "string" && item.quote.trim())
+  if (typeof original !== "string") return [];
+  const observations = currentInsight(vacancy)?.observations;
+  const cited = Array.isArray(observations) ? observations.filter((item) => item?.highlight === true && item.source === vacancy.vacancy_id &&
+    typeof item.text === "string" && item.text.trim() && typeof item.quote === "string" && item.quote.trim()) : [];
+  const requirement = experienceHighlight(vacancy);
+  if (requirement && !cited.some(({ quote }) => quote === requirement.quote)) cited.push(requirement);
+  const ranges = cited
     .map(({ text, quote }) => ({ text, quote, start: original.indexOf(quote) })).filter(({ start }) => start !== -1);
   ranges.sort((a, b) => a.start - b.start || b.quote.length - a.quote.length);
   const nonOverlapping = [];
@@ -826,8 +859,8 @@ function backLink(category) {
   return `<a class="cl-back-link" href="${escape(routeHash(category))}"><span aria-hidden="true">←</span> К вакансиям</a>`;
 }
 
-function disclosure(label, content, className = "") {
-  return `<details class="cl-disclosure${className ? ` ${className}` : ""}"><summary>${label}</summary><div class="cl-disclosure__content">${content}</div></details>`;
+function disclosure(label, content, className = "", open = false) {
+  return `<details class="cl-disclosure${className ? ` ${className}` : ""}"${open ? " open" : ""}><summary>${label}</summary><div class="cl-disclosure__content">${content}</div></details>`;
 }
 
 function impactMarkup(vacancy, historical) {
@@ -900,7 +933,7 @@ function renderDetails(vacancy, category) {
   const checks = checksMarkup(vacancy, historical);
   const response = firstActionMetrics(vacancy);
   const secondary = secondaryMarkup(vacancy);
-  const severity = vacancy.diagnostic_status === "insufficient" ? "Мало данных для оценки" : confidences[vacancy.severity] ?? "Проблем не выявлено";
+  const severity = vacancy.diagnostic_status === "insufficient" ? statusLabels.insufficient : confidences[vacancy.severity] ?? "Проблем не выявлено";
   return `<div class="cl-details">
     <div class="cl-detail-intro">
       ${backLink(category)}
@@ -912,12 +945,13 @@ function renderDetails(vacancy, category) {
       <div class="cl-conclusion__body">
         <h2 class="cl-section-title" id="conclusion-label">${historical ? "Разбор результата" : "Краткий вывод"}</h2>
         ${briefMarkup(vacancy)}
+        ${requirementSourceMarkup(vacancy)}
       </div>
       ${focusMetricsMarkup(vacancy)}
     </section>
     ${queueMarkup(vacancy)}
     <div class="cl-disclosures">
-      ${disclosure("Метрики и воронка", `<div class="cl-detail-comparisons">${evidenceMarkup(vacancy)}${funnelMarkup(vacancy)}</div>`)}
+      ${disclosure("Метрики и воронка", `<div class="cl-detail-comparisons">${funnelMarkup(vacancy)}${evidenceMarkup(vacancy)}</div>`, "cl-metrics-funnel", true)}
       ${response ? disclosure("Как обрабатывались отклики", response) : ""}
       ${disclosure("Описание вакансии", descriptionMarkup(vacancy), "cl-description")}
       ${disclosure("Отзывы и гипотезы", `<section class="cl-card cl-details-card" id="feedback" aria-labelledby="feedback-label">${feedbackMarkup(vacancy)}</section>`)}
@@ -983,7 +1017,7 @@ async function loadDashboard() {
       throw new Error("Неверный формат среза");
     }
     snapshot.vacancies.sort((a, b) => (b.priority_score ?? -1) - (a.priority_score ?? -1) || a.vacancy_id.localeCompare(b.vacancy_id));
-    dashboard = snapshot;
+    dashboard = { ...snapshot, vacancies: snapshot.vacancies.map(vacancyDisplayCopy) };
     sliceInfo.innerHTML = `<strong>${escape(dashboard.company)}</strong><small>Срез на ${dateMarkup(dashboard.as_of)}</small>`;
     sliceInfo.hidden = false;
     renderRoute();
@@ -1065,11 +1099,9 @@ main.addEventListener("click", (event) => {
     return;
   }
   if (button?.hasAttribute("data-show-description")) {
-    const vacancy = findVacancy(activeRoute?.id);
     const target = main.querySelector(".cl-description");
     target.open = true;
-    const quote = vacancy ? actionRefinement(vacancy)?.quote : null;
-    const marked = [...target.querySelectorAll("mark")].find((element) => element.textContent === quote);
+    const marked = [...target.querySelectorAll("mark")].find((element) => element.textContent === button.dataset.showDescription);
     const focus = marked ?? target.querySelector("summary");
     focus.focus({ preventScroll: true });
     focus.scrollIntoView({ block: "center" });
@@ -1083,15 +1115,26 @@ main.addEventListener("click", (event) => {
     return;
   }
   const control = event.target.closest("[data-state], [data-chart-state], [data-category]");
-  if (!control) return;
+  if (control) applyCompanyFilter(control);
+});
+
+main.addEventListener("keydown", (event) => {
+  if (!event.target.matches("[data-chart-state]") || !["Enter", " "].includes(event.key)) return;
+  event.preventDefault();
+  if (!event.repeat) applyCompanyFilter(event.target);
+});
+
+function applyCompanyFilter(control) {
   const chosen = control.dataset.state || control.dataset.chartState || control.dataset.category;
   if (!Object.hasOwn(companyStates, chosen) && !Object.hasOwn(categories, chosen)) return;
   const category = chosen === activeRoute?.category ? "all" : chosen;
   history.replaceState(null, "", routeHash(category));
   renderRoute();
-  const focusTarget = main.querySelector(`button[data-state="${chosen}"], .cl-issue-filter[data-category="${chosen}"]`) ?? main.querySelector("#company-title");
-  focusTarget?.focus({ preventScroll: true });
-});
+  const focusTarget = control.hasAttribute("data-chart-state")
+    ? main.querySelector(`[data-chart-state="${chosen}"]`)
+    : main.querySelector(`button[data-state="${chosen}"], .cl-issue-filter[data-category="${chosen}"]`);
+  (focusTarget ?? main.querySelector("#company-title"))?.focus({ preventScroll: true });
+}
 
 loadDashboard();
 loadInsights();
