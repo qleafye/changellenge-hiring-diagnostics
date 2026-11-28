@@ -1,6 +1,7 @@
 """Exercise the packaged release in Chrome. Requires playwright and installed Chrome."""
 import argparse
 import json
+import re
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -10,6 +11,8 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+GRADE_LABELS = {"intern": "Стажёр", "junior": "Младший", "middle": "Средний", "senior": "Старший"}
+SEVERITY_LABELS = {"high": "Высокая", "medium": "Средняя", "low": "Низкая"}
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -17,39 +20,123 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def check_brief(brief, vacancy):
+def check_brief(brief, vacancy, insight=None):
     expect(brief.locator(".cl-brief__problem")).to_have_text(vacancy["short_problem"])
     if vacancy.get("cause_with_evidence"):
-        expect(brief).to_contain_text(vacancy["cause_with_evidence"])
-    for key, label in (("employer_action", "Что можете сделать вы"),
-                       ("platform_action", "Что проверить платформе")):
-        term = brief.get_by_text(label, exact=True)
-        if vacancy.get(key) and (key != "platform_action" or vacancy["responsibility"] != "employer"):
-            expect(term).to_be_visible()
-            expect(term.locator("+ dd")).to_have_text(vacancy[key])
-        else:
-            expect(term).to_have_count(0)
-    assert brief.locator("dd").evaluate_all("nodes => nodes.every(el => el.textContent.trim())")
+        expect(brief.locator(".cl-brief__explanation")).to_contain_text(vacancy["cause_with_evidence"])
+    if vacancy["primary_metric"] == "screening_quality_gap" and vacancy["confidence_level"] == "low":
+        expect(brief.locator(".cl-brief__explanation")).to_contain_text(re.compile("(низкая уверенность|уверенность[^.]+низкая)", re.I))
+    action = brief.locator(".cl-brief__notes dd")
+    if vacancy["status"] == "open" and vacancy.get("next_action"):
+        refinement = (insight or {}).get("employer_action_refinement") or {}
+        expect(action).to_have_count(1)
+        expect(action).to_have_text(refinement.get("text") or vacancy["next_action"])
+        if vacancy.get("platform_action") == vacancy["next_action"]:
+            expect(brief.locator("dt")).to_have_text("Первое действие площадки")
+        elif vacancy.get("employer_action") == vacancy["next_action"]:
+            expect(brief.locator("dt")).to_have_text("Первое действие работодателя")
+    else:
+        expect(action).to_have_count(0)
+
+
+def check_description(page, vacancy, insight=None):
+    disclosure = page.locator(".cl-description")
+    original = disclosure.locator(".cl-description__original")
+    expect(disclosure).not_to_have_attribute("open", "")
+    expect(original).to_be_hidden()
+    disclosure.locator("summary").click()
+    expect(original).to_be_visible()
+    source = vacancy["description"]
+    expect(disclosure.get_by_role("heading", name=vacancy["role"], exact=True)).to_be_visible()
+    expect(disclosure.get_by_text("Вилка зарплаты", exact=True)).to_be_visible()
+    expect(disclosure.get_by_text("Формат работы", exact=True)).to_be_visible()
+    highlights = {item["quote"]: item["text"] for item in (insight or {}).get("observations", [])
+                  if item.get("highlight") is True and item["source"] == vacancy["vacancy_id"]}
+    marked = original.locator("mark")
+    expect(marked).to_have_count(len(highlights))
+    assert set(marked.all_text_contents()) == highlights.keys()
+    notes = disclosure.locator(".cl-description__notes")
+    if highlights:
+        expect(notes).to_be_visible()
+        for fragment in marked.all():
+            note_id = fragment.get_attribute("aria-describedby")
+            expect(notes.locator(f'#{note_id}')).to_have_text(highlights[fragment.text_content()])
+    else:
+        expect(notes).to_be_hidden()
+    assert original.text_content() == source, vacancy["vacancy_id"]
+    page.evaluate("navigator.clipboard.writeText('До копирования')")
+    disclosure.get_by_role("button", name="Скопировать описание").click()
+    expect(disclosure.get_by_role("status")).to_have_text("Описание скопировано.")
+    assert page.evaluate("navigator.clipboard.readText()") == source, vacancy["vacancy_id"]
+    disclosure.locator("summary").click()
+
+
+def format_value(page, value, unit="number"):
+    return page.evaluate(
+        "([value, unit]) => value === null ? 'Нет данных' : "
+        "new Intl.NumberFormat('ru-RU', {style: unit === 'percent' ? 'percent' : 'decimal', maximumFractionDigits: 1}).format(Number(value))",
+        [None if value is None else str(value), unit],
+    )
+
+
+def check_focused_metrics(page, vacancy):
+    severity = page.locator(".cl-detail-severity")
+    expect(severity.locator("dt")).to_have_text("Критичность проблемы")
+    expected = SEVERITY_LABELS.get(vacancy["severity"], "Проблем не выявлено")
+    if vacancy["diagnostic_status"] == "insufficient":
+        expected = "Мало данных для оценки"
+    expect(severity.locator("dd")).to_have_text(expected)
+    expect(page.locator(".cl-detail-intro__meta")).to_contain_text(GRADE_LABELS[vacancy["grade"]])
+    panel = page.locator(".cl-focus-metrics")
+    expect(panel.get_by_role("heading", name="Ключевые метрики")).to_be_visible()
+    assert 4 <= panel.locator("[data-focus-metric]").count() <= 6
+    if vacancy["primary_metric"]:
+        expect(panel.locator("[data-focus-metric]").first).to_have_attribute("data-focus-metric", vacancy["primary_metric"])
+        expect(panel.locator("[data-focus-metric]").first.locator("small")).to_be_visible()
+    if vacancy["diagnostic_status"] == "insufficient":
+        expect(panel.locator('[data-focus-metric="observed_views"] strong')).to_have_text("0")
+        expect(panel.locator('[data-focus-metric="views"] strong')).to_have_text("Нет данных")
 
 
 def check_funnel(page, vacancy):
     disclosure = page.locator(".cl-disclosures > details").first
     expect(disclosure).not_to_have_attribute("open", "")
-    disclosure.locator("summary").click()
+    disclosure.locator(":scope > summary").click()
     names = ["Показы", "Просмотры", "Отклики", "Приглашения", "Интервью", "Офферы", "Наймы"]
     rows = disclosure.locator("[data-stage]")
     expect(rows).to_have_count(len(names))
     for row, name in zip(rows.all(), names):
         expect(row.locator(".cl-funnel-row__stage")).to_contain_text(name)
-    views = disclosure.locator("[data-stage=views]")
-    ctr = vacancy["actual_metrics"].get("linked_ctr")
-    rendered_rate = page.evaluate(
-        "value => value === null ? 'Нет данных' : "
-        "new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1}).format(value)",
-        ctr,
-    )
-    expect(views.locator(".cl-funnel-row__rate")).to_contain_text(rendered_rate)
-    expect(disclosure.get_by_text("Просмотры по прямым ссылкам входят", exact=False)).to_be_visible()
+    expect(rows.locator(".cl-funnel-row__rate")).to_have_count(0)
+    expect(disclosure.get_by_text(f"Накопленные числа за {vacancy['age_days']} дн.", exact=False)).to_be_visible()
+    aligned = vacancy["quality"].get("view_sources_aligned") is not False
+    coverage = "Просмотры по прямым ссылкам входят"
+    if not aligned:
+        coverage = "Связанные просмотры пока не измерены" if vacancy["funnel"]["linked_views"] is None else "учтены за разные дни"
+    expect(disclosure.get_by_text(coverage, exact=False)).to_be_visible()
+    expect(disclosure.get_by_text("Возможность показа возникает", exact=False)).to_be_visible()
+    transitions = vacancy["funnel_transitions"]
+    expect(disclosure.locator("[data-transition]")).to_have_count(len(transitions))
+    for name, details in transitions.items():
+        transition = disclosure.locator(f"[data-transition={name}]")
+        expect(transition.locator(".cl-transition__value")).to_have_text(format_value(page, details["value"], "percent"))
+        if details["numerator"] is not None and details["denominator"] is not None:
+            basis = f"{format_value(page, details['numerator'])} из {format_value(page, details['denominator'])}"
+            expect(transition.locator(".cl-transition__basis")).to_have_text(basis)
+        expect(transition.get_by_text(details["definition"], exact=True)).to_be_visible()
+        dates = transition.locator("time")
+        expect(dates.first).to_have_attribute("datetime", details["period_start"])
+        expect(dates.last).to_have_attribute("datetime", details["period_end"])
+    cohorts = disclosure.locator(".cl-cohort-details")
+    expect(cohorts).not_to_have_attribute("open", "")
+    cohorts.locator("summary").click()
+    expect(cohorts.locator(".cl-metric-card")).to_have_count(4)
+    if vacancy["vacancy_id"] == "v0001":
+        expect(disclosure.locator('[data-transition="invite_to_interview"] .cl-transition__basis')).to_have_text("8 из 11")
+        cohort = cohorts.get_by_role("article").filter(has_text="Конверсия от приглашений к интервью за 21 день")
+        expect(cohort.get_by_text("5 из 5 приглашений с полным периодом наблюдения", exact=True)).to_be_visible()
+        expect(cohort.get_by_text("Окно наблюдения 21 дн.", exact=False)).to_be_visible()
+    cohorts.locator("summary").click()
     if vacancy["funnel"].get("impressions") is None:
         expect(disclosure.locator("[data-stage=impressions]")).to_contain_text("Нет данных")
 
@@ -79,7 +166,7 @@ def check_examples(page, vacancy):
             role = "Смежный профиль" + (" · " + example["adjacent_specialization"] if example.get("adjacent_specialization") else "")
         expect(card.get_by_role("heading", name=role, exact=True)).to_be_visible()
         expect(card.get_by_text(example["observed_status"], exact=True)).to_be_visible()
-        expect(card.get_by_text(example["grade"].capitalize(), exact=True)).to_be_visible()
+        expect(card.get_by_text(GRADE_LABELS[example["grade"]], exact=True)).to_be_visible()
         expect(card.get_by_text("Опыт", exact=True).locator("+ dd")).to_contain_text(f"{example['experience_years']} ")
         if example.get("expected_salary") is not None:
             salary = page.evaluate("n => new Intl.NumberFormat('ru-RU').format(n)", example["expected_salary"])
@@ -100,6 +187,218 @@ def check_examples(page, vacancy):
             expect(resume.locator("p")).to_be_hidden()
 
 
+def reopen(page, url):
+    page.goto(url)
+    page.reload()
+
+
+def check_checks(page, vacancy):
+    checks = page.locator(".cl-checks")
+    open_vacancy = vacancy["status"] == "open"
+    cases = (
+        ("theoretical_gap", "Разница с ориентиром"),
+        ("projected_effect_7d", "Разница за 7 дней по тому же сценарию"),
+        ("action_effect", "Измеренный эффект действия"),
+    )
+    if checks.count():
+        expect(checks).not_to_have_attribute("open", "")
+        for _, label in cases:
+            expect(checks.get_by_role("heading", name=label, exact=True)).to_have_count(0)
+        checks.locator("summary").click()
+    for field, label in cases:
+        target = page.get_by_role("heading", name=label, exact=True)
+        if vacancy.get(field) is not None and (field == "theoretical_gap" or open_vacancy):
+            expect(checks.locator(".cl-conclusion__impact").get_by_role("heading", name=label, exact=True)).to_be_visible()
+        else:
+            expect(target).to_have_count(0)
+    if open_vacancy and vacancy.get("projected_effect_7d") is not None:
+        expect(checks.locator(".cl-impact-value").filter(has_text=re.compile(r"^(Около|Меньше одного)"))).to_be_visible()
+    if open_vacancy and vacancy.get("success_metric"):
+        expect(checks.get_by_text("Что измерить после изменения", exact=True)).to_be_visible()
+    if vacancy.get("candidates_needing_attention") is not None and vacancy["primary_metric"] in {"median_hours_to_first_action", "share_unprocessed_7d"}:
+        expect(page.locator(".cl-queue-state__value")).to_have_text(str(vacancy["candidates_needing_attention"]))
+    else:
+        expect(page.locator(".cl-queue-state")).to_have_count(0)
+
+
+def check_provenance(page, insight):
+    source = page.locator(".cl-action-source")
+    refinement = (insight or {}).get("employer_action_refinement")
+    if not refinement:
+        expect(source.locator("blockquote")).to_have_count(0)
+        return
+    details = page.locator(".cl-disclosures > details").filter(has=source)
+    expect(details).not_to_have_attribute("open", "")
+    details.locator("summary").click()
+    expect(source.locator("blockquote")).to_have_text(f'«{refinement["quote"]}»')
+    expect(source.locator("figcaption")).to_have_text("Текст этой вакансии")
+    source.get_by_role("button", name="Показать фрагмент в описании").click()
+    marked = page.locator(".cl-description mark").filter(has_text=refinement["quote"])
+    expect(marked).to_be_focused()
+
+
+def check_company_charts(page, payload, screenshots):
+    vacancies = payload["vacancies"]
+    active = [row for row in vacancies if row["status"] == "open"]
+    card = page.locator(".cl-company")
+    expect(card.locator(".cl-company__total strong")).to_have_text(str(len(vacancies)))
+    assert 250 <= card.bounding_box()["height"] <= 320
+    card.screenshot(path=screenshots / "company-overview.png")
+    states = card.locator("[data-state]").evaluate_all("items => items.map(x => x.dataset.state)")
+    distribution = dict.fromkeys(states, 0)
+    for row in vacancies:
+        distribution[row["diagnostic_status"] if row["status"] == "open" else "completed"] += 1
+    assert sum(distribution.values()) == len(vacancies)
+    for state, expected in distribution.items():
+        button = card.locator(f'[data-state="{state}"]')
+        expect(button.locator("b")).to_have_text(str(expected))
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        matches = [row for row in vacancies if (row["diagnostic_status"] if row["status"] == "open" else "completed") == state]
+        found = page.locator("#vacancy-results [data-vacancy]").evaluate_all("rows => rows.map(x => x.dataset.vacancy)")
+        assert set(found) == {row["vacancy_id"] for row in matches}
+        if matches:
+            link = page.locator("#vacancy-results [data-vacancy]").first
+            link.click()
+            page.go_back()
+            expect(button).to_have_attribute("aria-pressed", "true")
+        page.locator(".cl-clear-filter").click()
+    arc = card.locator("svg [data-chart-state]").first
+    first_state = arc.get_attribute("data-chart-state")
+    arc.evaluate("""path => {
+        const point = path.getPointAtLength(path.getTotalLength() / 2);
+        const hit = new DOMPoint(point.x, point.y).matrixTransform(path.getScreenCTM());
+        document.elementFromPoint(hit.x, hit.y).dispatchEvent(new MouseEvent('click', {bubbles:true}));
+    }""")
+    expect(card.locator(f'[data-state="{first_state}"]')).to_have_attribute("aria-pressed", "true")
+    page.locator(".cl-clear-filter").click()
+    previous_count = len(active) + 1
+    for key in card.locator("[data-category]").evaluate_all("items => items.map(x => x.dataset.category)"):
+        button = card.locator(f'[data-category="{key}"]')
+        matches = [row for row in active if row["diagnostic_status"] in {"problem", "attention"} and
+                   key in row.get("problem_categories", [row["problem_category"]])]
+        assert len(matches) <= previous_count
+        previous_count = len(matches)
+        expect(button.locator("b")).to_have_text(str(len(matches)))
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        ids = page.locator("#vacancy-results [data-vacancy]").evaluate_all("rows => rows.map(x => x.dataset.vacancy)")
+        assert set(ids) == {row["vacancy_id"] for row in matches}
+        if matches:
+            link = page.locator("#vacancy-results [data-vacancy]").first
+            link.click()
+            page.go_back()
+            expect(link).to_be_focused()
+        page.locator(".cl-clear-filter").click()
+
+
+def check_lifecycle_states(page, url, payload, vacancies):
+    views = (
+        ([], "В портфеле пока нет вакансий"),
+        ([vacancies["v0001"], vacancies["v0013"]], "Активных проблем нет"),
+        ([vacancies["v0017"], vacancies["v0013"]], "Пока мало данных для вывода"),
+        ([vacancies["v0013"], vacancies["v0018"]], "Открытых вакансий нет"),
+    )
+    for rows, state in views:
+        page.route("**/public/dashboard.json", lambda route: route.fulfill(json={**payload, "vacancies": rows}))
+        reopen(page, url)
+        expect(page.locator(".cl-priority").get_by_role("heading", name=state, exact=True)).to_be_visible()
+        expect(page.locator(".cl-priority a")).to_have_count(0)
+        history = page.locator(".cl-history")
+        expect(history.locator(".cl-history__count")).to_have_text(str(sum(v["status"] != "open" for v in rows)))
+        page.unroute("**/public/dashboard.json")
+
+
+def check_company_category_overlap(page, url, payload, vacancies):
+    first = {**vacancies["v0012"], "problem_categories": ["profile", "process", "profile"]}
+    second = {**vacancies["v0011"], "problem_categories": ["process"]}
+    closed = {**first, "vacancy_id": "example-closed", "status": "closed"}
+    page.route("**/public/dashboard.json", lambda route: route.fulfill(json={**payload, "vacancies": [first, second, closed]}))
+    reopen(page, url)
+    company = page.locator(".cl-company")
+    expect(company.locator(".cl-company__total strong")).to_have_text("3")
+    expect(company.locator("[data-category=process] b")).to_have_text("2")
+    expect(company.locator("[data-category=profile] b")).to_have_text("1")
+    expect(company.locator("[data-state=completed] b")).to_have_text("1")
+    company.locator("[data-category=profile]").click()
+    expect(page.locator("#vacancy-results [data-vacancy]")).to_have_count(1)
+    company.locator("[data-category=process]").click()
+    expect(page.locator("#vacancy-results [data-vacancy]")).to_have_count(2)
+    page.unroute("**/public/dashboard.json")
+
+
+def check_insight_fallback(page, url, vacancy, insight):
+    key = vacancy["vacancy_id"]
+    variants = [None]
+    if insight:
+        variants.extend([
+            {**insight, "input_hash": "previous-snapshot"},
+            {**insight, "action": "Предшествующее действие"},
+            {**insight, "responsibility": "platform"},
+            {**insight, "observations": [{**insight["observations"][0], "quote": "Вымышленный фрагмент"}],
+             "employer_action_refinement": {**insight["employer_action_refinement"], "quote": "Вымышленный фрагмент"}},
+            {**insight, "observations": [{**insight["observations"][0], "source": "peer-v9999"}],
+             "employer_action_refinement": {**insight["employer_action_refinement"], "source": "peer-v9999"}},
+        ])
+    for variant in variants:
+        def substitute(route):
+            if variant is None:
+                route.fulfill(status=404, body="")
+            else:
+                route.fulfill(json={key: variant})
+
+        page.route("**/public/insights.json", substitute)
+        with page.expect_response("**/public/insights.json"):
+            reopen(page, url + f"#vacancy/{key}")
+        check_brief(page.locator(".cl-conclusion .cl-brief"), vacancy)
+        expect(page.locator(".cl-description mark")).to_have_count(0)
+        expect(page.locator(".cl-description__notes")).to_be_hidden()
+        expect(page.locator(".cl-action-source blockquote")).to_have_count(0)
+        expect(page.locator(".cl-description__original")).to_have_text(vacancy["description"])
+        page.unroute("**/public/insights.json")
+
+
+def check_delayed_insight(page, url, vacancy, insight):
+    if not insight:
+        return
+    key = vacancy["vacancy_id"]
+    pending = []
+    page.route("**/public/insights.json", lambda route: pending.append(route))
+    page.goto(url + f"?case=delayed#vacancy/{key}", wait_until="domcontentloaded")
+    description = page.locator(".cl-description")
+    description.locator("summary").click()
+    check_brief(page.locator(".cl-conclusion .cl-brief"), vacancy)
+    expect(description.locator("mark")).to_have_count(0)
+    pending[0].fulfill(json={key: insight})
+    expect(description.locator("mark")).to_have_text(insight["employer_action_refinement"]["quote"])
+    expect(description.locator(".cl-description__notes")).to_contain_text(insight["observations"][0]["text"])
+    expect(description).to_have_attribute("open", "")
+    expect(description.locator("summary")).to_be_focused()
+    assert description.locator(".cl-description__original").text_content() == vacancy["description"]
+    check_brief(page.locator(".cl-conclusion .cl-brief"), vacancy, insight)
+    page.unroute("**/public/insights.json")
+
+
+def check_clipboard_fallback(page, url, vacancy):
+    reopen(page, url + f'#vacancy/{vacancy["vacancy_id"]}')
+    description = page.locator(".cl-description")
+    description.locator("summary").click()
+    page.evaluate("""async () => {
+        await navigator.clipboard.writeText('Начальное значение');
+        navigator.clipboard.writeText = () => Promise.reject(new Error('Unavailable'));
+    }""")
+    button = description.locator("[data-copy-description]")
+    button.click()
+    expect(description.get_by_role("status")).to_have_text("Описание скопировано.")
+    expect(button).to_be_focused()
+    assert page.evaluate("navigator.clipboard.readText()") == vacancy["description"]
+    page.evaluate("document.execCommand = () => false")
+    button.click()
+    expect(description.get_by_role("status")).to_have_text(
+        "Не удалось скопировать. Выделите текст описания и скопируйте его вручную.")
+    expect(button).to_be_focused()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", type=Path, default=ROOT / ".qa")
@@ -107,65 +406,87 @@ def main():
     args.screenshots.mkdir(parents=True, exist_ok=True)
     site = ROOT / "dist"
     payload = json.loads((site / "public/dashboard.json").read_text(encoding="utf-8"))
+    insight_path = site / "public/insights.json"
+    insights = json.loads(insight_path.read_text(encoding="utf-8")) if insight_path.exists() else {}
     vacancies = {vacancy["vacancy_id"]: vacancy for vacancy in payload["vacancies"]}
+    active = [vacancy for vacancy in vacancies.values() if vacancy["status"] == "open"]
+    archived = [vacancy for vacancy in vacancies.values() if vacancy["status"] != "open"]
     http = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(site)))
     threading.Thread(target=http.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{http.server_port}/"
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(channel="chrome")
-            page = browser.new_page(viewport={"width": 1440, "height": 960}, locale="ru-RU")
+            context = browser.new_context(locale="ru-RU", permissions=["clipboard-read", "clipboard-write"])
+            page = context.new_page()
             errors = []
             page.on("pageerror", lambda exc: errors.append(str(exc)))
             page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             page.goto(url)
-            links = page.locator(".cl-table-link")
-            expect(links).to_have_count(len(vacancies))
+            links = page.locator("#vacancy-results > .cl-vacancy-table-wrap .cl-table-link")
+            history = page.locator(".cl-history")
+            expect(links).to_have_count(len(active))
+            expect(history).not_to_have_attribute("open", "")
+            expect(history.locator(".cl-table-link")).to_have_count(len(archived))
             assert page.locator(".cl-shell-logo img").evaluate("img => img.complete && img.naturalWidth > 0")
-            for width in (1440, 1101, 1099, 701, 699, 390, 320):
-                page.set_viewport_size({"width": width, "height": 920})
+            expect(page.locator(".cl-overview > h1 + .cl-priority")).to_be_visible()
+            expect(page.locator(".cl-company__total strong")).to_have_text(str(len(vacancies)))
+            expect(page.locator(".cl-score")).to_have_count(0)
+            sizes = ((1440, 900), (1280, 800), (1101, 920), (1099, 920), (768, 1024),
+                     (701, 920), (699, 920), (390, 844), (320, 667))
+            priority = page.locator(".cl-priority a")
+            spotlight_id = priority.get_attribute("href").removeprefix("#vacancy/")
+            spotlight = vacancies[spotlight_id]
+            assert spotlight["status"] == "open" and spotlight["diagnostic_status"] in {"problem", "attention"}
+            for width, height in sizes:
+                page.set_viewport_size({"width": width, "height": height})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
                 page.evaluate("window.scrollTo(0, 0)")
-                if width in (1440, 390):
+                check_brief(page.locator(".cl-priority .cl-brief"), spotlight, insights.get(spotlight_id))
+                assert priority.bounding_box()["y"] + priority.bounding_box()["height"] <= height, width
+                if width in (1440, 390, 320):
                     page.screenshot(path=args.screenshots / f"overview-{width}.png")
-                priority = page.locator(".cl-priority a")
-                spotlight = next(v for key, v in vacancies.items() if f"#vacancy/{key}" in priority.get_attribute("href"))
-                check_brief(page.locator(".cl-priority .cl-brief"), spotlight)
                 priority.click()
                 expect(page.locator(".cl-back-link").first).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
                 if width == 1440:
                     page.screenshot(path=args.screenshots / "detail.png")
                 page.go_back()
-                expect(links).to_have_count(len(vacancies))
-            page.set_viewport_size({"width": 1280, "height": 900})
-            for button in page.locator(".cl-filter").all():
-                button.click()
-                expect(button).to_have_attribute("aria-pressed", "true")
-                if links.count():
-                    filtered = links.count()
-                    links.first.click()
-                    page.go_back()
-                    expect(links).to_have_count(filtered)
-            page.goto(url)
-            expect(links).to_have_count(len(vacancies))
-            for width in (1440, 390):
-                page.set_viewport_size({"width": width, "height": 920})
+                expect(links).to_have_count(len(active))
+            page.set_viewport_size({"width": 1280, "height": 800})
+            check_company_charts(page, payload, args.screenshots)
+            if history.get_attribute("open") is None:
+                history.locator("summary").first.click()
+            removed_row = history.locator('[data-vacancy="v0018"]')
+            expect(removed_row.locator("xpath=../..")).to_contain_text("Снята")
+            removed_row.click()
+            expect(page.get_by_text("Снята", exact=True)).to_be_visible()
+            page.locator(".cl-back-link").click()
+            expect(history).to_have_attribute("open", "")
+            expect(removed_row).to_be_focused()
+            for width, height in ((1440, 900), (390, 844)):
+                page.set_viewport_size({"width": width, "height": height})
                 for vacancy_id, vacancy in vacancies.items():
+                    insight = insights.get(vacancy_id)
                     page.goto(url)
+                    expect(links).to_have_count(len(active))
+                    if vacancy["status"] != "open" and history.get_attribute("open") is None:
+                        history.locator("summary").first.click()
                     row = page.locator("tbody").filter(has=page.locator(f'[data-vacancy="{vacancy_id}"]'))
                     toggle = row.locator("[data-toggle-brief]")
                     toggle.click()
                     expect(toggle).to_have_attribute("aria-expanded", "true")
-                    check_brief(row.locator(".cl-brief"), vacancy)
+                    check_brief(row.locator(".cl-brief"), vacancy, insight)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, vacancy_id)
                     toggle.click()
                     expect(toggle).to_have_attribute("aria-expanded", "false")
-                    page.goto(url + f"#vacancy/{vacancy_id}")
-                    expect(page.locator(".cl-back-link").first).to_be_visible()
+                    row.locator(".cl-table-link").click()
                     expect(page.locator("h1")).to_have_text(vacancy["role"])
-                    check_brief(page.locator(".cl-conclusion .cl-brief"), vacancy)
+                    check_brief(page.locator(".cl-conclusion .cl-brief"), vacancy, insight)
+                    check_focused_metrics(page, vacancy)
                     check_funnel(page, vacancy)
+                    check_description(page, vacancy, insight)
+                    check_provenance(page, insight)
                     feedback = page.locator("details").filter(has=page.locator("#feedback-label")).first
                     expect(feedback).not_to_have_attribute("open", "")
                     feedback.locator("summary").first.click()
@@ -176,56 +497,49 @@ def main():
                     if stats["review_count"] == 0:
                         expect(feedback.get_by_text("По отзывам пока нельзя судить об опыте кандидатов.")).to_be_visible()
                     check_examples(page, vacancy)
-                    for data, label in (
-                        ("theoretical_gap", "Разница с ориентиром"),
-                        ("projected_effect_7d", "Разница за 7 дней по тому же сценарию"),
-                        ("candidates_needing_attention", "Кандидаты без решения в кабинете 7 дней и дольше"),
-                    ):
-                        heading = page.get_by_role("heading", name=label, exact=True)
-                        if vacancy.get(data) is not None and (data == "theoretical_gap" or vacancy["status"] == "open"):
-                            expect(heading).to_be_visible()
-                        else:
-                            expect(heading).to_have_count(0)
-                    if vacancy.get("projected_effect_7d") is not None:
-                        expect(page.locator(".cl-impact-value").filter(has_text="Около")).to_be_visible()
-                    if vacancy["status"] != "open" or vacancy.get("action_effect") is None:
-                        expect(page.get_by_text("Измеренный эффект действия", exact=True)).to_have_count(0)
+                    check_checks(page, vacancy)
+                    visible = page.locator("main").inner_text()
+                    assert not re.search(r"\b(?:review-\d+|(?:peer-)?v\d{4})\b", visible), vacancy_id
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, vacancy_id)
+                    if vacancy_id == "v0012":
+                        description = page.locator(".cl-description")
+                        if description.get_attribute("open") is None:
+                            description.locator("summary").click()
+                        description.screenshot(path=args.screenshots / f"description-{width}.png")
                     if vacancy_id == "v0017":
                         page.locator(".cl-applicant-examples > summary").scroll_into_view_if_needed()
                         page.screenshot(path=args.screenshots / f"applicant-examples-{width}.png")
                     page.reload()
                     expect(page.locator(".cl-back-link").first).to_be_visible()
-            page.goto(url)
-            page.locator(".cl-priority a").first.click()
-            for section in page.locator(".cl-disclosures > details").all():
-                section.locator("summary").first.click()
-                expect(section).to_have_attribute("open", "")
-            page.route("**/public/insights.json", lambda route: route.fulfill(status=404, body=""))
-            page.reload()
-            expect(page.locator(".cl-back-link").first).to_be_visible()
+            reopen(page, url + "#vacancy/v0011")
+            response = page.locator(".cl-disclosures > details").filter(has=page.locator("#first-action-label"))
+            expect(response).not_to_have_attribute("open", "")
+            response.locator("summary").click()
+            for label, value in (
+                ("Отклики с первым действием в кабинете", "30"),
+                ("Отклики без первого действия", "44"),
+                ("Из них ждут 7 дней и дольше", "34"),
+                ("Доля откликов с первым действием", "40,5 %"),
+            ):
+                expect(response.get_by_text(label, exact=True).locator("+ dd")).to_have_text(value)
+            check_insight_fallback(page, url, vacancies["v0012"], insights.get("v0012"))
+            check_delayed_insight(page, url, vacancies["v0012"], insights.get("v0012"))
+            check_clipboard_fallback(page, url, vacancies["v0012"])
             page.goto(url + "#vacancy/missing")
             expect(page.get_by_role("heading", name="Вакансия не найдена")).to_be_visible()
             page.route("**/public/dashboard.json", lambda route: route.fulfill(status=503, body=""))
-            page.goto(url)
+            reopen(page, url)
             retry = page.get_by_role("button", name="Повторить загрузку")
             expect(retry).to_be_visible()
             page.unroute("**/public/dashboard.json")
             retry.click()
-            expect(links).to_have_count(len(vacancies))
-            empty_vacancy = {**spotlight, "applicant_examples": []}
-            page.route("**/public/dashboard.json", lambda route: route.fulfill(json={**payload, "vacancies": [empty_vacancy]}))
-            page.goto(url + f'#vacancy/{empty_vacancy["vacancy_id"]}')
-            page.reload()
-            check_examples(page, empty_vacancy)
-            page.unroute("**/public/dashboard.json")
-            page.route("**/public/dashboard.json", lambda route: route.fulfill(json={**payload, "vacancies": []}))
-            page.goto(url)
-            page.reload()
-            expect(page.get_by_text("В портфеле пока нет вакансий").first).to_be_visible()
+            expect(links).to_have_count(len(active))
+            check_lifecycle_states(page, url, payload, vacancies)
+            check_company_category_overlap(page, url, payload, vacancies)
             assert not errors, errors
             browser.close()
-            print(f"Verified {len(vacancies)} briefs, funnels and applicant examples at desktop and mobile widths, 7 widths, filters, history and empty states")
+            print(f"Verified {len(vacancies)} cards and original descriptions at desktop and mobile widths, "
+                  f"{len(sizes)} viewports, lifecycle, filters, clipboard, provenance and AI fallback")
     finally:
         http.shutdown()
         http.server_close()

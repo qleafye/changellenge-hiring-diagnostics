@@ -1,4 +1,5 @@
 """Release-level checks against the actual data the employer sees."""
+import csv
 import json
 from pathlib import Path
 
@@ -29,7 +30,10 @@ def test_diagnostic_evidence(vacancies):
         # Missing days of exposure can undercount views; downstream stages still nest.
         assert stages[1:] == sorted(stages[1:], reverse=True)
         assert v["evidence"] and v["recommendation"] and v["headline"]
-        assert 0 <= v["priority_score"] <= 100
+        if v["diagnostic_status"] == "insufficient":
+            assert v["priority_score"] is None
+        elif v["priority_score"] is not None:
+            assert 0 <= v["priority_score"] <= 100
         if v["problem_category"]:
             assert v["success_metric"] and v["benchmark_sample_size"] >= v["benchmark_company_count"] > 0
         for forbidden in ("ground_truth", "true_fit_score", "injected_problems", "candidate_id"):
@@ -63,3 +67,35 @@ def test_comparison_needs_both_texts():
     observation["related_sources"] = [{"source": "peer-1", "quote": ""}]
     with pytest.raises(ValueError):
         verify(packets, result)
+
+def test_original_descriptions_use_the_observed_vacancy(vacancies):
+    packets = json.loads((ROOT / "ai/inputs.json").read_text(encoding="utf-8"))
+    if not (ROOT / "data/vacancies.csv").exists():
+        pytest.skip("Для проверки первичных данных нужен полный срез")
+    with (ROOT / "data/vacancies.csv").open(encoding="utf-8-sig", newline="") as stream:
+        originals = {row["vacancy_id"]: row for row in csv.DictReader(stream) if row["company_id"] == "c01"}
+    assert originals.keys() == packets.keys() == {row["vacancy_id"] for row in vacancies}
+    for row in vacancies:
+        key = row["vacancy_id"]
+        assert row["description"] == originals[key]["description"] == packets[key]["sources"][key]
+        assert row["description"].strip()
+
+
+@pytest.mark.parametrize("change", ["peer", "quote", "archive", "platform", "healthy"])
+def test_action_refinement_requires_the_reviewed_live_context(change):
+    packets = json.loads((ROOT / "ai/inputs.json").read_text(encoding="utf-8"))
+    insights = json.loads((ROOT / "public/insights.json").read_text(encoding="utf-8"))
+    key, row = next((k, v) for k, v in insights.items() if v.get("employer_action_refinement"))
+    context = packets[key]["diagnosis"]
+    if change == "peer":
+        row["observations"][0]["source"] = next(k for k in packets[key]["sources"] if k.startswith("peer-"))
+    elif change == "quote":
+        row["employer_action_refinement"]["quote"] = "Несуществующая цитата"
+    elif change == "archive":
+        context["status"] = "closed"
+    elif change == "platform":
+        row["responsibility"] = context["responsibility"] = "platform"
+    else:
+        context["diagnostic_status"] = "normal"
+    with pytest.raises(ValueError):
+        verify(packets, {key: row})

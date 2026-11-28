@@ -67,6 +67,23 @@ def verify(packets, insights):
                 raise ValueError(f"{key}: зона ответственности изменилась")
             if insight.get("action") != diagnosis["employer_action"]:
                 raise ValueError(f"{key}: действие расходится с возможностями работодателя")
+        observations = insight["observations"]
+        highlights = set()
+        for claim in observations:
+            if claim.get("highlight"):
+                if claim["source"] != key:
+                    raise ValueError(f"{key}: подсветка должна ссылаться на само объявление")
+                highlights.add((claim["source"], claim["quote"]))
+        refinement = insight.get("employer_action_refinement")
+        if refinement is not None:
+            diagnosis = packet["diagnosis"]
+            eligible = (diagnosis["status"] == "open" and diagnosis["diagnostic_status"] in {"problem", "attention"}
+                        and diagnosis["problem_category"] == "profile" and diagnosis["employer_action"]
+                        and diagnosis["responsibility"] not in {"platform", "external"})
+            if (not eligible or not isinstance(refinement, dict)
+                    or not isinstance(refinement.get("text"), str) or not refinement["text"].strip()
+                    or (refinement.get("source"), refinement.get("quote")) not in highlights):
+                raise ValueError(f"{key}: уточнение требует применимого действия и цитаты из объявления")
         for group in ("observations", "themes"):
             for claim in insight[group]:
                 references = [claim, *claim.get("related_sources", [])]

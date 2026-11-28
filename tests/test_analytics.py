@@ -54,6 +54,10 @@ class ObservationTests(unittest.TestCase):
         self.assertAlmostEqual(obs.values["share_unprocessed_7d"], 2 / 3)
         self.assertEqual(obs.values["apply_to_invite"], 0)
         self.assertEqual(obs.values["median_hours_to_first_action"], 0)
+        self.assertEqual(obs.quality["applications_without_action"], 3)
+        self.assertEqual(obs.quality["mature_without_action"], 2)
+        self.assertEqual(obs.quality["first_action_coverage"], 0.25)
+        self.assertEqual(obs.quality["mature_without_timely_decision"], 2)
 
     def test_partial_coverage_uses_only_applications_on_measured_days(self):
         at = datetime.combine(START, datetime.min.time())
@@ -81,6 +85,14 @@ class ObservationTests(unittest.TestCase):
         self.assertEqual(obs.bases["invite_to_interview"], 3)
         self.assertEqual(obs.values["invite_to_interview_days"], 4)
         self.assertEqual(obs.funnel["rejects_by_candidate"], 1)
+        report = diagnose(obs, Market([]), END)
+        raw = report["funnel_transitions"]["invite_to_interview"]
+        cohort = report["metric_details"]["invite_to_interview"]
+        self.assertEqual((raw["numerator"], raw["denominator"], raw["maturity_days"]), (3, 6, None))
+        self.assertEqual((cohort["numerator"], cohort["denominator"], cohort["maturity_days"]), (3, 3, 21))
+        self.assertFalse(cohort["eligible"])
+        self.assertEqual(cohort["period_start"], START.isoformat())
+        self.assertEqual(raw["period_end"], END.isoformat())
 
     def test_before_closure_only_and_no_future_outcomes(self):
         at = datetime.combine(START, datetime.min.time())
@@ -109,6 +121,7 @@ class DiagnosticTests(unittest.TestCase):
         result = diagnose(self.target, market, END)
         self.assertEqual(result["problem_category"], "visibility")
         self.assertEqual(result["theoretical_gap"], (20 - 1) * 30)
+        self.assertEqual(result["problem_categories"], ["visibility"])
         self.assertEqual(result["projected_effect_7d"], (20 - 1) * 7)
         self.assertIsNone(result["action_effect"])
         self.assertEqual(result["responsibility"], "unknown")
@@ -127,7 +140,48 @@ class DiagnosticTests(unittest.TestCase):
         row = vacancy()
         row["published_at"] = END.isoformat()
         obs = example(row)
-        self.assertEqual(diagnose(obs, Market(self.peers), END)["diagnostic_status"], "insufficient")
+        result = diagnose(obs, Market(self.peers), END)
+        self.assertEqual(result["diagnostic_status"], "insufficient")
+        self.assertIsNone(result["priority_score"])
+        self.assertIsNone(result["severity"])
+        self.assertEqual(result["problem_categories"], [])
+        self.assertIsNone(result["platform_action"])
+        self.assertIn("04.12.2026", result["next_action"])
+
+    def test_archived_vacancies_keep_historical_measurements_and_no_open_task(self):
+        market = Market(self.peers)
+        for state in ("closed", "withdrawn"):
+            with self.subTest(state=state):
+                row = vacancy()
+                row.update(status=state, closed_at=END.isoformat())
+                result = diagnose(example(row, views=1), market, END)
+                self.assertEqual(result["problem_category"], "visibility")
+                self.assertIsNotNone(result["theoretical_gap"])
+                for key in ("employer_action", "platform_action", "priority_score", "projected_effect_7d"):
+                    self.assertIsNone(result[key])
+
+    def test_backlog_market_prefers_same_city_and_age_then_reports_zero_distribution(self):
+        at = datetime.combine(START, datetime.min.time())
+        def decision(i):
+            return at, "true", at.isoformat(), [("invited", 1)]
+        peers = []
+        for i in range(40):
+            row = vacancy(f"p{i}", f"firm{i % 15}")
+            row["remote"] = "office" if i >= 5 else "hybrid"
+            peers.append(example(row, n=12, events_by_index=decision if i < 35 else None))
+        # Older vacancies in the exact work format give a different median.
+        for i in range(50):
+            row = vacancy(f"old{i}", f"firm{i % 15}")
+            row["published_at"] = (START - timedelta(days=100)).isoformat()
+            peers.append(example(row, n=12))
+        result = diagnose(example(n=12), Market(peers), END)
+        detail = result["metric_details"]["share_unprocessed_7d"]
+        self.assertEqual(detail["benchmark_sample_size"], 40)
+        self.assertEqual(detail["benchmark_company_count"], 15)
+        self.assertEqual(detail["benchmark_zero_count"], 35)
+        self.assertEqual(detail["benchmark_expanded_dimensions"], ["remote"])
+        self.assertEqual(detail["benchmark_p75"], 0)
+        self.assertEqual(result["benchmark_metrics"]["share_unprocessed_7d"], 0)
 
     def test_traffic_comparison_keeps_grade_even_if_larger_group_available(self):
         peers = self.peers[:8]
@@ -148,7 +202,9 @@ class DiagnosticTests(unittest.TestCase):
         peers = [example(vacancy(f"m{i}", f"c{i % 12}"), n=48, events_by_index=timely) for i in range(36)]
         market = Market(peers)
         healthy = example(n=48, events_by_index=timely)
-        self.assertEqual(diagnose(healthy, market, END)["diagnostic_status"], "normal")
+        conclusion = diagnose(healthy, market, END)
+        self.assertEqual(conclusion["diagnostic_status"], "normal")
+        self.assertEqual(conclusion["next_action"], "Сейчас ничего менять не требуется.")
         attraction = example(n=8, events_by_index=timely)
         queue = example(n=48)
         cohort = example(n=48, events_by_index=timely, candidate_grade="senior")

@@ -5,13 +5,14 @@ import argparse
 import csv
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
-from statistics import median
+from statistics import median, quantiles
 
-from responsibility import route
+from responsibility import percent, route
 
 ROOT = Path(__file__).resolve().parent
 AS_OF = date(2026, 11, 28)
@@ -64,6 +65,7 @@ class Observation:
     funnel: dict
     values: dict
     bases: dict
+    numerators: dict
     profile: dict
     quality: dict
 
@@ -88,7 +90,57 @@ for transition in TRANSITIONS:
     MINIMUM[transition + "_days"] = 5
 
 
-def traffic_metrics(rows, start, end, demand):
+METRIC_DEFINITION = {
+    "opportunities_per_day": "Сколько раз в день вакансия могла попасть в поиск или рекомендации. Для среднего учитываются дни, когда измерены оба источника.",
+    "impressions_per_day": "Фактические показы в поиске и рекомендациях за дни с данными обоих источников / число таких дней.",
+    "linked_ctr": "Переходы из поиска и рекомендаций / показы за те же дни и источники. Прямые просмотры считаются отдельно.",
+    "delivery_rate": "Фактические показы / возможности показа за одни и те же дни в поиске и рекомендациях.",
+    "serving_error_rate": "Ошибки при показе / возможности показа за одни и те же дни в поиске и рекомендациях.",
+    "views_per_day": "Все измеренные просмотры страницы / число дней с измеренными просмотрами.",
+    "view_to_apply": "Отклики, поступившие в дни с измеренными просмотрами, / все просмотры страницы за эти дни. Просмотр и отклик не связаны на уровне человека.",
+    "apply_to_invite": "Приглашения за семь суток с подачи / отклики, для которых прошли полные семь суток.",
+    "share_unprocessed_7d": "Отклики без приглашения или отказа на скрининге за семь суток / все отклики, для которых прошли полные семь суток.",
+    "median_hours_to_first_action": "Медиана часов от подачи до первого зарегистрированного действия среди откликов с такой отметкой.",
+    "offer_accept": "Наймы / сумма наймов и отказов от предложения. Учитываются зарегистрированные решения по предложениям.",
+    "share_relevant": "Совпадения по профессии, уровню и диапазону стажа / отклики, у которых заполнены все три признака.",
+    "share_salary_above_range": "Отклики с ожиданием выше верхней границы / отклики с известными ожиданием и границей.",
+    "share_status_known": "Отклики с известным статусом / все отклики за период.",
+    "salary_midpoint": "Полусумма опубликованных нижней и верхней границ зарплаты, рублей в месяц.",
+    "remote_share": "Для одной вакансии с известным форматом: 1 при полностью удалённой работе, иначе 0. Для аналогов — доля таких вакансий.",
+    "relevant_invite_rate": "Приглашения / приглашения и отказы на скрининге среди резюме с совпавшими профессией, уровнем и стажем.",
+    "screening_quality_gap": "Доля приглашений при оценке оформления 4–5 минус доля при оценке до 3 среди рассмотренных совпадающих профилей. Отрицательная разница для этого сигнала принимается равной нулю.",
+}
+TRANSITION_LABELS = {"invite_to_interview": ("приглашения", "интервью"),
+                     "interview_to_offer": ("интервью", "предложения"),
+                     "offer_to_hire": ("предложения", "найма")}
+for key, (before, after) in TRANSITION_LABELS.items():
+    horizon = TRANSITIONS[key][2]
+    window = "21 день" if horizon == 21 else "7 дней"
+    METRIC_DEFINITION[key] = (f"Переходы от {before} до {after} в пределах окна / исходные события с полным окном "
+                              f"наблюдения. Длительность окна — {window}. Учитываются отклики с известным статусом.")
+    METRIC_DEFINITION[key + "_days"] = f"Медиана дней от {before} до {after} среди зарегистрированных пар событий одного отклика."
+
+
+def metric_sources(metric):
+    if metric in TRAFFIC:
+        return ["vacancy_traffic_daily.csv"]
+    if metric == "views_per_day":
+        return ["vacancy_daily.csv"]
+    if metric == "view_to_apply":
+        return ["vacancy_daily.csv", "applications.csv"]
+    if metric in {"remote_share", "salary_midpoint"}:
+        return ["vacancies.csv"]
+    if metric in {"median_hours_to_first_action", "share_status_known"}:
+        return ["applications.csv"]
+    if metric in {"share_relevant", "share_salary_above_range", "relevant_invite_rate", "screening_quality_gap"}:
+        sources = ["vacancies.csv", "applications.csv", "candidates.csv"]
+        if metric in {"relevant_invite_rate", "screening_quality_gap"}:
+            sources.append("application_events.csv")
+        return sources
+    return ["applications.csv", "application_events.csv"]
+
+
+def traffic_metrics(rows, start, end, demand, view_days=()):
     # Each ratio uses counters from the same source and day. Compare days with both list surfaces.
     by_day = defaultdict(dict)
     for day, source, opp, impressions, linked, direct, errors in rows:
@@ -96,6 +148,7 @@ def traffic_metrics(rows, start, end, demand):
             by_day[day][source] = (opp, impressions, linked, direct, errors)
     sums, bases, counts, recent = Counter(), Counter(), Counter(), Counter()
     source_totals = defaultdict(Counter)
+    linked_days, direct_days = set(), set()
     for day, sources in by_day.items():
         for source, counters in sources.items():
             for name, value in zip(("eligible_opportunities", "impressions", "linked_views", "direct_views", "serving_errors"), counters):
@@ -105,6 +158,7 @@ def traffic_metrics(rows, start, end, demand):
         if "direct" in sources and sources["direct"][3] is not None:
             sums["direct_views"] += sources["direct"][3]
             counts["direct_views"] += 1
+            direct_days.add(day)
         surfaces = [sources.get(s, (None,) * 5) for s in ("search", "recommendation")]
         for metric, numerator, denominator in (
                 ("impressions_per_day", 1, None), ("opportunities_per_day", 0, None),
@@ -114,6 +168,8 @@ def traffic_metrics(rows, start, end, demand):
             base = sum(s[denominator] for s in surfaces) if denominator is not None else 1
             sums[metric] += sum(s[numerator] for s in surfaces)
             counts[metric] += 1
+            if metric == "linked_ctr":
+                linked_days.add(day)
             bases[metric] += base
             if (end - day).days < 14:
                 key = metric if (end - day).days < 7 else "prior_" + metric
@@ -130,7 +186,10 @@ def traffic_metrics(rows, start, end, demand):
         return observed_median(observed), len(observed)
     current, current_n = segment_sessions(start, end)
     previous, previous_n = segment_sessions(start - timedelta(days=28), start - timedelta(days=1))
-    quality = dict(traffic_coverage={k: counts[k] / age for k in TRAFFIC},
+    quality = dict(view_sources_aligned=bool(linked_days) and set(view_days) == linked_days == direct_days,
+                   traffic_observed_days={k: counts[k] for k in (*TRAFFIC, "direct_views")},
+                   traffic_numerators={k: sums[k] if counts[k] else None for k in TRAFFIC},
+                   traffic_coverage={k: counts[k] / age for k in TRAFFIC},
                    traffic_sources={k: dict(v) for k, v in source_totals.items()},
                    recent_traffic=dict(recent), segment_sessions=current, previous_segment_sessions=previous,
                    segment_days=current_n, previous_segment_days=previous_n)
@@ -149,9 +208,14 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
     counts = Counter()
     buckets = Counter()
     observed_salaries = []
+    stack = re.search(r"(?:^|[.!?]\s+)Стек:\s*([^.!?]+)", row.get("description", ""))
+    advertised_skills = re.split(r",\s*|\s+и\s+", stack[1]) if stack else []
+    skill_mentions = Counter()
+    skills_observed = 0
     screening_groups = defaultdict(Counter)
     response_hours = []
     mature = timely = invited_week = relevant_decisions = relevant_invites = 0
+    mature_without_action = 0
     known = post_known = post_invited = matched_applies = 0
     outcomes = Counter()
     mature_stage = Counter()
@@ -194,14 +258,18 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
             buckets[bucket] += 1
         if person and row.get("salary_to") and person.get("expected_salary"):
             observed_salaries.append(float(person["expected_salary"]) > float(row["salary_to"]))
-        first = app.get("first_hr_action_at")
-        if first:
-            first_at = datetime.fromisoformat(first)
-            if at <= first_at <= end_time:
-                response_hours.append((first_at - at).total_seconds() / 3600)
+        if advertised_skills and person and person.get("skills"):
+            listed = {s.strip().casefold() for s in person["skills"].split(";")}
+            skills_observed += 1
+            skill_mentions.update(s for s in advertised_skills if s.casefold() in listed)
+        first_at = datetime.fromisoformat(app["first_hr_action_at"]) if app.get("first_hr_action_at") else None
+        has_action = first_at is not None and at <= first_at <= end_time
+        if has_action:
+            response_hours.append((first_at - at).total_seconds() / 3600)
         decision = history.get("invited") or history.get("rejected_screening")
         if end_time - at >= WEEK:
             mature += 1
+            mature_without_action += not has_action
             if (row["status"] == "open" and is_known and app.get("status") in {"new", "viewed"}
                     and not (history.keys() - {"viewed_by_hr", "applied"})):
                 waiting_candidates.add(app["candidate_id"])
@@ -248,9 +316,15 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
              "remote_share": int(actual["remote_share"] is not None),
              "share_status_known": n, "share_salary_above_range": len(observed_salaries)}
     bases["screening_quality_gap"] = other["decisions"]
+    numerators = {"views_per_day": displayed if days else None, "view_to_apply": matched_applies if days else None,
+                  "apply_to_invite": invited_week, "share_unprocessed_7d": mature - timely,
+                  "share_relevant": buckets["relevant"], "relevant_invite_rate": relevant_invites,
+                  "offer_accept": outcomes["hired"], "share_status_known": known,
+                  "share_salary_above_range": sum(observed_salaries), "remote_share": actual["remote_share"]}
     for metric in TRANSITIONS:
         actual[metric] = ratio(converted_stage[metric], mature_stage[metric])
         bases[metric] = mature_stage[metric]
+        numerators[metric] = converted_stage[metric]
         actual[metric + "_days"] = observed_median(duration_days[metric])
         bases[metric + "_days"] = len(duration_days[metric])
     profile = {key: actual[key] for key in ("share_relevant", "share_salary_above_range",
@@ -268,12 +342,20 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
     quality = {"days_observed": len(days), "applies_with_views": matched_applies,
                "post_invite_status_coverage": ratio(post_known, post_invited),
                "observed_offer_decisions": decided, "responses_observed": len(response_hours),
-               "mature_applications": mature}
+               "applications_without_action": n - len(response_hours),
+               "mature_without_action": mature_without_action, "first_action_coverage": ratio(len(response_hours), n),
+               "mature_applications": mature, "mature_without_timely_decision": mature - timely,
+               "profile_counts": {**{k: buckets[k] for k in ("relevant", "over", "under", "other")},
+                                  "unknown": n - profiles},
+               "salary_above_range_count": sum(observed_salaries),
+               "skills_observed": skills_observed,
+               "advertised_skill_mentions": {s: skill_mentions[s] for s in advertised_skills}}
     quality["screening_subgroups"] = {name: {"decisions": group["decisions"], "invites": group["invites"]}
                                       for name, group in (("high", high), ("other", other))}
-    rates, traffic_bases, traffic_funnel, traffic_quality = traffic_metrics(traffic, start, end, demand or {})
+    rates, traffic_bases, traffic_funnel, traffic_quality = traffic_metrics(traffic, start, end, demand or {}, days)
     actual.update(rates)
     bases.update(traffic_bases)
+    numerators.update(traffic_quality.pop("traffic_numerators"))
     funnel.update(traffic_funnel)
     quality.update(traffic_quality, observed_waiting_candidates=len(waiting_candidates) if row["status"] == "open" and known else None,
                    withdrawal_reasons={stage: {r: n for (s, r), n in reason_counts.items() if s == stage}
@@ -282,7 +364,7 @@ def observe(row, as_of, exposure, applications, candidates, events, traffic=(), 
                    recent_views=sum(v for d, v in days.items() if (end - d).days < 7),
                    prior_view_days=sum(7 <= (end - d).days < 14 for d in days),
                    prior_views=sum(v for d, v in days.items() if 7 <= (end - d).days < 14))
-    return Observation(row, age, coverage, funnel, actual, bases, profile, quality)
+    return Observation(row, age, coverage, funnel, actual, bases, numerators, profile, quality)
 
 
 def load_observations(folder: Path, as_of: date):
@@ -367,34 +449,48 @@ class Market:
             return [("role", "city"), ("role",)]
         return [exact + ("remote",), exact, ("role", "grade"), ("role",)]
 
-    def benchmark(self, obs, metric):
+    def comparison(self, obs, metric):
         company = obs.row["company_id"]
         fallback = None
-        for fields in self.segments(metric):
+        segments = self.segments(metric)
+        band = self.age_band(obs.age)
+        if metric in {"salary_midpoint", "remote_share"}:
+            samples = [(fields, None) for fields in segments]
+        elif metric in TRAFFIC or metric in {"views_per_day", "view_to_apply"}:
+            samples = [(fields, band) for fields in segments]
+        else:
+            # Preserve city and publication age before relaxing format for process/profile comparisons.
+            samples = [(fields, age) for age in (band, None) for fields in segments[:2]]
+            samples.extend((fields, age) for fields in segments[2:] for age in (band, None))
+        for fields, age in samples:
             values = tuple(obs.row[k] for k in fields)
-            ages = (None,) if metric in {"salary_midpoint", "remote_share"} else (self.age_band(obs.age), None)
-            if metric in TRAFFIC or metric in {"views_per_day", "view_to_apply"}:
-                ages = (self.age_band(obs.age),)
-            for age in ages:
-                group_key = ((metric, fields, values), age)
-                key = (company, group_key)
-                if key not in self.cache:
-                    peers = [(co, value) for co, value in self.groups[group_key] if co != company]
-                    companies = len({co for co, value in peers})
-                    required = 4 if metric == "salary_midpoint" else 8
-                    value = None
-                    if len(peers) >= required and companies >= 3:
-                        sample = [v for co, v in peers]
-                        value = sum(sample) / len(sample) if metric == "remote_share" else median(sample)
-                    segment = " · ".join(values + (age or "все сроки публикации",))
-                    self.cache[key] = value, len(peers), companies, segment
-                result = self.cache[key]
-                if result[0] is not None:
-                    if result[1] >= 30 and result[2] >= 10:
-                        return result
-                    if fallback is None:
-                        fallback = result
+            group_key = ((metric, fields, values), age)
+            key = (company, group_key)
+            if key not in self.cache:
+                peers = [(co, value) for co, value in self.groups[group_key] if co != company]
+                companies = len({co for co, value in peers})
+                required = 4 if metric == "salary_midpoint" else 8
+                sample = [v for co, v in peers]
+                value = None
+                if len(sample) >= required and companies >= 3:
+                    value = sum(sample) / len(sample) if metric == "remote_share" else median(sample)
+                segment = " · ".join(values + (age or "все сроки публикации",))
+                extra = {}
+                if metric == "share_unprocessed_7d" and value is not None:
+                    lower, _, upper = quantiles(sample, n=4, method="inclusive")
+                    extra = {"benchmark_zero_count": sample.count(0), "benchmark_p25": rounded(lower),
+                             "benchmark_p75": rounded(upper)}
+                self.cache[key] = value, len(sample), companies, segment, extra
+            result = (*self.cache[key], fields, age)
+            if result[0] is not None:
+                if result[1] >= 30 and result[2] >= 10:
+                    return result
+                if fallback is None:
+                    fallback = result
         return fallback or result
+
+    def benchmark(self, obs, metric):
+        return self.comparison(obs, metric)[:4]
 
 
 @dataclass(frozen=True)
@@ -406,12 +502,12 @@ class Rule:
 
 
 RULES = {
-    "opportunities_per_day": Rule("visibility", "Возможности показа", "Подходящие запросы и рекомендации за день", "возможностей показа"),
+    "opportunities_per_day": Rule("visibility", "Возможности показа", "Возможности показа в поиске и рекомендациях за день", "возможностей показа"),
     "impressions_per_day": Rule("visibility", "Показы в выдаче", "Показы за день", "показов"),
     "linked_ctr": Rule("visibility", "Показы → просмотры", "CTR поисковой выдачи и рекомендаций", "переходов"),
     "views_per_day": Rule("visibility", "Просмотры вакансии", "Просмотры за день", "просмотров"),
     "view_to_apply": Rule("attraction", "Просмотры → отклики", "Отношение откликов к просмотрам", "откликов"),
-    "share_relevant": Rule("profile", "Отклики → профиль", "Доля резюме с целевыми ролью, грейдом и опытом", "совпадающих профилей"),
+    "share_relevant": Rule("profile", "Отклики → профиль", "Доля резюме с нужными профессией, уровнем и опытом", "совпадающих профилей"),
     "median_hours_to_first_action": Rule("process", "Отклики → первый разбор", "Медиана часов до первого действия", "часов разницы медиан"),
     "share_unprocessed_7d": Rule("process", "Отклики → решение за 7 дней", "Без решения в кабинете за неделю", "решений"),
     "relevant_invite_rate": Rule("process", "Скрининг → приглашение", "Доля приглашений среди рассмотренных совпадающих профилей", "приглашений"),
@@ -427,7 +523,7 @@ HEADLINES = {
     "linked_ctr": "Показанные карточки редко открывают",
     "views_per_day": "Вакансию просматривают реже похожих объявлений",
     "view_to_apply": "На каждые 100 просмотров приходится мало откликов",
-    "share_relevant": "Мало резюме с целевыми ролью, грейдом и опытом",
+    "share_relevant": "Мало резюме с нужными профессией, уровнем и опытом",
     "median_hours_to_first_action": "Первый разбор отклика в кабинете запаздывает",
     "share_unprocessed_7d": "Решение за первую неделю редко фиксируют в кабинете",
     "relevant_invite_rate": "Кандидатов с совпадающим профилем редко приглашают",
@@ -435,6 +531,22 @@ HEADLINES = {
     "offer_accept": "Мало принятых офферов среди известных решений",
     "invite_to_interview": "После приглашения редко фиксируют интервью за 21 день",
     "interview_to_offer": "После интервью редко фиксируют оффер за неделю",
+}
+
+HISTORICAL_HEADLINES = {
+    "opportunities_per_day": "В период публикации было мало возможностей показать вакансию",
+    "impressions_per_day": "Вакансию редко показывали в поиске и рекомендациях",
+    "linked_ctr": "Показанную карточку редко открывали",
+    "views_per_day": "Вакансию просматривали реже похожих объявлений",
+    "view_to_apply": "На 100 просмотров приходилось мало откликов",
+    "share_relevant": "Редко совпадали роль, уровень и опыт в резюме",
+    "median_hours_to_first_action": "Первое действие регистрировали позже, чем у аналогов",
+    "share_unprocessed_7d": "Решение за первую неделю редко фиксировали в кабинете",
+    "relevant_invite_rate": "Кандидатов с совпадающим профилем редко приглашали",
+    "screening_quality_gap": "Доли приглашений различались по оформлению резюме",
+    "offer_accept": "Среди известных решений было мало принятых офферов",
+    "invite_to_interview": "После приглашения редко фиксировали интервью за 21 день",
+    "interview_to_offer": "После интервью редко фиксировали оффер за неделю",
 }
 
 
@@ -459,11 +571,11 @@ def attraction_context(obs, bench):
                        "Проверьте возможность гибридного формата и явно укажите число офисных дней."))
     if row.get("mentions_stack") == "false" and row.get("mentions_remote") == "false":
         result.append(("description", "В тексте не указаны инструменты и формат работы.",
-                       "Укажите рабочие инструменты и формат работы. Сравните следующие 100 просмотров."))
+                       "Укажите рабочие инструменты и формат работы."))
     description = row.get("description", "").lower()
     if row.get("grade") == "junior" and "от 3 лет" in description:
-        result.append(("experience", "Для junior указан опыт от трёх лет. Это требование может отсекать начинающих.",
-                       "Уточните у руководителя, обязательны ли три года опыта для этой junior-роли."))
+        result.append(("experience", "Для начинающего специалиста указан опыт от трёх лет. Это может ограничивать число откликов.",
+                       "Уточните у руководителя, обязательны ли три года опыта для начинающего специалиста."))
     return result
 
 
@@ -528,17 +640,46 @@ def project_week(obs, metric, benchmark):
 
 def diagnose(obs, market, as_of):
     row, actual = obs.row, obs.values
+    period = {"period_start": row["published_at"][:10], "period_end": (row.get("closed_at") or as_of.isoformat())[:10]}
     bench, details = {}, {}
     for metric in MINIMUM:
-        peer, count, companies, segment = market.benchmark(obs, metric)
+        peer, count, companies, segment, extra, fields, age = market.comparison(obs, metric)
+        expanded = [k for k in market.segments(metric)[0] if k not in fields]
+        if age is None and metric not in {"salary_midpoint", "remote_share"}:
+            expanded.append("age")
         bench[metric] = rounded(peer)
-        details[metric] = {"denominator": obs.bases[metric], "benchmark_sample_size": count,
+        maturity_days = TRANSITIONS[metric][2] if metric in TRANSITIONS else (
+            7 if metric in {"apply_to_invite", "share_unprocessed_7d"} else None)
+        details[metric] = {"numerator": obs.numerators.get(metric), "denominator": obs.bases[metric],
+                           "value": rounded(actual[metric]), "definition": METRIC_DEFINITION[metric],
+                           "sources": metric_sources(metric), "maturity_days": maturity_days, **period,
+                           "benchmark_sample_size": count,
                            "benchmark_company_count": companies, "benchmark_segment": segment,
+                           "benchmark_expanded_dimensions": expanded, **extra,
                            "benchmark_reliability": "insufficient" if peer is None else "standard"
                            if count >= 30 and companies >= 10 else "limited",
                            "eligible": eligible(obs, metric) and peer is not None}
     for key in TRAFFIC:
         details[key]["coverage"] = rounded(obs.quality["traffic_coverage"][key])
+        details[key]["observed_days"] = obs.quality["traffic_observed_days"][key]
+    for key in ("views_per_day", "view_to_apply"):
+        details[key]["observed_days"] = obs.quality["days_observed"]
+    details["screening_quality_gap"]["groups"] = obs.quality["screening_subgroups"]
+    funnel_transitions = {
+        key: {field: details[key][field] for field in ("numerator", "denominator", "value", "definition",
+                                                      "sources", "maturity_days", "period_start", "period_end", "observed_days")}
+        for key in ("linked_ctr", "view_to_apply")
+    }
+    for key, before, after, definition in (
+            ("apply_to_invite", "applies", "invites", "Отклики с приглашением / все отклики за период."),
+            ("invite_to_interview", "invites", "interviews", "Отклики с интервью / отклики с приглашением за период."),
+            ("interview_to_offer", "interviews", "offers", "Отклики с предложением / отклики с интервью за период."),
+            ("offer_to_hire", "offers", "hires", "Зарегистрированные наймы / все предложения за период.")):
+        numerator = obs.bases[key + "_days"] if key in TRANSITIONS else obs.funnel[after]
+        denominator = obs.funnel[before]
+        funnel_transitions[key] = {"numerator": numerator, "denominator": denominator,
+                                  "value": rounded(ratio(numerator, denominator)), "definition": definition,
+                                  "sources": metric_sources(key), "maturity_days": None, **period}
     context = attraction_context(obs, bench)
     signals = []
     limits = []
@@ -594,7 +735,7 @@ def diagnose(obs, market, as_of):
     if post is not None and post < 0.70:
         limits.append(f"После приглашения известны статусы {post:.0%} откликов. Поздние этапы видны частично.")
     if obs.bases["share_relevant"] < MINIMUM["share_relevant"]:
-        limits.append("Для вывода о составе аудитории нужны 12 резюме с указанными ролью, грейдом и опытом.")
+        limits.append("Для вывода о составе аудитории нужны 12 резюме с указанными профессией, уровнем и опытом.")
     if obs.quality["traffic_coverage"]["linked_ctr"] < 0.75:
         limits.append("Для CTR нужны связанные просмотры и показы поиска и рекомендаций за одни и те же дни.")
     if not enough:
@@ -605,7 +746,7 @@ def diagnose(obs, market, as_of):
     confidence = "low"
     evidence, hypotheses = [], []
     impact, unit, cat, stage, success = None, "", None, None, ""
-    severity, priority = "low", 0
+    severity, priority = None, 0
     if signals:
         top = signals[0]
         rule = RULES[metric]
@@ -621,25 +762,39 @@ def diagnose(obs, market, as_of):
         evidence.append(top["evidence"])
         evidence.append(f"База показателя — {obs.bases[metric]}. В рыночной выборке {meta['benchmark_sample_size']} вакансий из {meta['benchmark_company_count']} компаний.")
         diff = abs(actual[metric] - bench[metric])
-        impact = diff if metric == "median_hours_to_first_action" else diff * obs.bases[metric]
-        impact, unit = round(impact, 1), rule.unit
-        headline = HEADLINES[metric]
+        if metric != "screening_quality_gap":
+            impact = diff if metric == "median_hours_to_first_action" else diff * obs.bases[metric]
+            impact, unit = round(impact, 1), rule.unit
+        headline = (HEADLINES if row["status"] == "open" else HISTORICAL_HEADLINES)[metric]
         cause = f"{rule.label} — {fmt(metric, actual[metric])}, у аналогов — {fmt(metric, bench[metric])}".rstrip(".") + "."
         if metric == "screening_quality_gap":
             confidence = "low"
-            limits.append("Группы рассмотренных резюме могут различаться по навыкам. "
-                          "Разрыв рассчитан при неизменной доле приглашений в группе с оценкой 4–5.")
+            high, other = (obs.quality["screening_subgroups"][k] for k in ("high", "other"))
+            cause = (f"При оформлении на 4–5 баллов пригласили {high['invites']} из {high['decisions']}, "
+                     f"при оценке до 3 баллов — {other['invites']} из {other['decisions']}. "
+                     "Уверенность в причине низкая: навыки и задачи кандидатов могли различаться.")
+            limits.append("Разница долей приглашений сама по себе не определяет, как оформление влияло на решение.")
+        if metric == "median_hours_to_first_action":
+            q = obs.quality
+            cause = (f"Медиана до первого действия — {fmt(metric, actual[metric])} ч при ориентире "
+                     f"{fmt(metric, bench[metric])} ч. В расчёт вошли только отклики с отметкой — "
+                     f"{q['responses_observed']} из {obs.funnel['applies']} ({percent(q['first_action_coverage'], 1)}). "
+                     f"Без отметки — {q['applications_without_action']}, из них возрастом от семи суток — {q['mature_without_action']}.")
+            if q["observed_waiting_candidates"]:
+                headline = f"В кабинете ждут решения семь суток или дольше: {q['observed_waiting_candidates']} чел."
         priority = round(min(100, 18 * min(score, 3) + 17 * min(1, obs.bases[metric] / (3 * MINIMUM[metric]))
                              + {"high": 16, "medium": 11, "low": 5}[confidence]
                              + (12 if row["status"] == "open" else 0)))
     elif status == "normal":
-        headline = "Показатели найма близки к ориентирам платформы"
+        headline = ("Показатели найма близки к ориентирам платформы" if row["status"] == "open"
+                    else "За период публикации показатели были близки к ориентирам платформы")
         confidence = "medium" if any(details[k]["benchmark_reliability"] == "standard" for k in enough) else "low"
         evidence = [f"{RULES[k].label} — {fmt(k, actual[k])}, ориентир — {fmt(k, bench[k])}."
                     for k in RULES if k in enough][:3]
         cause = evidence[0] if evidence else f"Для сравнения доступны {len(enough)} показателей."
     else:
-        headline = "Данных для устойчивого вывода пока мало"
+        headline = ("Для оценки нужна полная неделя публикации" if obs.age < 7 and row["status"] == "open"
+                    else "За период наблюдения собрано мало данных")
         evidence = [f"Активных дней — {obs.age}, откликов — {obs.funnel['applies']}, зрелых откликов — {obs.quality['mature_applications']}."]
         cause = (f"За {obs.age} дн. зарегистрировано {obs.funnel['applies']} откликов. "
                  f"Дней с измеренными просмотрами — {obs.quality['days_observed']}.")
@@ -652,15 +807,24 @@ def diagnose(obs, market, as_of):
     action = routing.pop("first_action")
     hypotheses = routing.pop("hypotheses")
     projection, basis = project_week(obs, selected, bench)
-    if signals:
+    if impact is not None:
         limits.append("Исторический разрыв рассчитан на той же базе при достижении медианы аналогов. Эффект действия не измерен.")
     if selected in TRAFFIC or selected == "views_per_day":
         cause = routing["responsibility_evidence"][0]
+    if selected == "share_relevant":
+        cause = (f"Совпали роль, уровень и опыт у {obs.quality['profile_counts']['relevant']} из "
+                 f"{obs.bases[selected]} ({fmt(selected, actual[selected])}, у аналогов {fmt(selected, bench[selected])}). "
+                 + routing["responsibility_evidence"][1])
+    if status == "insufficient" or row["status"] != "open":
+        priority = None
     return {**{k: row[k] for k in ("vacancy_id", "role", "grade", "city", "remote", "status", "published_at")},
+            "description": row.get("description", ""),
             "closed_at": row.get("closed_at") or None, "salary_from": number(row.get("salary_from")),
             "positions": int(row["positions"]) if row.get("positions") else None,
             "salary_to": number(row.get("salary_to")), "age_days": obs.age, "diagnostic_status": status,
-            "problem_category": cat, "affected_stage": stage, "severity": severity, "priority_score": priority,
+            "problem_category": cat, "problem_categories": list(dict.fromkeys(s["category"] for s in signals)),
+            "affected_stage": stage, "severity": severity, "priority_score": priority,
+            "signal_strength": rounded(signals[0]["strength"]) if signals else None,
             "evidence": evidence, "actual_metrics": {k: rounded(v) for k, v in actual.items()},
             "benchmark_metrics": bench, "metric_details": details, "benchmark_sample_size": meta["benchmark_sample_size"],
             "benchmark_company_count": meta["benchmark_company_count"], "benchmark_segment": meta["benchmark_segment"],
@@ -671,7 +835,8 @@ def diagnose(obs, market, as_of):
             "data_coverage": rounded(obs.coverage), "limitations": limits, "success_metric": success,
             "ai_insights": None, "calculated_at": as_of.isoformat(), "headline": headline,
             "short_problem": headline.rstrip(".") + ".", "cause_with_evidence": cause, "next_action": action,
-            "funnel": obs.funnel, "profile": {k: rounded(v) for k, v in obs.profile.items()},
+            "funnel": obs.funnel, "funnel_transitions": funnel_transitions,
+            "profile": {k: rounded(v) for k, v in obs.profile.items()},
             "quality": obs.quality, "secondary_signals": [{k: s[k] for k in ("category", "metric", "evidence")}
                                                          for s in signals[1:]]}
 

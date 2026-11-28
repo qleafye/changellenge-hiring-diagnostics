@@ -40,6 +40,13 @@ def main():
             target.parent.mkdir(exist_ok=True)
             shutil.copy2(source, target)
         payload = json.loads((stage / "public/dashboard.json").read_text(encoding="utf-8"))
+        if include_insights:
+            for vacancy in payload["vacancies"]:
+                packet = packets.get(vacancy["vacancy_id"])
+                if packet:
+                    vacancy["ai_input_hash"] = packet["input_hash"]
+            (stage / "public/dashboard.json").write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if not payload["vacancies"]:
             raise ValueError("Нет вакансий для публикации")
         if destination.exists():

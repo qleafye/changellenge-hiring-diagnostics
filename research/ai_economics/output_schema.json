@@ -37,6 +37,26 @@
         "string",
         "null"
       ]
+    },
+    "employer_action_refinement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "source",
+        "quote"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
     }
   },
   "required": [
@@ -79,6 +99,9 @@
               "quote"
             ]
           }
+        },
+        "highlight": {
+          "type": "boolean"
         }
       },
       "required": [
