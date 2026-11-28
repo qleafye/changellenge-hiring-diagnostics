@@ -17,14 +17,28 @@ const categories = {
 };
 const publication = { open: "Открыта", closed: "Закрыта наймом", withdrawn: "Снята" };
 const formats = { office: "Офис", hybrid: "Гибрид", remote: "Удалённо" };
-const grades = { junior: "Junior", middle: "Middle", senior: "Senior" };
+const grades = { intern: "Intern", junior: "Junior", middle: "Middle", senior: "Senior" };
 const confidences = { high: "Высокая", medium: "Средняя", low: "Низкая" };
+const responsibilityLabels = {
+  employer: "Работодатель",
+  platform: "Платформа",
+  shared: "Работодатель и платформа",
+  external: "Внешние условия",
+  unknown: "Пока не определена",
+};
 const stages = [
-  ["views", "Просмотры"], ["applies", "Отклики"], ["invites", "Приглашения"],
-  ["interviews", "Интервью"], ["offers", "Офферы"], ["hires", "Наймы"],
+  ["impressions", "Показы"], ["views", "Просмотры", "linked_ctr"],
+  ["applies", "Отклики", "view_to_apply"], ["invites", "Приглашения", "apply_to_invite"],
+  ["interviews", "Интервью", "invite_to_interview"], ["offers", "Офферы", "interview_to_offer"],
+  ["hires", "Наймы", "offer_to_hire"],
 ];
 const metricInfo = {
-  views_per_day: ["Просмотры за активный день", "views", "активных дней с данными", "views"],
+  impressions_per_day: ["Показы за день", "impressions", "активных дней с данными о показах", "impressions"],
+  opportunities_per_day: ["Подходящие выдачи и рекомендации за день", "opportunities", "активных дней с данными", "impressions"],
+  delivery_rate: ["Доля показов среди подходящих выдач и рекомендаций", "percent", "подходящих выдач и рекомендаций", "impressions"],
+  serving_error_rate: ["Доля сбоев при показе", "percent", "подходящих выдач и рекомендаций", "impressions"],
+  linked_ctr: ["Доля показов, после которых открыли вакансию", "percent", "показов с учётом переходов", "views"],
+  views_per_day: ["Просмотры за день", "views", "активных дней с данными", "views"],
   view_to_apply: ["Конверсия от просмотров к откликам", "percent", "просмотров с данными", "applies"],
   share_relevant: ["Доля откликов подходящего профиля", "percent", "резюме с ролью, уровнем и опытом", "applies"],
   apply_to_invite: ["Конверсия от откликов к приглашениям за 7 дней", "percent", "откликов старше 7 дней", "invites"],
@@ -42,10 +56,11 @@ const metricInfo = {
   remote_share: ["Возможность полностью удалённой работы", "percent", "вакансий с указанным форматом", null],
   share_status_known: ["Доля откликов с известным статусом", "percent", "откликов", null],
   share_salary_above_range: ["Доля кандидатов с ожиданиями выше вилки", "percent", "откликов с зарплатными ожиданиями", null],
+  screening_quality_gap: ["Разница долей приглашений по оценке оформления резюме", "points", "резюме с оценкой оформления до 3", "invites"],
 };
 const supportingMetrics = {
-  visibility: ["view_to_apply"],
-  attraction: ["salary_midpoint", "views_per_day"],
+  visibility: ["opportunities_per_day", "delivery_rate", "serving_error_rate", "linked_ctr"],
+  attraction: ["linked_ctr", "view_to_apply", "salary_midpoint"],
   profile: ["share_salary_above_range", "view_to_apply"],
   process: ["share_unprocessed_7d", "median_hours_to_first_action", "apply_to_invite", "offer_accept"],
 };
@@ -59,6 +74,7 @@ const notAvailable = "Нет данных";
 const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
 const signed = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1, signDisplay: "exceptZero" });
 const percent = new Intl.NumberFormat("ru-RU", { style: "percent", maximumFractionDigits: 1 });
+const plural = new Intl.PluralRules("ru-RU");
 const date = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 let dashboard;
@@ -80,8 +96,12 @@ function count(value) {
 function metricValue(value, unit) {
   if (!Number.isFinite(value)) return notAvailable;
   if (unit === "percent") return percent.format(value);
-  return [number.format(unit === "days" ? value * 24 : value), { hours: "ч", days: "ч", views: "просм. / день", salary: "₽ / мес." }[unit]]
-    .filter(Boolean).join(" ");
+  const multiplier = { days: 24, points: 100 }[unit] ?? 1;
+  const suffix = {
+    hours: "ч", days: "ч", points: "п. п.", views: "просм. / день", impressions: "показов / день",
+    opportunities: "выдач / день", salary: "₽ / мес.",
+  }[unit];
+  return [number.format(value * multiplier), suffix].filter(Boolean).join(" ");
 }
 
 function dateMarkup(value) {
@@ -133,34 +153,39 @@ function hasSignal(vacancy) {
 }
 
 function briefMarkup(vacancy) {
-  const observed = hasSignal(vacancy);
   const metric = vacancy.primary_metric;
   const definition = metricInfo[metric];
   const actual = vacancy.actual_metrics?.[metric];
   const peer = vacancy.benchmark_metrics?.[metric];
   const facts = definition && Number.isFinite(actual)
-    ? `${definition[0]} ${metricValue(actual, definition[1])}${Number.isFinite(peer) ? `, ориентир ${metricValue(peer, definition[1])}` : ""}.`
+    ? `${definition[0]} составляет ${metricValue(actual, definition[1])}${Number.isFinite(peer) ? ` при ориентире ${metricValue(peer, definition[1])}` : ""}.`
     : vacancy.evidence?.[0];
-  return `<dl class="cl-brief">${descriptionItems([
-    [observed ? "Проблема" : "Состояние", escape(vacancy.short_problem || vacancy.headline)],
-    [observed ? "Вероятная причина" : "Что известно", escape(vacancy.cause_with_evidence || facts || notAvailable)],
-    ["Что сделать", escape(vacancy.next_action || vacancy.recommendation || notAvailable)],
-  ])}</dl>`;
+  const notes = [
+    ["Что известно", vacancy.cause_with_evidence || facts],
+    ["Причина", hasSignal(vacancy) && vacancy.responsibility === "unknown" ? "Пока неизвестна." : null],
+    ["Что можете сделать вы", vacancy.employer_action],
+    ["Что проверить платформе", vacancy.responsibility !== "employer" ? vacancy.platform_action : null],
+  ].filter(([, value]) => value);
+  const problem = vacancy.short_problem || vacancy.headline;
+  return `<div class="cl-brief">
+    ${problem ? `<p class="cl-brief__problem">${escape(problem)}</p>` : ""}
+    ${notes.length ? `<dl class="cl-brief__notes">${descriptionItems(notes.map(([label, value]) => [label, escape(value)]))}</dl>` : ""}
+  </div>`;
 }
 
 function renderSpotlight(vacancies, category) {
   const vacancy = selectSpotlight(vacancies);
   if (!vacancy) {
-    let headline = "Отклонений по измеренным этапам нет";
-    let detail = "Откройте вакансию, чтобы посмотреть её воронку и сравнение с рынком.";
+    let headline = "По измеренным этапам всё в норме";
+    let detail = "В карточке вакансии есть воронка и сравнение с похожими вакансиями.";
     if (!vacancies.length) {
       headline = "В портфеле пока нет вакансий";
-      detail = "Диагностика появится после первой публикации и накопления наблюдений.";
+      detail = "Диагностика появится после первых показов, просмотров и откликов.";
     } else if (vacancies.every(({ diagnostic_status }) => diagnostic_status === "insufficient")) {
       headline = "Пока мало данных для вывода";
-      detail = "Для диагностики нужны просмотры по дням, отклики и статусы прохождения этапов.";
+      detail = "Для диагностики нужны показы, просмотры, отклики и статусы кандидатов.";
     } else if (vacancies.some(({ diagnostic_status }) => diagnostic_status === "insufficient")) {
-      detail = "Для вакансий со статусом «Мало данных» диагностика ждёт просмотры, отклики и статусы этапов.";
+      detail = "Для части вакансий ещё нужны данные о трафике или статусах кандидатов.";
     }
     return `<section class="cl-priority cl-priority--quiet" aria-labelledby="priority-label"><div class="cl-priority__intro">
       <h2 class="cl-priority__label" id="priority-label">С какой вакансии начать?</h2>
@@ -259,19 +284,20 @@ function compareMetric(vacancy, key) {
   const companies = details.benchmark_company_count;
   const segment = details.benchmark_segment;
   const limited = details.benchmark_reliability === "limited";
-  const showDelta = unit === "percent" && Number.isFinite(actual) && Number.isFinite(peer);
+  const showDelta = ["percent", "points"].includes(unit) && Number.isFinite(actual) && Number.isFinite(peer);
   const base = key === "median_hours_to_first_action" ? `${count(details.denominator)} из ${count(vacancy.funnel?.applies)} откликов с первым действием` : `${count(details.denominator)} ${baseLabel}`;
   const denominator = Number.isFinite(details.denominator) ? `<small>${base}</small>` : "";
   return `<article class="cl-metric-card">
     <h3>${label}</h3>
     <dl class="cl-metric-compare">
       <div><dt>Факт</dt><dd>${metricValue(actual, unit)}</dd>${denominator}</div>
-      <div><dt>Ориентир рынка</dt><dd>${metricValue(peer, unit)}</dd>
+      <div><dt>Ориентир по похожим вакансиям</dt><dd>${metricValue(peer, unit)}</dd>
         ${Number.isFinite(sample) && Number.isFinite(companies) ? `<small>Вакансий ${count(sample)}, работодателей ${count(companies)}</small>` : ""}
       </div>
     </dl>
     ${showDelta ? `<p class="cl-metric-delta">Разница с ориентиром <strong>${signed.format((actual - peer) * 100)} п. п.</strong></p>` : ""}
-    ${segment ? `<p class="cl-comparison-note">Группа сравнения — ${escape(segment.replaceAll(" · ", ", "))}.</p>` : ""}
+    ${segment ? `<p class="cl-comparison-note">Сравнение по группе «${escape(segment.replaceAll(" · ", ", "))}».</p>` : ""}
+    ${Number.isFinite(details.coverage) && details.coverage < 1 ? `<p class="cl-comparison-note">Доля дней с данными ${percent.format(details.coverage)}.</p>` : ""}
     ${limited ? '<p class="cl-comparison-note">Группа меньше целевых 30 вакансий или 10 работодателей. Ориентир предварительный.</p>' : ""}
     ${!Number.isFinite(peer) && details.benchmark_reliability === "insufficient" ? '<p class="cl-comparison-note">Для ориентира нужна более широкая группа сопоставимых вакансий.</p>' : ""}
     ${details.eligible === false && Number.isFinite(actual) ? '<p class="cl-comparison-note">Объёма наблюдений по вакансии пока мало для вывода по этой метрике.</p>' : ""}
@@ -281,30 +307,26 @@ function compareMetric(vacancy, key) {
 function evidenceMarkup(vacancy) {
   const primary = vacancy.primary_metric;
   const supported = supportingMetrics[vacancy.problem_category] ?? [];
-  const fallback = ["views_per_day", "view_to_apply", "share_relevant", "median_hours_to_first_action"];
+  const fallback = ["impressions_per_day", "linked_ctr", "view_to_apply", "share_relevant", "median_hours_to_first_action"];
   const known = (key) => Object.hasOwn(metricInfo, key) && Object.hasOwn(vacancy.actual_metrics ?? {}, key);
   const candidates = primary ? [primary, ...supported] : fallback;
-  const metrics = [...new Set(candidates)].filter(known).slice(0, 3);
+  const metrics = [...new Set(candidates)].filter(known).slice(0, 4);
   return `<section class="cl-card cl-details-card" aria-labelledby="evidence-label">
-    <h2 class="cl-section-title" id="evidence-label">Доказательства</h2>
+    <h2 class="cl-section-title" id="evidence-label">Данные для вывода</h2>
     ${metrics.length ? `<div class="cl-metric-cards">${metrics.map((key) => compareMetric(vacancy, key)).join("")}</div>` : textList(vacancy.evidence)}
   </section>`;
 }
 
-function funnelRow([key, label], index, vacancy, max) {
-  const steps = vacancy.funnel ?? {};
-  const value = steps[key];
-  const previous = index ? steps[stages[index - 1][0]] : null;
+function funnelRow([key, label, transition], vacancy, max) {
+  const value = vacancy.funnel?.[key];
+  const rate = vacancy.actual_metrics?.[transition];
   const affected = metricInfo[vacancy.primary_metric]?.[3] === key;
-  const partialViews = Number.isFinite(vacancy.data_coverage) && vacancy.data_coverage < 1;
-  const rate = key === "applies" && partialViews ? vacancy.actual_metrics?.view_to_apply
-    : Number.isFinite(value) && previous > 0 ? value / previous : null;
-  const bar = max ? Math.max(0, Math.min(100, 100 * value / max)) : 0;
-  return `<div class="cl-funnel-row${affected ? " cl-funnel-row--affected" : ""}">
+  const bar = max && Number.isFinite(value) ? Math.max(0, Math.min(100, 100 * value / max)) : 0;
+  return `<div class="cl-funnel-row${affected ? " cl-funnel-row--affected" : ""}" data-stage="${key}">
     <span class="cl-funnel-row__stage">${label}${affected ? '<small>Проблемный этап</small>' : ""}</span>
     <span class="cl-progress cl-progress--muted" aria-hidden="true"><span class="cl-progress__bar" style="width:${bar}%"></span></span>
     <span class="cl-funnel-row__count"><span class="cl-visually-hidden">Количество </span>${count(value)}</span>
-    <span>${index ? `<span class="cl-visually-hidden">Доля от предыдущего этапа </span>${metricValue(rate, "percent")}` : "—"}</span>
+    <span class="cl-funnel-row__rate">${transition ? `<span class="cl-visually-hidden">${metricInfo[transition][0]} </span>${metricValue(rate, "percent")}` : "—"}</span>
   </div>`;
 }
 
@@ -313,27 +335,35 @@ function descriptionItems(items) {
 }
 
 function funnelMarkup(vacancy) {
-  const max = Math.max(0, ...Object.values(vacancy.funnel ?? {}).filter(Number.isFinite));
+  const funnel = vacancy.funnel ?? {};
+  const max = Math.max(0, ...stages.map(([key]) => funnel[key]).filter(Number.isFinite));
+  const trafficBreakdown = [
+    ["Связанные с показом просмотры", funnel.linked_views],
+    ["Просмотры по прямым ссылкам", funnel.direct_views],
+  ].filter(([, value]) => Number.isFinite(value));
   const times = ["median_hours_to_first_action", "invite_to_interview_days", "interview_to_offer_days", "offer_to_hire_days"]
     .filter((key) => Object.hasOwn(vacancy.actual_metrics ?? {}, key));
   const rejects = [
     ["rejected_screening", "Работодатель отказал на скрининге"], ["rejected_interview", "Работодатель отказал после интервью"],
     ["withdrawn", "Кандидат отозвал отклик"], ["offer_declined", "Кандидат отклонил оффер"],
-  ].filter(([key]) => Object.hasOwn(vacancy.funnel ?? {}, key));
+  ].filter(([key]) => Object.hasOwn(funnel, key));
   const stage = vacancy.affected_stage;
   const partial = Number.isFinite(vacancy.data_coverage) && vacancy.data_coverage < 1;
   return `<section class="cl-card cl-details-card" aria-labelledby="funnel-label">
     <h2 class="cl-section-title" id="funnel-label">Воронка найма</h2>
     ${stage ? `<p class="cl-funnel-affected"><strong>Проблемный этап</strong> ${escape(stage)}</p>` : ""}
-    ${Number.isFinite(vacancy.quality?.post_invite_status_coverage) && vacancy.quality.post_invite_status_coverage < 0.7
-      ? `<p class="cl-comparison-note">После приглашения известны статусы ${metricValue(vacancy.quality.post_invite_status_coverage, "percent")} откликов. Показаны только зарегистрированные интервью, офферы и наймы.</p>` : ""}
     <div class="cl-funnel-rows">
       <div class="cl-funnel-row cl-funnel-row--head" aria-hidden="true"><span>Этап</span><span></span><span>Количество</span><span>Переход</span></div>
-      ${stages.map((stageInfo, index) => funnelRow(stageInfo, index, vacancy, max)).join("")}
+      ${stages.map((stageInfo) => funnelRow(stageInfo, vacancy, max)).join("")}
     </div>
-    ${partial ? '<p class="cl-comparison-note">Часть дней без данных о просмотрах. Переход к отклику рассчитан только по дням с известными просмотрами.</p>' : ""}
+    ${trafficBreakdown.length ? `<dl class="cl-reliability cl-traffic-breakdown">${descriptionItems(trafficBreakdown.map(([label, value]) => [label, count(value)]))}</dl>` : ""}
+    <p class="cl-comparison-note">Переход от показа к просмотру учитывает только просмотры из поиска и рекомендаций, связанные с показом. Просмотры по прямым ссылкам входят в общее число просмотров.</p>
+    <p class="cl-comparison-note">Переходы после отклика рассчитаны по кандидатам с полным периодом наблюдения.</p>
+    ${Number.isFinite(vacancy.quality?.post_invite_status_coverage) && vacancy.quality.post_invite_status_coverage < 0.7
+      ? `<p class="cl-comparison-note">После приглашения известны статусы ${metricValue(vacancy.quality.post_invite_status_coverage, "percent")} откликов. В воронке видны зарегистрированные интервью, офферы и наймы.</p>` : ""}
+    ${partial ? '<p class="cl-comparison-note">Переход к отклику рассчитан по дням с известным числом просмотров.</p>' : ""}
     ${times.length ? `<h3 class="cl-subtitle">Время переходов</h3><dl class="cl-reliability">${descriptionItems(times.map((key) => [metricInfo[key][0], metricValue(vacancy.actual_metrics[key], metricInfo[key][1])]))}</dl>` : ""}
-    ${rejects.length ? `<h3 class="cl-subtitle">Известные причины выхода</h3><dl class="cl-reliability">${descriptionItems(rejects.map(([key, label]) => [label, count(vacancy.funnel[key])]))}</dl>` : ""}
+    ${rejects.length ? `<h3 class="cl-subtitle">Отказы и отозванные отклики</h3><dl class="cl-reliability">${descriptionItems(rejects.map(([key, label]) => [label, count(funnel[key])]))}</dl>` : ""}
   </section>`;
 }
 
@@ -368,42 +398,102 @@ function feedbackMarkup(vacancy) {
   const themes = sourcedItems(cached?.themes);
   const observations = sourcedItems(cached?.observations);
   const hypotheses = [...new Set([cached?.hypothesis, ...(vacancy.hypotheses ?? [])].filter(Boolean))];
+  const summary = vacancy.feedback_summary ?? {};
+  const counted = Number.isInteger(summary.review_count);
+  const reach = Number.isFinite(summary.respondent_share)
+    ? `Обратную связь оставили ${count(summary.respondent_count)} из ${count(summary.applicant_count)} откликнувшихся (${percent.format(summary.respondent_share)}).`
+    : "Долю откликнувшихся, оставивших отзыв, определить нельзя.";
+  const cited = new Set(themes.flatMap(sourcesFor).map(item => item.source));
+  const excerpts = (summary.excerpts ?? []).filter(item => !cited.has(item.source));
   return `<h2 class="cl-section-title" id="feedback-label">Обратная связь кандидатов</h2>
-    ${themes.length ? `<div class="cl-quotes">${themes.map(renderQuote).join("")}</div>` : '<p class="cl-muted">Для этой вакансии пока нет разбора отзывов</p>'}
+    <p class="cl-feedback-count">${counted ? `Отзывов в срезе — ${count(summary.review_count)}. ` : ""}${escape(reach)}</p>
+    <p class="cl-muted">${summary.review_count === 0 ? "По отзывам пока нельзя судить об опыте кандидатов." : "Отзывы добровольные. Опыт тех, кто решил ответить, может отличаться от опыта остальных кандидатов."}</p>
+    ${themes.length ? `<div class="cl-quotes">${themes.map(renderQuote).join("")}</div>` : ""}
+    ${excerpts.length ? `<details class="cl-disclosure"><summary>Прочитать выдержки из отзывов</summary><div class="cl-quotes">${excerpts.map(item => `<figure class="cl-quote"><blockquote>«${escape(item.text)}»</blockquote><figcaption>${dateMarkup(item.date)}</figcaption></figure>`).join("")}</div></details>` : ""}
     ${observations.length ? `<div class="cl-hypotheses"><h3>Сравнение описаний вакансий</h3><div class="cl-quotes">${observations.map(renderQuote).join("")}</div></div>` : ""}
-    ${hypotheses.length ? `<div class="cl-hypotheses"><h3>Гипотеза</h3>${hypotheses.length === 1 ? `<p>${escape(hypotheses[0])}</p>` : textList(hypotheses)}</div>` : ""}
-    ${cached?.action && (observations.length || themes.length) ? `<div class="cl-hypotheses"><h3>Что проверить по отзывам и описаниям</h3><p>${escape(cached.action)}</p></div>` : ""}`;
+    ${hypotheses.length ? `<div class="cl-hypotheses"><h3>${hypotheses.length === 1 ? "Гипотеза" : "Гипотезы"}</h3>${hypotheses.length === 1 ? `<p>${escape(hypotheses[0])}</p>` : textList(hypotheses)}</div>` : ""}`;
+}
+
+function applicantExample(example) {
+  const role = example.role === "смежная"
+    ? `Смежный профиль${example.adjacent_specialization ? ` · ${example.adjacent_specialization}` : ""}`
+    : example.role || "Специализация не указана";
+  const years = example.experience_years;
+  const experience = Number.isFinite(years) ? `${count(years)} ${{ one: "год", few: "года", many: "лет", other: "года" }[plural.select(years)]}` : "";
+  const fields = [
+    ["Уровень", escape(grades[example.grade] ?? example.grade)],
+    ["Смежная специализация", example.adjacent_specialization ? escape(example.adjacent_specialization) : ""],
+    ["Опыт", experience],
+    ["Ожидания до вычета налогов", Number.isFinite(example.expected_salary) ? metricValue(example.expected_salary, "salary") : ""],
+    ["Статус отклика", escape(example.observed_status)],
+  ].filter(([, value]) => value);
+  const skills = textList(example.skills, "cl-applicant-skills");
+  const differences = textList(example.differences);
+  return `<li class="cl-applicant-example" data-application-ref="${escape(example.application_ref)}">
+    <div class="cl-applicant-example__heading">
+      <h4>${escape(role)}</h4>
+      <p class="cl-caption">${[example.application_ref ? `Отклик ${escape(example.application_ref)}` : "", example.applied_at ? dateMarkup(example.applied_at) : ""].filter(Boolean).join(", ")}</p>
+    </div>
+    ${fields.length ? `<dl class="cl-applicant-fields">${descriptionItems(fields)}</dl>` : ""}
+    ${skills ? `<div><h5>Навыки</h5>${skills}</div>` : ""}
+    ${differences ? `<div><h5>Сравнение с вакансией</h5>${differences}</div>` : ""}
+    ${example.resume_summary ? `<details class="cl-disclosure cl-resume"><summary>Открыть резюме</summary><p>${escape(example.resume_summary)}</p></details>` : ""}
+  </li>`;
+}
+
+function applicantExamples(vacancy) {
+  const examples = vacancy.applicant_examples ?? [];
+  const note = examples.length === 1 ? "Синтетический отклик из текущего среза."
+    : "Синтетические примеры показывают разные профессиональные профили.";
+  return `<details class="cl-disclosure cl-applicant-examples">
+    <summary>Примеры откликов${examples.length ? ` (${count(examples.length)})` : ""}</summary>
+    <div class="cl-disclosure__content">
+      ${examples.length ? `<p class="cl-caption">${note} Доли по общей выборке указаны выше.</p>
+        <ul class="cl-applicant-list">${examples.map(applicantExample).join("")}</ul>`
+        : '<p class="cl-muted">В этом срезе нет откликов для показа.</p>'}
+    </div>
+  </details>`;
 }
 
 function profileMarkup(vacancy) {
   const profile = vacancy.profile ?? {};
   const n = profile.n_applies ?? vacancy.funnel?.applies;
   const salary = profile.share_salary_above_range;
-  const available = [...profileMetrics.map(([key]) => profile[key]), salary].some(Number.isFinite);
+  const available = profileMetrics.filter(([key]) => Number.isFinite(profile[key]));
   const salaryRange = [vacancy.salary_from, vacancy.salary_to].every(Number.isFinite)
     ? `${count(vacancy.salary_from)}–${count(vacancy.salary_to)} ₽ / мес.` : "";
   return `<section class="cl-card cl-details-card" aria-labelledby="profile-label">
     <h2 class="cl-section-title" id="profile-label">Профиль кандидатов</h2>
-    <p class="cl-muted">Откликов в выборке <strong>${count(n)}</strong></p>
-    ${available ? `<dl class="cl-profile-grid">${descriptionItems(profileMetrics.map(([key, label]) => [label, metricValue(profile[key], "percent")]))}</dl>
-      <dl><div class="cl-profile-salary"><dt>Зарплатные ожидания выше диапазона</dt><dd>${metricValue(salary, "percent")}</dd>${salaryRange ? `<small>Диапазон вакансии ${salaryRange}</small>` : ""}</div></dl>`
-      : '<p class="cl-muted">Нет данных о квалификации или зарплатных ожиданиях откликнувшихся.</p>'}
+    ${Number.isFinite(n) ? `<p class="cl-muted">Откликов в выборке <strong>${count(n)}</strong></p>` : ""}
+    ${available.length ? `<dl class="cl-profile-grid">${descriptionItems(available.map(([key, label]) => [label, metricValue(profile[key], "percent")]))}</dl>` : ""}
+    ${Number.isFinite(salary) ? `<dl><div class="cl-profile-salary"><dt>Зарплатные ожидания выше диапазона</dt><dd>${metricValue(salary, "percent")}</dd>${salaryRange ? `<small>Диапазон вакансии ${salaryRange}</small>` : ""}</div></dl>` : ""}
+    ${!available.length && !Number.isFinite(salary) ? '<p class="cl-muted">Нет данных о квалификации и зарплатных ожиданиях откликнувшихся.</p>' : ""}
+    ${applicantExamples(vacancy)}
   </section>`;
 }
 
 function reliabilityMarkup(vacancy) {
   const daysObserved = vacancy.quality?.days_observed;
   const age = vacancy.age_days;
-  const coverage = metricValue(vacancy.data_coverage, "percent");
   const stageCoverage = vacancy.quality?.post_invite_status_coverage;
   const coverageDetails = Number.isFinite(daysObserved) && Number.isFinite(age) ? ` (${count(daysObserved)} из ${count(age)} дн.)` : "";
+  const evidence = textList(vacancy.responsibility_evidence);
+  const missing = textList(vacancy.additional_data_required);
   return `<section class="cl-card cl-details-card" aria-labelledby="reliability-label">
-    <h2 class="cl-section-title" id="reliability-label">Уверенность и ограничения</h2>
+    <h2 class="cl-section-title" id="reliability-label">Надёжность вывода</h2>
     <dl class="cl-reliability">
-      <div><dt>Уверенность вывода</dt><dd>${confidences[vacancy.confidence_level] ?? notAvailable}</dd></div>
-      <div><dt>Дни с учётом просмотров</dt><dd>${coverage}${coverageDetails}</dd></div>
-      ${stageCoverage != null ? `<div><dt>Известны статусы после приглашения</dt><dd>${metricValue(stageCoverage, "percent")}</dd></div>` : ""}
+      ${descriptionItems([
+        ["Уверенность вывода", confidences[vacancy.confidence_level]],
+        vacancy.responsibility === "external"
+          ? ["Внешний фактор", "Спрос на специалистов этого профиля"]
+          : ["Кому доступна проверка", hasSignal(vacancy) ? responsibilityLabels[vacancy.responsibility] : null],
+        ["Дни с учётом просмотров", Number.isFinite(vacancy.data_coverage) ? metricValue(vacancy.data_coverage, "percent") + coverageDetails : null],
+        ["Известны статусы после приглашения", Number.isFinite(stageCoverage) ? metricValue(stageCoverage, "percent") : null],
+      ].filter(([, value]) => value))}
     </dl>
+    ${evidence ? `<h3 class="cl-subtitle">Что указывает на зону ответственности</h3>${evidence}` : ""}
+    ${vacancy.responsibility === "employer" && vacancy.platform_action ? `<h3 class="cl-subtitle">Что может проверить площадка</h3><p>${escape(vacancy.platform_action)}</p>` : ""}
+    ${missing ? `<h3 class="cl-subtitle">Каких данных не хватает</h3>${missing}` : ""}
     ${textList(vacancy.limitations, "cl-limitations-list")}
   </section>`;
 }
@@ -425,9 +515,33 @@ function disclosure(label, content) {
   return `<details class="cl-disclosure"><summary>${label}</summary><div class="cl-disclosure__content">${content}</div></details>`;
 }
 
+function impactMarkup(vacancy, historical) {
+  const unit = escape(vacancy.impact_unit);
+  const weekly = vacancy.projected_effect_7d;
+  const approximate = Math.round(weekly);
+  const one = { "откликов": "отклика", "показов": "показа", "переходов": "перехода", "просмотров": "просмотра" };
+  const weeklyUnit = plural.select(approximate) === "one" ? (one[unit] ?? unit) : unit;
+  const weeklyText = weekly > 0 && approximate === 0 ? "Меньше одного" : `Около ${count(approximate)} ${weeklyUnit}`;
+  const entries = [
+    [unit && Number.isFinite(vacancy.theoretical_gap), "Разница с ориентиром", `${count(vacancy.theoretical_gap)} ${unit}`,
+      "Условный расчёт при достижении ориентира на том же объёме данных."],
+    [!historical && unit && Number.isFinite(vacancy.projected_effect_7d), "Разница за 7 дней по тому же сценарию",
+      weeklyText, `${vacancy.projection_basis} Расчёт до округления: ${count(weekly)}.`],
+    [!historical && Number.isFinite(vacancy.candidates_needing_attention), "Кандидаты без решения в кабинете 7 дней и дольше",
+      count(vacancy.candidates_needing_attention), null],
+    [!historical && unit && Number.isFinite(vacancy.action_effect), "Измеренный эффект действия",
+      `${count(vacancy.action_effect)} ${unit}`, null],
+  ].filter(([shown]) => shown);
+  return entries.length ? `<aside class="cl-conclusion__impact" aria-label="Оценки и объём работы">
+    ${entries.map(([, label, value, note]) => `<div><h3 class="cl-action-label">${label}</h3>
+      ${value ? `<p class="cl-impact-value">${value}</p>` : ""}
+      ${note ? `<p class="cl-caption">${escape(note)}</p>` : ""}</div>`).join("")}
+  </aside>` : "";
+}
+
 function renderDetails(vacancy, category) {
   const historical = vacancy.status !== "open";
-  const effect = Number.isFinite(vacancy.potential_impact) && vacancy.impact_unit;
+  const impact = impactMarkup(vacancy, historical);
   const secondary = secondaryMarkup(vacancy);
   return `<div class="cl-details">
     <div class="cl-detail-intro">
@@ -436,19 +550,19 @@ function renderDetails(vacancy, category) {
       <div class="cl-detail-intro__meta">${publicationLabel(vacancy)}<span class="cl-vacancy-context">${context(vacancy)}</span></div>
       <p class="cl-caption">Дата расчёта ${dateMarkup(vacancy.calculated_at ?? dashboard.as_of)}</p>
     </div>
-    <section class="cl-card cl-details-card cl-conclusion${hasSignal(vacancy) ? "" : " cl-conclusion--quiet"}${effect ? "" : " cl-conclusion--wide"}" aria-labelledby="conclusion-label">
+    <section class="cl-card cl-details-card cl-conclusion${hasSignal(vacancy) ? "" : " cl-conclusion--quiet"}${impact ? "" : " cl-conclusion--wide"}" aria-labelledby="conclusion-label">
       <div class="cl-conclusion__body">
         <h2 class="cl-section-title" id="conclusion-label">${historical ? "Разбор результата" : "Краткий вывод"}</h2>
         ${briefMarkup(vacancy)}
-        ${vacancy.success_metric ? `<div><h3 class="cl-action-label">Что измерить после изменения</h3><p>${escape(vacancy.success_metric)}</p></div>` : ""}
+        ${!historical && vacancy.success_metric && (vacancy.employer_action || vacancy.platform_action) ? `<div><h3 class="cl-action-label">Что измерить после изменения</h3><p>${escape(vacancy.success_metric)}</p></div>` : ""}
       </div>
-      ${effect ? `<div class="cl-conclusion__impact"><h3 class="cl-action-label">Возможный эффект</h3><p class="cl-impact-value">${count(vacancy.potential_impact)} <small>${escape(vacancy.impact_unit)}</small></p><p class="cl-caption">Условная оценка при достижении рыночного ориентира на том же объёме наблюдений.</p></div>` : ""}
+      ${impact}
     </section>
     <div class="cl-disclosures">
-      ${disclosure("Доказательства и воронка", `<div class="cl-detail-comparisons">${evidenceMarkup(vacancy)}${funnelMarkup(vacancy)}</div>`)}
+      ${disclosure("Метрики и воронка", `<div class="cl-detail-comparisons">${evidenceMarkup(vacancy)}${funnelMarkup(vacancy)}</div>`)}
       ${disclosure("Отзывы и гипотезы", `<section class="cl-card cl-details-card" id="feedback" aria-labelledby="feedback-label">${feedbackMarkup(vacancy)}</section>`)}
       ${disclosure("Профиль кандидатов", profileMarkup(vacancy))}
-      ${disclosure("Уверенность и ограничения", reliabilityMarkup(vacancy))}
+      ${disclosure("Надёжность вывода", reliabilityMarkup(vacancy))}
       ${secondary ? disclosure("Дополнительные сигналы", secondary) : ""}
     </div>
   </div>`;

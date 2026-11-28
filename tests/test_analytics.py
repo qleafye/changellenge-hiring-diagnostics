@@ -1,7 +1,7 @@
 ﻿import unittest
 from datetime import date, datetime, timedelta
 
-from analytics import Market, diagnose, eligible, observe
+from analytics import Market, diagnose, eligible, observe, traffic_metrics
 from evaluation import scores
 
 
@@ -108,7 +108,10 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIn("Москва", segment)
         result = diagnose(self.target, market, END)
         self.assertEqual(result["problem_category"], "visibility")
-        self.assertEqual(result["potential_impact"], (20 - 1) * 30)
+        self.assertEqual(result["theoretical_gap"], (20 - 1) * 30)
+        self.assertEqual(result["projected_effect_7d"], (20 - 1) * 7)
+        self.assertIsNone(result["action_effect"])
+        self.assertEqual(result["responsibility"], "unknown")
         self.assertEqual(result["confidence_level"], "high")
 
     def test_fallback_requires_independent_employers_and_sufficient_bases(self):
@@ -116,7 +119,7 @@ class DiagnosticTests(unittest.TestCase):
         result = diagnose(self.target, market, END)
         self.assertIsNone(result["benchmark_metrics"]["views_per_day"])
         self.assertEqual(result["diagnostic_status"], "insufficient")
-        self.assertIsNone(result["potential_impact"])
+        self.assertIsNone(result["theoretical_gap"])
         weak = diagnose(self.target, Market(self.peers[:10]), END)
         self.assertEqual(weak["confidence_level"], "low")
 
@@ -126,16 +129,16 @@ class DiagnosticTests(unittest.TestCase):
         obs = example(row)
         self.assertEqual(diagnose(obs, Market(self.peers), END)["diagnostic_status"], "insufficient")
 
-    def test_choose_standard_broader_cohort_before_small_exact_group(self):
+    def test_traffic_comparison_keeps_grade_even_if_larger_group_available(self):
         peers = self.peers[:8]
         for i in range(8, 40):
             row = vacancy(f"v{i}", f"c{i % 12}")
             row["grade"] = "senior"
             peers.append(example(row))
         value, size, companies, segment = Market(peers).benchmark(self.target, "views_per_day")
-        self.assertEqual(size, 40)
-        self.assertEqual(companies, 12)
-        self.assertNotIn("middle", segment)
+        self.assertEqual(size, 8)
+        self.assertEqual(companies, 8)
+        self.assertIn("middle", segment)
 
     def test_numeric_copy_and_model_rules_on_observed_metrics(self):
         at = datetime.combine(START, datetime.min.time())
@@ -158,6 +161,70 @@ class DiagnosticTests(unittest.TestCase):
     def test_null_precision_and_recall_are_distinct_from_observed_zero(self):
         self.assertEqual(scores(set(), {"missing"}), (0, 0, 1, None, 0, 0))
         self.assertEqual(scores({"spurious"}, set()), (0, 1, 0, 0, None, 0))
+
+    def test_traffic_needs_matching_pairs_on_both_surfaces_and_excludes_direct(self):
+        rows = [(START, "search", 50, 40, 4, None, 3),
+                (START, "recommendation", 100, 80, 2, None, 0),
+                (START, "direct", None, None, None, 160, None),
+                (END, "search", 100, 90, None, None, None),
+                (END, "recommendation", 50, None, 5, None, 1)]
+        values, bases, funnel, quality = traffic_metrics(rows, START, END, {})
+        self.assertEqual(values["linked_ctr"], 6/120)
+        self.assertEqual(bases["linked_ctr"], 120)
+        self.assertEqual(values["delivery_rate"], 120/150)
+        self.assertEqual(funnel["direct_views"], 160)
+        self.assertEqual(funnel["linked_views"], 6)
+        self.assertEqual(quality["traffic_coverage"]["linked_ctr"], 1/30)
+
+    def test_candidates_exclude_old_resolved_unknown_closed_and_repeat_people(self):
+        stamp = datetime.combine(START, datetime.min.time()).isoformat()
+        apps, events = [], {}
+        for i, (candidate, status, known) in enumerate([
+                ("p1", "new", True), ("p1", "viewed", True), ("p2", "", False),
+                ("p3", "withdrawn", True), ("p4", "invited", True)]):
+            apps.append(dict(application_id=str(i), candidate_id=candidate,
+                             applied_at=stamp, status=status, status_is_known=str(known)))
+            if status == "invited":
+                events[str(i)] = {"invited": datetime.fromisoformat(stamp) + timedelta(days=12)}
+        obs = observe(vacancy(), END, {}, apps, {}, events)
+        self.assertEqual(obs.quality["observed_waiting_candidates"], 1)
+        row = vacancy()
+        row.update(status="closed", closed_at=END.isoformat())
+        closed = observe(row, END, {}, apps, {}, events)
+        self.assertIsNone(closed.quality["observed_waiting_candidates"])
+
+    def test_week_scenario_requires_stable_volume_and_active_publication(self):
+        obs = example(views=2)
+        obs.quality["prior_views"] = 1000
+        report = diagnose(obs, Market(self.peers), END)
+        self.assertIsNotNone(report["theoretical_gap"])
+        self.assertIsNone(report["projected_effect_7d"])
+        obs.row.update(status="closed", closed_at=END.isoformat())
+        self.assertIsNone(diagnose(obs, Market(self.peers), END)["projected_effect_7d"])
+
+    def test_measured_evidence_changes_responsibility_at_same_funnel_stage(self):
+        def sample(row, opportunities, impressions, clicks, errors, salary="true", sessions=100):
+            row["salary_shown_in_card"] = salary
+            traffic, demand = [], {}
+            for offset in range(-28, 30):
+                day = START + timedelta(days=offset)
+                demand[day] = dict(search=100 if offset < 0 else sessions, recommendation=100 if offset < 0 else sessions)
+                if offset >= 0:
+                    for source in ("search", "recommendation"):
+                        traffic.append((day, source, opportunities, impressions, clicks, None, errors))
+            return observe(row, END, {}, [], {}, {}, traffic, demand)
+        peers = [sample(vacancy(f"t{i}", f"c{i % 12}"), 100, 80, 8, 0) for i in range(36)]
+        market = Market(peers)
+        for expected, counts in [
+            ("platform", (100, 20, 2, 55)), ("external", (25, 20, 2, 0, "true", 20)),
+            ("shared", (100, 20, 0, 55, "false")), ("shared", (100, 80, 1, 0, "false")),
+            ("unknown", (100, 80, 1, 0, "true"))]:
+            with self.subTest(expected=expected):
+                report = diagnose(sample(vacancy(), *counts), market, END)
+                self.assertEqual(report["responsibility"], expected)
+                self.assertEqual(report["problem_category"], "visibility")
+                self.assertTrue(report["responsibility_evidence"])
+                self.assertIsNone(report["action_effect"])
 
 
 if __name__ == "__main__":

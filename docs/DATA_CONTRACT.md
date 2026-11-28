@@ -1,10 +1,10 @@
-# Контракт среза v1
+# Контракт данных демонстрационного кабинета
 
 CSV в UTF-8. Идентификаторы — непрозрачные строки. Даты ISO, время местное, суммы в рублях за месяц, доли от 0 до 1. Пустая ячейка или JSON null означает отсутствие наблюдения. Ноль означает измеренное отсутствие событий.
 
-Сохраняем заголовки исходного generate.py, кроме удаления скрытого true_fit_score. companies.company_id → vacancies.company_id. applications связывает vacancies и candidates по внешним ключам. application_events(application_id,event_type,event_at) содержит историю. vacancy_daily(vacancy_id,date,views) содержит экспозицию. funnel_daily и vacancy_applicant_profile вычисляются по наблюдаемым источникам. candidate_feedback хранит vacancy_id,date,stage,rating,text. ground_truth доступен только оценщику. market_benchmarks описывает сравнения. Точные поля CSV фиксирует генератор.
+Сохраняем заголовки исходного generate.py, кроме удаления скрытого true_fit_score. companies.company_id → vacancies.company_id. applications связывает vacancies и candidates по внешним ключам. application_events(application_id,event_type,event_at) содержит историю. vacancy_daily(vacancy_id,date,views,impressions) содержит экспозицию. funnel_daily и vacancy_applicant_profile вычисляются по наблюдаемым источникам. candidate_feedback хранит vacancy_id,date,stage,rating,text,candidate_id. ground_truth доступен только оценщику. market_benchmarks описывает сравнения. Точные поля CSV фиксирует генератор.
 
-Публичный интерфейс — UTF-8 JSON public/dashboard.json, объект {as_of,company,vacancies}. company — название, as_of — ISO дата. Каждый элемент vacancies содержит vacancy_id, role, grade, city, remote, status, age_days, diagnostic_status (problem/attention/normal/insufficient), problem_category (visibility/attraction/profile/process или null), affected_stage, severity, priority_score (0–100), evidence (массив строк), actual_metrics, benchmark_metrics, benchmark_sample_size, benchmark_company_count, benchmark_segment, hypotheses (массив строк), recommendation, potential_impact (число или null), impact_unit, confidence_level, data_coverage (доля), limitations (массив строк), success_metric, ai_insights (nullable), calculated_at. funnel — объект с числовыми views, applies, invites, interviews, offers, hires. headline — вывод на русском. Отдельный public/insights.json связывает vacancy_id со смысловым анализом по цитатам. Браузеру доступны только публичные агрегаты и отобранные фрагменты текстов.
+Публичный интерфейс — UTF-8 JSON public/dashboard.json, объект {as_of,company,vacancies}. company — название, as_of — ISO дата. Каждый элемент vacancies содержит vacancy_id, role, grade, city, remote, status, age_days, diagnostic_status (problem/attention/normal/insufficient), problem_category (visibility/attraction/profile/process или null), affected_stage, severity, priority_score (0–100), evidence (массив строк), actual_metrics, benchmark_metrics, benchmark_sample_size, benchmark_company_count, benchmark_segment, hypotheses (массив строк), recommendation, theoretical_gap (число или null), impact_unit, confidence_level, data_coverage (доля), limitations (массив строк), success_metric, ai_insights (nullable), calculated_at. funnel — объект с показами impressions, просмотрами views и этапами applies, invites, interviews, offers, hires. headline — вывод на русском. Отдельный public/insights.json связывает vacancy_id со смысловым анализом по цитатам. Браузеру доступны только публичные агрегаты и отобранные фрагменты текстов.
 
 ## Словарь таблиц
 
@@ -18,7 +18,7 @@ CSV в UTF-8. Идентификаторы — непрозрачные стро
 | vacancy_daily | (vacancy_id, date), views (целое, пустая ячейка при пропуске) |
 | funnel_daily | (vacancy_id, date), views, applies, invites, interviews, offers, hires, rejects_by_company, rejects_by_candidate (дневные количества) |
 | vacancy_applicant_profile | vacancy_id (PK/FK), n_applies (целое), share_relevant, share_overqualified, share_underqualified, share_salary_above_range, share_unprocessed_7d, share_status_known (доли), median_hours_to_first_action (часы) |
-| candidate_feedback | vacancy_id (FK), date (дата), stage (этап), rating (1–5), text. Номер записи в зафиксированном CSV служит ссылкой для AI-пакета |
+| candidate_feedback | vacancy_id (FK), date (дата), stage (этап), rating (1–5), text, candidate_id (FK). Пара vacancy_id/candidate_id определяет автора в рамках вакансии. Номер записи в зафиксированном CSV служит ссылкой для AI-пакета |
 | market_benchmarks | role, grade, city, median_salary, p25, p75 (руб./мес.), median_view_to_apply, median_apply_to_invite, median_offer_accept (доли), median_days_to_close, vacancies, companies, view_to_apply_sample_size, apply_to_invite_sample_size, offer_accept_sample_size, days_to_close_sample_size (целые базы соответствующих показателей) |
 | ground_truth | vacancy_id, injected_problems (список факторов), realized_signals (JSON со значениями наблюдений и параметром сравнения для оценщика) |
 
@@ -27,3 +27,22 @@ CSV в UTF-8. Идентификаторы — непрозрачные стро
 В публичном результате short_problem, cause_with_evidence и next_action — короткие строки первого уровня. metric_details описывает базу и сегмент для каждого сравнения. profile и quality содержат агрегированные доли и численность наблюдений. При отсутствии оценки UI показывает причину или пропуск. Снимок готовится для as_of, все значения пересчитываются вместе. Для иной даты нужны наблюдения о статусах на соответствующую дату.
 
 В версии Product Excellence funnel.views принимает null, когда нет ни одного дня с измеренными просмотрами. При наблюдении нуля просмотров значение остаётся числом 0.
+
+## Видимость, ответственные стороны и примеры
+
+В `vacancy_traffic_daily` ключ составляют vacancy_id, date, source (search, recommendation, direct). eligible_opportunities — число возможностей показа, impressions — состоявшиеся показы, linked_views — открытия после показа, direct_views — прямые переходы, serving_errors — ошибки доставки. Поля с неприменимым источником или без измерения пусты. В `market_demand_daily` ключ role, grade, city, date, source определяет число сессий сегмента до подбора вакансий. В vacancies.salary_shown_in_card зафиксировано, видна ли вилка в превью. Это поле не описывает настройки, доступные работодателю.
+
+В vacancy_daily и funnel_daily поле impressions хранит число показов. Для CTR складываются только пары linked_views и impressions с наблюдаемыми значениями. Прямые переходы входят в views и исключаются из CTR. Нулевой или неизвестный знаменатель даёт null.
+
+| Поле публичной карточки | Смысл |
+|---|---|
+| responsibility | employer, platform, shared, external, unknown. Зона обоснованной проверки или внешнего ограничения. Причинная вина не измерена. |
+| responsibility_evidence, additional_data_required | Массивы наблюдаемых оснований и недостающих данных. |
+| employer_action, platform_action | Конкретные действия каждой стороны, строка или null. |
+| theoretical_gap, impact_unit | Историческая разница с ориентиром на сопоставимой базе и её единица. |
+| projected_effect_7d, projection_basis, action_effect | Недельный сценарий для открытой вакансии и его база. Эффект самого действия пока неизвестен. |
+| candidates_needing_attention | Число разных кандидатов с наблюдаемым нерешённым откликом старше недели. |
+| feedback_summary | review_count, applicant_count, respondent_count, respondent_share и до трёх excerpts с датой и источником. Знаменатель — уникальные откликнувшиеся. При отсутствии связи со всеми авторами доля null. |
+| applicant_examples | До пяти реальных связей в синтетических данных. Отклик, наблюдаемый статус, роль, уровень, стаж, навыки, ожидания, текст и различия с объявлением. Пустой список при отсутствии откликов. |
+
+Примеры выбираются по разнообразию наблюдаемых профессиональных профилей и ожиданий, показываются по времени отклика. Идентификаторы кандидатов остаются в исходных CSV. Публичные примеры не участвуют в расчёте диагноза и в пакете LLM.

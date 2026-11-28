@@ -40,7 +40,7 @@ def test_published_quotes_match_archived_input(vacancies):
     packets = json.loads((ROOT / "ai/inputs.json").read_text(encoding="utf-8"))
     insights = json.loads((ROOT / "public/insights.json").read_text(encoding="utf-8"))
     assert insights
-    assert insights.keys() <= {v["vacancy_id"] for v in vacancies}
+    assert insights.keys() == {v["vacancy_id"] for v in vacancies}
     verify(packets, insights)
 
 

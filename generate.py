@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 from collections.abc import Iterable
 from contextlib import ExitStack
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
@@ -44,6 +44,25 @@ SIZES = {
 }
 DEMO_TRAFFIC_SCALE = 1.58
 MARKET_TRAFFIC_SCALE = 1.67
+DIRECT_VIEW_SHARE = 0.11
+
+
+@dataclass(frozen=True, slots=True)
+class TrafficChannel:
+    source: str
+    view_share: float
+    delivery_rate: float
+    click_rate: float
+    session_scale: int
+
+
+TRAFFIC_CHANNELS = (
+    TrafficChannel("search", 0.62, 0.86, 0.12, 185),
+    TrafficChannel("recommendation", 0.27, 0.79, 0.085, 135),
+)
+DEMAND_SLUMP_SEGMENT = ("Тестировщик", "middle", "Казань")
+DEMAND_SLUMP_START = date(2026, 9, 28)
+MarketDemand = dict[tuple[str, str, str, date, str], int]
 
 ROLES = [
     "Аналитик данных",
@@ -122,6 +141,9 @@ PROBLEM_ORDER = [
     "screening_filter_too_strict",
     "low_status_coverage",
     "low_visibility",
+    "platform_delivery_failure",
+    "low_search_demand",
+    "low_listing_ctr",
     "insufficient_exposure_data",
     "recently_published",
     "withdrawn_requisition",
@@ -273,6 +295,32 @@ class Cand:
     resume_summary: str = ""
 
 
+@dataclass(frozen=True, slots=True)
+class ChannelTraffic:
+    eligible_opportunities: int
+    impressions: int | None
+    linked_views: int | None
+    serving_errors: int
+
+
+@dataclass(frozen=True, slots=True)
+class DailyTraffic:
+    channels: tuple[ChannelTraffic, ...]
+    direct_views: int | None
+
+    @property
+    def views(self) -> int | None:
+        linked_views = [channel.linked_views for channel in self.channels if channel.linked_views is not None]
+        if self.direct_views is None or len(linked_views) != len(self.channels):
+            return None
+        return sum(linked_views) + self.direct_views
+
+    @property
+    def impressions(self) -> int | None:
+        impressions = [channel.impressions for channel in self.channels if channel.impressions is not None]
+        return sum(impressions) if len(impressions) == len(self.channels) else None
+
+
 @dataclass(slots=True)
 class Vac:
     vacancy_id: str
@@ -287,6 +335,7 @@ class Vac:
     hide_salary: bool = False
     withdraw_on: date | None = None
     positions: int = 1
+    salary_shown_in_card: bool = True
     salary_from: int = 0
     salary_to: int = 0
     description: str = ""
@@ -296,7 +345,7 @@ class Vac:
     mentions_growth: bool = False
     description_len: int = 0
     apply_rate: float = 0.0
-    views: dict[date, int | None] = field(default_factory=dict)
+    traffic: dict[date, DailyTraffic] = field(default_factory=dict)
     closed_at: date | None = None
     status: str = "open"
     recruiter_hours: float | None = None
@@ -488,10 +537,10 @@ def demo_specs() -> list[dict]:
     return [
         dict(role="Python-разработчик", grade="middle", city="Санкт-Петербург", remote="remote", published=date(2026, 10, 17), flags=set(), view_mult=1.15, positions=6),
         dict(role="Тестировщик", grade="middle", city="Казань", remote="hybrid", published=date(2026, 9, 28), flags=set(), view_mult=1.1),
-        dict(role="Менеджер по продажам", grade="middle", city="Москва", remote="office", published=date(2026, 10, 6), flags=set(), view_mult=1.1),
+        dict(role="Менеджер по продажам", grade="middle", city="Москва", remote="office", published=date(2026, 10, 6), flags={"low_listing_ctr"}, view_mult=1.1, salary_shown_in_card=False),
         dict(role="Аналитик данных", grade="junior", city="Москва", remote="hybrid", published=date(2026, 10, 3), flags={"salary_low"}, view_mult=1.05, positions=5),
         dict(role="Python-разработчик", grade="middle", city="Екатеринбург", remote="remote", published=date(2026, 9, 8), flags={"salary_low", "healthy_conversion"}, view_mult=1.0, hide_salary=True, positions=4),
-        dict(role="Python-разработчик", grade="middle", city="Москва", remote="office", published=date(2026, 6, 15), flags=set(), view_mult=1.05),
+        dict(role="Python-разработчик", grade="middle", city="Москва", remote="office", published=date(2026, 6, 15), flags={"platform_delivery_failure", "low_listing_ctr"}, view_mult=1.05, salary_shown_in_card=False),
         dict(role="Аналитик данных", grade="middle", city="Санкт-Петербург", remote="remote", published=date(2026, 9, 2), flags={"unattributed_attraction"}, view_mult=1.0, positions=8),
         dict(role="Продакт-менеджер", grade="middle", city="Москва", remote="hybrid", published=date(2026, 10, 4), flags={"weak_text", "salary_high"}, view_mult=1.15, positions=5),
         dict(role="Тестировщик", grade="junior", city="Москва", remote="hybrid", published=date(2026, 8, 17), flags={"inflated"}, view_mult=1.25, positions=4),
@@ -524,6 +573,7 @@ def build_vacancies(rng: random.Random, companies: list[Company], count: int) ->
                 spec.get("hide_salary", False),
                 spec.get("withdraw_on"),
                 spec.get("positions", 1),
+                spec.get("salary_shown_in_card", True),
             )
         )
 
@@ -1040,25 +1090,66 @@ def baseline_daily_views(v: Vac) -> float:
     return CITY_VIEW[v.city] * ROLE_VIEW[v.role] * remote_boost * scale
 
 
-def plan_views_and_applies(rng: random.Random, v: Vac) -> list[tuple[date, int, int]]:
+def session_baseline(role: str, grade: str, city: str, channel: TrafficChannel) -> float:
+    grade_scale = {"junior": 1.1, "middle": 1.0, "senior": 0.55}
+    return ROLE_VIEW[role] * CITY_VIEW[city] * grade_scale[grade] * channel.session_scale
+
+
+def build_market_demand(rng: random.Random) -> MarketDemand:
+    sessions = {}
+    for role in ROLES:
+        for grade in VAC_GRADES:
+            for city in CITIES:
+                segment = (role, grade, city)
+                for channel in TRAFFIC_CHANNELS:
+                    baseline = session_baseline(*segment, channel)
+                    for day in daterange(PERIOD_START, AS_OF):
+                        scale = 0.24 if segment == DEMAND_SLUMP_SEGMENT and day >= DEMAND_SLUMP_START else 1.0
+                        sessions[(*segment, day, channel.source)] = stochastic_round(
+                            rng, baseline * season_mult(day) * dow_mult(day) * scale * rng.uniform(0.88, 1.12)
+                        )
+    return sessions
+
+
+def plan_traffic_and_applies(rng: random.Random, v: Vac, demand: MarketDemand) -> list[tuple[date, DailyTraffic, int]]:
     days = list(daterange(v.published, v.withdraw_on or AS_OF))
-    raw: list[float] = []
-    typical_views = baseline_daily_views(v) * v.view_mult
-    for d in days:
-        mean = typical_views * season_mult(d) * dow_mult(d)
-        raw.append(max(0.0, mean))
-    total = sum(raw)
-    cap = 7000.0
-    if total > cap:
-        scale = cap / total
-        raw = [x * scale for x in raw]
+    segment = (v.role, v.grade, v.city)
+    volume = baseline_daily_views(v)
+    delivery_multiplier = 1.0
+    if "low_visibility" in v.flags:
+        delivery_multiplier = v.view_mult
+    else:
+        volume *= v.view_mult
+        if "platform_delivery_failure" in v.flags:
+            delivery_multiplier = 0.38
+    click_multiplier = rng.uniform(0.90, 1.10)
+    if not v.salary_shown_in_card:
+        click_multiplier *= 0.86
+    if "low_listing_ctr" in v.flags:
+        click_multiplier *= 0.27
+    calendar = [season_mult(day) * dow_mult(day) for day in days]
+    volume = min(volume, 7000.0 / sum(calendar))
+    opportunity_shares = [
+        volume * channel.view_share / (
+            session_baseline(*segment, channel) * channel.delivery_rate * channel.click_rate
+        )
+        for channel in TRAFFIC_CHANNELS
+    ]
     plan = []
-    for d, mean in zip(days, raw):
-        views = stochastic_round(rng, mean * rng.uniform(0.82, 1.18))
-        applies = stochastic_round(rng, views * v.apply_rate) if views else 0
-        if applies > views:
-            views = applies
-        plan.append((d, views, applies))
+    for day, calendar_factor in zip(days, calendar):
+        channels = []
+        for channel, share in zip(TRAFFIC_CHANNELS, opportunity_shares):
+            sessions = demand[(*segment, day, channel.source)]
+            opportunities = stochastic_round(rng, sessions * min(1.0, share * rng.uniform(0.82, 1.18)))
+            selected = stochastic_round(rng, opportunities * channel.delivery_rate)
+            errors = stochastic_round(rng, selected * (1 - delivery_multiplier))
+            impressions = selected - errors
+            linked_views = stochastic_round(rng, impressions * channel.click_rate * click_multiplier)
+            channels.append(ChannelTraffic(opportunities, impressions, linked_views, errors))
+        direct_views = stochastic_round(rng, volume * calendar_factor * DIRECT_VIEW_SHARE * rng.uniform(0.8, 1.2))
+        traffic = DailyTraffic(tuple(channels), direct_views)
+        applies = stochastic_round(rng, (traffic.views or 0) * v.apply_rate)
+        plan.append((day, traffic, applies))
     return plan
 
 
@@ -1066,12 +1157,11 @@ def company_map(companies: list[Company]) -> dict[str, Company]:
     return {c.company_id: c for c in companies}
 
 
-def simulate_market(seed: int, vacs: list[Vac], companies: list[Company], pool: list[Cand]) -> None:
+def simulate_market(seed: int, vacs: list[Vac], companies: list[Company], pool: list[Cand], demand: MarketDemand) -> None:
     by_id = company_map(companies)
     for v in vacs:
         rng = random.Random(f"{seed}:{v.vacancy_id}")
-        plan = plan_views_and_applies(rng, v)
-        v.views = {day: views for day, views, _ in plan}
+        plan = plan_traffic_and_applies(random.Random(f"{seed}:{v.vacancy_id}:traffic"), v, demand)
         slots = [day for day, _, applies in plan for _ in range(applies)]
         company = by_id[v.company_id]
         # A fresh proposal sample keeps candidate selection proportional to the
@@ -1097,10 +1187,17 @@ def simulate_market(seed: int, vacs: list[Vac], companies: list[Company], pool: 
         unknown_rate = 0.78 if "status_gap" in v.flags else company.unknown_rate
         v.apps = [a for raw in raws if (a := materialize(raw, limit, rng, unknown_rate)) is not None]
         v.apps.sort(key=lambda a: (a.applied_at, a.cand.candidate_id))
-        v.views = {day: views for day, views in v.views.items() if day <= limit.date()}
+        v.traffic = {day: traffic for day, traffic, _ in plan if day <= limit.date()}
         if "missing_exposure" in v.flags:
             missing = 1.0 if "recently_published" in v.flags else 0.82
-            v.views = {day: None if rng.random() < missing else views for day, views in v.views.items()}
+            for day, traffic in v.traffic.items():
+                if rng.random() < missing:
+                    first = day.day % 2
+                    channels = tuple(
+                        replace(channel, impressions=None) if index == first else replace(channel, linked_views=None)
+                        for index, channel in enumerate(traffic.channels)
+                    )
+                    v.traffic[day] = DailyTraffic(channels, traffic.direct_views if first else None)
         v.recruiter_hours = response_hours(v)
 
 
@@ -1136,6 +1233,14 @@ def problem_labels(v: Vac, company: Company, shares: dict[str, float]) -> list[s
         labels.append("low_status_coverage")
     if "low_visibility" in v.flags:
         labels.append("low_visibility")
+    if v.flags & {"low_visibility", "platform_delivery_failure"}:
+        labels.append("platform_delivery_failure")
+    if (v.role, v.grade, v.city) == DEMAND_SLUMP_SEGMENT and sum(
+        day >= DEMAND_SLUMP_START for day in v.traffic
+    ) * 2 >= len(v.traffic):
+        labels.append("low_search_demand")
+    if "low_listing_ctr" in v.flags:
+        labels.append("low_listing_ctr")
     if "missing_exposure" in v.flags:
         labels.append("insufficient_exposure_data")
     if "recently_published" in v.flags:
@@ -1175,7 +1280,7 @@ TABLE_FIELDS = {
         "vacancy_id", "company_id", "role", "grade", "city", "remote",
         "salary_from", "salary_to", "published_at", "closed_at", "status",
         "description", "has_salary_in_text", "mentions_remote", "mentions_stack",
-        "mentions_growth", "description_len", "recruiter_avg_response_hours", "positions",
+        "mentions_growth", "description_len", "recruiter_avg_response_hours", "positions", "salary_shown_in_card",
     ),
     "candidates": (
         "candidate_id", "role", "grade", "experience_years", "city", "remote_pref",
@@ -1186,17 +1291,22 @@ TABLE_FIELDS = {
         "first_hr_action_at", "status", "status_updated_at", "status_is_known", "withdrawn_reason",
     ),
     "application_events": ("application_id", "event_type", "event_at"),
-    "vacancy_daily": ("vacancy_id", "date", "views"),
+    "vacancy_daily": ("vacancy_id", "date", "views", "impressions"),
+    "vacancy_traffic_daily": (
+        "vacancy_id", "date", "source", "eligible_opportunities", "impressions", "linked_views", "direct_views",
+        "serving_errors",
+    ),
+    "market_demand_daily": ("role", "grade", "city", "date", "source", "sessions"),
     "funnel_daily": (
         "vacancy_id", "date", "views", "applies", "invites", "interviews", "offers",
-        "hires", "rejects_by_company", "rejects_by_candidate",
+        "hires", "rejects_by_company", "rejects_by_candidate", "impressions",
     ),
     "vacancy_applicant_profile": (
         "vacancy_id", "n_applies", "share_relevant", "share_overqualified",
         "share_underqualified", "share_salary_above_range", "share_unprocessed_7d",
         "median_hours_to_first_action", "share_status_known",
     ),
-    "candidate_feedback": ("vacancy_id", "date", "stage", "rating", "text"),
+    "candidate_feedback": ("vacancy_id", "date", "stage", "rating", "text", "candidate_id"),
     "market_benchmarks": (
         "role", "grade", "city", "median_salary", "p25", "p75", "median_view_to_apply",
         "median_apply_to_invite", "median_offer_accept", "median_days_to_close",
@@ -1212,7 +1322,7 @@ def vacancy_row(v: Vac) -> tuple:
         v.vacancy_id, v.company_id, v.role, v.grade, v.city, v.remote, v.salary_from, v.salary_to,
         v.published, v.closed_at, v.status, v.description, b(v.has_salary_in_text),
         b(v.mentions_remote), b(v.mentions_stack), b(v.mentions_growth), v.description_len,
-        f1(v.recruiter_hours), v.positions,
+        f1(v.recruiter_hours), v.positions, b(v.salary_shown_in_card),
     )
 
 
@@ -1234,8 +1344,9 @@ def build_benchmarks(vacs: list[Vac]) -> Iterable[tuple]:
         mids, v2a, a2i, accepted, days = [], [], [], [], []
         for v in group:
             mids.append((v.salary_from + v.salary_to) / 2)
-            views = sum(value or 0 for value in v.views.values())
-            measured_applies = sum(v.views[app.applied_at.date()] is not None for app in v.apps)
+            measured_days = {day: traffic.views for day, traffic in v.traffic.items() if traffic.views is not None}
+            views = sum(measured_days.values())
+            measured_applies = sum(app.applied_at.date() in measured_days for app in v.apps)
             invites = sum(any(kind == "invited" for kind, _ in app.events) for app in v.apps)
             known_offers = [app for app in v.apps if app.status in ("hired", "offer_declined")]
             if views >= 40:
@@ -1284,14 +1395,14 @@ def profile_row(v: Vac) -> tuple:
 
 
 def realized_signals(v: Vac, profile: tuple) -> str:
-    measured = {day for day, views in v.views.items() if views is not None}
-    views = sum(v.views[day] or 0 for day in measured)
+    measured = {day: traffic.views for day, traffic in v.traffic.items() if traffic.views is not None}
+    views = sum(measured.values())
     measured_applies = sum(app.applied_at.date() in measured for app in v.apps)
     invites = [app for app in v.apps if any(kind == "invited" for kind, _ in app.events)]
-    expected_views = baseline_daily_views(v) * sum(season_mult(day) * dow_mult(day) for day in v.views if day in measured)
+    expected_views = baseline_daily_views(v) * sum(season_mult(day) * dow_mult(day) for day in measured)
     return json.dumps({
         "observed_view_days": len(measured),
-        "active_days": len(v.views),
+        "active_days": len(v.traffic),
         "views_vs_simulated_baseline": round(views / expected_views, 4) if expected_views else None,
         "observed_view_to_apply": round(measured_applies / views, 4) if views else None,
         "observed_applies": len(v.apps),
@@ -1405,43 +1516,41 @@ def build_feedback(
     for v in vacs:
         if not v.apps:
             continue
-        hosts = {
-            stage: [at.date() for a in v.apps for kind, at in a.events if kind in events]
-            for stage, events in stage_events.items()
-        }
         themes = [theme for flag, theme in flag_themes.items() if flag in v.flags]
         if by_company[v.company_id].low_rating:
             themes.append("rating")
-        if v.status == "withdrawn":
-            themes.append("closure")
-        themes = [
-            ({"salary": "salary_apply"}.get(theme, theme)) if not hosts[catalog[theme][0]] else theme
-            for theme in themes
-        ]
-        themes = [theme for theme in themes if hosts[catalog[theme][0]]]
-        ordinary = "good" if hosts["интервью"] else "good_apply"
-        demo = v.company_id == DEMO_ID
-        budget = 8 if demo else stochastic_round(rng, min(6.0, (1.38 + 0.024 * len(v.apps)) * factor))
-        used = set()
+        # Voluntary participation varies by vacancy, stage and experience. These are
+        # simulation assumptions, independent of employer identity and review quotas.
+        propensity = rng.uniform(0.018, 0.074) * factor
+        respondents = set()
         rows = []
-        for index in range(budget):
-            if themes and (index < 2 or rng.random() < 0.64):
-                theme = themes[index % len(themes)]
-            else:
-                theme = rng.choice((ordinary, ordinary, "neutral"))
-            stage, rating, texts = catalog[theme]
-            options = [line for line in texts if line not in used]
-            if not options:
-                theme = "neutral"
-                stage, rating, texts = catalog[theme]
-                options = [line for line in texts if line not in used]
-            if not options:
+        close = v.closed_at or AS_OF
+        for app in v.apps:
+            candidate_id = app.cand.candidate_id
+            if candidate_id in respondents:
                 continue
-            line = rng.choice(options)
-            used.add(line)
-            when = v.closed_at if theme == "closure" else rng.choice(hosts[stage])
-            noise = rng.choice((-1, 0, 0, 1))
-            rows.append((v.vacancy_id, when, stage, int(clamp(rating + noise, 1, 5)), line))
+            stages = {stage: [at.date() for kind, at in app.events
+                              if kind in events and at.date() <= close]
+                      for stage, events in stage_events.items()}
+            if not stages["отклик"]:
+                continue
+            probability = propensity * (1.4 if stages["интервью"] else 1.0)
+            if rng.random() >= probability:
+                continue
+            ordinary = "good" if stages["интервью"] else "good_apply"
+            options = []
+            for theme in themes:
+                if theme == "salary" and not stages["оффер"]:
+                    theme = "salary_apply"
+                if stages[catalog[theme][0]]:
+                    options.append(theme)
+            theme = rng.choice(options) if options and rng.random() < 0.52 else rng.choice((ordinary, "neutral"))
+            stage, rating, texts = catalog[theme]
+            start = rng.choice(stages[stage])
+            when = start + timedelta(days=rng.randint(0, min(4, (close - start).days)))
+            rating = int(clamp(rating + rng.choice((-1, 0, 0, 1)), 1, 5))
+            rows.append((v.vacancy_id, when, stage, rating, rng.choice(texts), candidate_id))
+            respondents.add(candidate_id)
         yield from sorted(rows)
 
 
@@ -1452,7 +1561,7 @@ def mark_remote_stories(vacs: list[Vac], shares: dict[str, float]) -> None:
 
 
 def validate(
-    vacs: list[Vac], companies: list[Company], candidates: list[Cand], size: DatasetSize,
+    vacs: list[Vac], companies: list[Company], candidates: list[Cand], size: DatasetSize, demand: MarketDemand,
 ) -> list[str]:
     errors = []
     if (len(companies), len(vacs), len(candidates)) != (size.companies, size.vacancies, size.candidates):
@@ -1464,7 +1573,7 @@ def validate(
         errors.append("demo cohort size differs from its specification")
     for v in vacs:
         end = v.closed_at or AS_OF
-        if list(v.views) != list(daterange(v.published, end)):
+        if list(v.traffic) != list(daterange(v.published, end)):
             errors.append(f"{v.vacancy_id} exposure dates differ from the active period")
         if not 80 <= words(v.description) <= 250:
             errors.append(f"{v.vacancy_id} invalid vacancy description length")
@@ -1474,9 +1583,19 @@ def validate(
         if hires > v.positions or (v.status == "closed") != (hires == v.positions) or (v.status == "withdrawn" and hires):
             errors.append(f"{v.vacancy_id} vacancy status and recorded hires disagree")
         daily = daily_events(v)
-        for day, views in v.views.items():
+        for day, traffic in v.traffic.items():
+            views = traffic.views
             if views is not None and views < daily[day]["applies"]:
                 errors.append(f"{v.vacancy_id} applies exceed the available views on {day}")
+            for source, channel in zip(TRAFFIC_CHANNELS, traffic.channels, strict=True):
+                sessions = demand[(v.role, v.grade, v.city, day, source.source)]
+                if not 0 <= channel.eligible_opportunities <= sessions:
+                    errors.append(f"{v.vacancy_id} invalid opportunities on {day} in {source.source}")
+                if channel.impressions is not None:
+                    if not 0 <= channel.impressions <= channel.eligible_opportunities - channel.serving_errors:
+                        errors.append(f"{v.vacancy_id} invalid impressions on {day} in {source.source}")
+                    if channel.linked_views is not None and not 0 <= channel.linked_views <= channel.impressions:
+                        errors.append(f"{v.vacancy_id} invalid linked views on {day} in {source.source}")
         for a in v.apps:
             if a.events[0] != ("applied", a.applied_at):
                 errors.append(f"{v.vacancy_id} application missing its opening event")
@@ -1491,7 +1610,7 @@ def validate(
 
 def write_dataset(
     output: Path, companies: list[Company], vacancies: list[Vac], candidates: list[Cand],
-    shares: dict[str, float], rng: random.Random, feedback_factor: float,
+    shares: dict[str, float], rng: random.Random, feedback_factor: float, demand: MarketDemand,
 ) -> dict[str, int]:
     output.mkdir(parents=True, exist_ok=True)
     counts = dict.fromkeys(TABLE_FIELDS, 0)
@@ -1515,6 +1634,8 @@ def write_dataset(
                 c.expected_salary, c.skills, c.resume_quality,
                 c.adjacent_role if c.adjacent_role != c.role else None, c.resume_summary,
             ))
+        for segment_day_source, sessions in demand.items():
+            emit("market_demand_daily", (*segment_day_source, sessions))
         for v in vacancies:
             profile = profile_row(v)
             emit("vacancies", vacancy_row(v))
@@ -1523,10 +1644,18 @@ def write_dataset(
             ))
             emit("vacancy_applicant_profile", profile)
             daily = daily_events(v)
-            for day, views in v.views.items():
-                emit("vacancy_daily", (v.vacancy_id, day, views))
+            for day, traffic in v.traffic.items():
+                views, impressions = traffic.views, traffic.impressions
+                emit("vacancy_daily", (v.vacancy_id, day, views, impressions))
+                for source, channel in zip(TRAFFIC_CHANNELS, traffic.channels, strict=True):
+                    emit("vacancy_traffic_daily", (
+                        v.vacancy_id, day, source.source, channel.eligible_opportunities, channel.impressions,
+                        channel.linked_views, None, channel.serving_errors,
+                    ))
+                emit("vacancy_traffic_daily", (v.vacancy_id, day, "direct", None, None, None, traffic.direct_views, None))
                 emit("funnel_daily", (
-                    v.vacancy_id, day, views, *(daily[day].get(key, 0) for key in TABLE_FIELDS["funnel_daily"][3:])
+                    v.vacancy_id, day, views, *(daily[day].get(key, 0) for key in TABLE_FIELDS["funnel_daily"][3:-1]),
+                    impressions,
                 ))
             for app in v.apps:
                 application_id = f"a{counts['applications'] + 1:07d}"
@@ -1551,10 +1680,12 @@ def write_readme(output: Path, mode: str, seed: int, counts: dict[str, int], vac
         "candidates": "Синтетические анкеты кандидатов, включая тех, кто не подавал отклик.",
         "applications": "Связь кандидата с вакансией и последний известный статус отклика.",
         "application_events": "Наблюдаемые переходы воронки на уровне отклика. Время событий местное.",
-        "vacancy_daily": "Просмотры вакансии по дням между открытием и завершением включительно.",
-        "funnel_daily": "Просмотры из vacancy_daily и счётчики событий каждого дня из application_events.",
+        "vacancy_daily": "Суммарные показы и просмотры вакансии по дням между открытием и завершением включительно.",
+        "vacancy_traffic_daily": "Дневные счётчики показов и просмотров по источнику. Данные сервера о доступных показах и сбоях.",
+        "market_demand_daily": "Независимый счётчик сессий кандидатов по роли, грейду, городу и источнику до подбора вакансий.",
+        "funnel_daily": "Показы и просмотры из vacancy_daily, дневные счётчики переходов из application_events.",
         "vacancy_applicant_profile": "Профиль откликнувшихся по данным анкет, откликов и событий.",
-        "candidate_feedback": "Синтетические отзывы на русском, этап и оценка от 1 до 5.",
+        "candidate_feedback": "Добровольные синтетические отзывы участников найма. Не более одного на кандидата и вакансию. Участие вероятностное, после интервью вероятность выше.",
         "market_benchmarks": "Распределение зарплаты и медианы показателей по комбинации роли, грейда и города.",
         "ground_truth": "Сценарии симуляции для оценки диагностики. Доступ только оценщику.",
     }
@@ -1579,6 +1710,10 @@ CSV в UTF-8. Даты и время соответствуют ISO 8601. Сум
 
 - `vacancies.company_id` ссылается на `companies.company_id`. `applications` связывает вакансию и кандидата. `application_events.application_id` ссылается на отклик. Остальные таблицы вакансий связываются по `vacancy_id`.
 - Поле `positions` хранит число открытых мест по заявке. Вакансия `open` может содержать наймы, пока остаются свободные места. Статус `closed` означает, что все места заполнены. `withdrawn` означает прекращение подбора без найма. Поле `closed_at` хранит дату завершения для обоих завершённых статусов.
+- `salary_shown_in_card` показывает, видна ли вилка в карточке результатов поиска и рекомендаций. `has_salary_in_text` относится к полному описанию вакансии.
+- `vacancy_traffic_daily` содержит одну строку на вакансию, день и источник. Для `search` и `recommendation` поля `eligible_opportunities` и `serving_errors` хранят подходящие для показа сессии и сессии с ошибкой выдачи. Поля `impressions` и `linked_views` хранят измеренные показы и связанные с ними просмотры. Один показ даёт максимум один связанный просмотр. Для `direct` применяется поле `direct_views`.
+- Трекинг показов и связанных просмотров может терять события независимо. CTR делит сумму `linked_views` на сумму `impressions` по тем источникам и дням, где измерены оба счётчика. Доля доставки использует пары `impressions` и `eligible_opportunities` по тем же правилам. В `vacancy_daily` сумма показов требует двух счётчиков показов, а сумма просмотров требует двух счётчиков связанных просмотров и счётчика прямых просмотров.
+- `market_demand_daily` содержит одну строку на роль, грейд, город, день и источник. `sessions` хранит число сессий кандидатов в этом сегменте до подбора вакансий. Доступны `search` и `recommendation`. Одна сессия может подходить для показа нескольких вакансий. Спрос на сегмент измеряет поле `sessions`.
 - В истории отклика возможны `applied`, `viewed_by_hr`, `rejected_screening`, `invited`, `interviewed`, `rejected_interview`, `offered`, `offer_declined`, `hired` и `withdrawn`. При `status_is_known=false` история доступна до приглашения включительно. Поля `status`, `status_updated_at` и `withdrawn_reason` в таком отклике пустые.
 - Релевантный кандидат соответствует роли и грейду. Для junior модель допускает опыт от 0 до 2 лет, для middle от 2 до 5, для senior от 5 до 12. Анкеты с другой ролью остаются в знаменателе. Метрика `share_unprocessed_7d` учитывает только заявки, которым к завершению вакансии или среза исполнилось семь дней. Просмотр анкеты без приглашения или отказа на скрининге считается необработанным откликом.
 - `market_benchmarks` исключает «Вектор Групп» и снятые вакансии. В конверсии просмотров учитываются отклики на дни с измеренными просмотрами. Для конверсии в отклик нужно от 40 измеренных просмотров, для приглашения от 8 откликов, для принятия оффера от 3 известных решений. Численность выборки указана отдельно для каждой метрики.
@@ -1600,20 +1735,24 @@ def main() -> None:
     medians = assign_salaries(rng, vacancies)
     shares = remote_share(vacancies)
     mark_remote_stories(vacancies, shares)
+    card_rng = random.Random(f"{args.seed}:card")
     for v in vacancies:
+        if v.company_id != DEMO_ID:
+            v.salary_shown_in_card = card_rng.random() >= 0.12
         v.description = build_description(rng, v)
         apply_text_features(v)
         v.apply_rate = conversion(v, medians, shares, rng)
 
     candidates = build_candidates(rng, size.candidates)
-    simulate_market(args.seed, vacancies, companies, candidates)
-    errors = validate(vacancies, companies, candidates, size)
+    demand = build_market_demand(random.Random(f"{args.seed}:market-demand"))
+    simulate_market(args.seed, vacancies, companies, candidates, demand)
+    errors = validate(vacancies, companies, candidates, size, demand)
     if errors:
         for error in errors[:40]:
             print(error, file=sys.stderr)
         raise SystemExit(f"{len(errors)} validation errors")
     feedback_rng = random.Random(f"{args.seed}:feedback")
-    counts = write_dataset(args.out_dir, companies, vacancies, candidates, shares, feedback_rng, size.feedback_factor)
+    counts = write_dataset(args.out_dir, companies, vacancies, candidates, shares, feedback_rng, size.feedback_factor, demand)
     write_readme(args.out_dir, args.size, args.seed, counts, vacancies)
     print(" ".join(f"{name}={count}" for name, count in counts.items()))
     print("validation ok")

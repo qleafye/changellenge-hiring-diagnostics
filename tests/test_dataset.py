@@ -122,6 +122,7 @@ class DatasetQualityTest(unittest.TestCase):
         for exposure, funnel in zip(self.rows("vacancy_daily"), self.rows("funnel_daily"), strict=True):
             vacancy_id, day = exposure["vacancy_id"], exposure["date"]
             self.assertEqual((vacancy_id, day, exposure["views"]), (funnel["vacancy_id"], funnel["date"], funnel["views"]))
+            self.assertEqual(exposure["impressions"], funnel["impressions"])
             daily = totals.pop((vacancy_id, day), Counter())
             for metric in set(FUNNEL_EVENTS.values()):
                 self.assertEqual(int(funnel[metric]), daily[metric])
@@ -145,6 +146,73 @@ class DatasetQualityTest(unittest.TestCase):
             self.assertEqual(hires[vacancy_id] == int(vacancy["positions"]), vacancy["status"] == "closed")
             if vacancy["status"] == "withdrawn":
                 self.assertEqual(hires[vacancy_id], 0)
+
+    def test_traffic_links_and_observed_demo_scenarios(self):
+        vacancies = {row["vacancy_id"]: row for row in self.rows("vacancies")}
+        demand = {
+            (row["role"], row["grade"], row["city"], row["date"], row["source"]): int(row["sessions"])
+            for row in self.rows("market_demand_daily")
+        }
+        traffic = itertools.groupby(self.rows("vacancy_traffic_daily"), key=lambda row: (row["vacancy_id"], row["date"]))
+        demo = defaultdict(Counter)
+        for (key, rows), daily in zip(traffic, self.rows("vacancy_daily"), strict=True):
+            vacancy_id, day = key
+            self.assertEqual(key, (daily["vacancy_id"], daily["date"]))
+            source_rows = list(rows)
+            self.assertEqual([row["source"] for row in source_rows], ["search", "recommendation", "direct"])
+            direct = source_rows[-1]
+            self.assertFalse(any(direct[field] for field in ("eligible_opportunities", "impressions", "linked_views", "serving_errors")))
+            impressions, views = [], [direct["direct_views"]]
+            v = vacancies[vacancy_id]
+            for row in source_rows[:2]:
+                self.assertEqual(row["direct_views"], "")
+                opportunities = int(row["eligible_opportunities"])
+                errors = int(row["serving_errors"])
+                self.assertLessEqual(0, errors)
+                self.assertLessEqual(errors, opportunities)
+                self.assertLessEqual(opportunities, demand[v["role"], v["grade"], v["city"], day, row["source"]])
+                impressions.append(row["impressions"])
+                views.append(row["linked_views"])
+                if row["impressions"]:
+                    self.assertLessEqual(int(row["impressions"]) + errors, opportunities)
+                    if row["linked_views"]:
+                        self.assertLessEqual(int(row["linked_views"]), int(row["impressions"]))
+                if v["company_id"] == "c01":
+                    counts = demo[vacancy_id]
+                    counts["opportunities"] += opportunities
+                    counts["errors"] += errors
+                    if row["impressions"] and row["linked_views"]:
+                        counts["paired_impressions"] += int(row["impressions"])
+                        counts["linked_views"] += int(row["linked_views"])
+                    else:
+                        counts["unpaired"] += 1
+            self.assertEqual(daily["impressions"], str(sum(map(int, impressions))) if all(impressions) else "")
+            self.assertEqual(daily["views"], str(sum(map(int, views))) if all(views) else "")
+            if v["company_id"] == "c01":
+                demo[vacancy_id]["direct_views"] += int(direct["direct_views"] or 0)
+
+        publish = date.fromisoformat(vacancies["v0002"]["published_at"])
+        segment = tuple(vacancies["v0002"][field] for field in ("role", "grade", "city"))
+        before, after = 0, 0
+        for offset in range(28):
+            for source in ("search", "recommendation"):
+                before += demand[(*segment, (publish - timedelta(days=offset + 1)).isoformat(), source)]
+                after += demand[(*segment, (publish + timedelta(days=offset)).isoformat(), source)]
+        self.assertLess(after, 0.4 * before)
+        self.assertGreater(demo["v0002"]["paired_impressions"] / demo["v0002"]["opportunities"], 0.7)
+        self.assertGreater(demo["v0002"]["linked_views"] / demo["v0002"]["paired_impressions"], 0.08)
+        for vacancy_id in ("v0003", "v0006"):
+            counts = demo[vacancy_id]
+            self.assertLess(counts["linked_views"] / counts["paired_impressions"], 0.04)
+            self.assertGreater(counts["direct_views"], 0)
+            self.assertEqual(vacancies[vacancy_id]["salary_shown_in_card"], "false")
+        for vacancy_id in ("v0006", "v0016"):
+            counts = demo[vacancy_id]
+            self.assertLess(counts["paired_impressions"] / counts["opportunities"], 0.4)
+            self.assertGreater(counts["errors"] / counts["opportunities"], 0.4)
+        self.assertGreater(demo["v0016"]["linked_views"] / demo["v0016"]["paired_impressions"], 0.08)
+        self.assertGreater(demo["v0017"]["unpaired"], 0)
+        self.assertEqual(demo["v0017"]["paired_impressions"], 0)
 
     def test_profile_and_feedback_are_observable(self):
         vacancies = {row["vacancy_id"]: row for row in self.rows("vacancies")}
@@ -170,8 +238,14 @@ class DatasetQualityTest(unittest.TestCase):
                 else:
                     self.assertEqual(profile[column], "")
 
+        applicants = {(a["vacancy_id"], a["candidate_id"]) for a in self.rows("applications")}
+        respondents = set()
         demo_feedback = set()
         for quote in self.rows("candidate_feedback"):
+            key = (quote["vacancy_id"], quote["candidate_id"])
+            self.assertIn(key, applicants)
+            self.assertNotIn(key, respondents)
+            respondents.add(key)
             v = vacancies[quote["vacancy_id"]]
             self.assertLessEqual(v["published_at"], quote["date"])
             self.assertLessEqual(quote["date"], v["closed_at"] or AS_OF.isoformat())
@@ -180,7 +254,8 @@ class DatasetQualityTest(unittest.TestCase):
             self.assertRegex(quote["text"], "[А-Яа-яЁё]")
             if v["company_id"] == "c01":
                 demo_feedback.add(v["vacancy_id"])
-        self.assertGreaterEqual(len(demo_feedback), 15)
+        self.assertGreater(len(demo_feedback), 0)
+        self.assertLess(len(demo_feedback), sum(v["company_id"] == "c01" for v in vacancies.values()))
         truth = {r["vacancy_id"]: r for r in self.rows("ground_truth")}
         self.assertEqual(truth.keys(), vacancies.keys())
         self.assertIn("withdrawn_requisition", truth["v0018"]["injected_problems"])

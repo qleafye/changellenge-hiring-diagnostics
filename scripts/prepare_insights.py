@@ -15,7 +15,19 @@ def fingerprint(packet):
     return hashlib.sha256(json.dumps(packet, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def prepare(data):
+def diagnostic_context(row):
+    fields = ("diagnostic_status", "problem_category", "primary_metric", "short_problem",
+              "cause_with_evidence", "actual_metrics", "benchmark_metrics", "benchmark_segment",
+              "benchmark_sample_size", "benchmark_company_count", "funnel", "responsibility",
+              "responsibility_evidence", "employer_action", "platform_action", "additional_data_required",
+              "limitations", "evidence", "candidates_needing_attention", "status")
+    context = {key: row[key] for key in fields}
+    context["feedback_summary"] = {k: v for k, v in row["feedback_summary"].items() if k != "excerpts"}
+    return context
+
+
+def prepare(data, dashboard):
+    diagnoses = {row["vacancy_id"]: diagnostic_context(row) for row in dashboard["vacancies"]}
     vacancies = list(rows(data, "vacancies"))
     demo = [v for v in vacancies if v["company_id"] == "c01"]
     reviews = {v["vacancy_id"]: [] for v in demo}
@@ -25,6 +37,8 @@ def prepare(data):
     hired_ids = {r["vacancy_id"] for r in rows(data, "applications") if r["status"] == "hired"}
     peers = [v for v in vacancies if v["company_id"] != "c01" and v["vacancy_id"] in hired_ids]
     result = {}
+    if {v["vacancy_id"] for v in demo} != diagnoses.keys():
+        raise ValueError("Состав портфеля в CSV и расчёте различается")
     for vacancy in demo:
         vid = vacancy["vacancy_id"]
         candidates = [v for v in peers if v["role"] == vacancy["role"] and v["grade"] == vacancy["grade"]]
@@ -37,7 +51,7 @@ def prepare(data):
             excerpts[f"review-{index}"] = row["text"]
         for peer in candidates[:1]:
             excerpts["peer-" + peer["vacancy_id"]] = peer["description"]
-        packet = {"role": vacancy["role"], "grade": vacancy["grade"], "city": vacancy["city"], "sources": excerpts}
+        packet = {"role": vacancy["role"], "grade": vacancy["grade"], "city": vacancy["city"], "diagnosis": diagnoses[vid], "sources": excerpts}
         result[vid] = {**packet, "input_hash": fingerprint(packet)}
     return result
 
@@ -47,6 +61,12 @@ def verify(packets, insights):
         packet = packets[key]
         if insight["input_hash"] != packet["input_hash"]:
             raise ValueError(f"{key}: устаревший разбор")
+        if "diagnosis" in packet:
+            diagnosis = packet["diagnosis"]
+            if insight.get("responsibility") != diagnosis["responsibility"]:
+                raise ValueError(f"{key}: зона ответственности изменилась")
+            if insight.get("action") != diagnosis["employer_action"]:
+                raise ValueError(f"{key}: действие расходится с возможностями работодателя")
         for group in ("observations", "themes"):
             for claim in insight[group]:
                 references = [claim, *claim.get("related_sources", [])]
@@ -66,9 +86,10 @@ def verify(packets, insights):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--dashboard", type=Path, default=Path("public/dashboard.json"))
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    packets = prepare(args.data_dir)
+    packets = prepare(args.data_dir, json.loads(args.dashboard.read_text(encoding="utf-8")))
     path = Path("ai/inputs.json")
     if args.verify:
         if packets != json.loads(path.read_text(encoding="utf-8")):
